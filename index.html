@@ -1,0 +1,215 @@
+<title>Makro veri paneli</title>
+<meta name="claude:search" content="Türkiye makroekonomik göstergeleri için iç kullanım veri paneli: enflasyon, işsizlik, büyüme, dış ticaret, ödemeler dengesi, bütçe ve kredi serileri. Özet kartları, grup ve dönem filtreleri, grafik ve tablo içerir. Veriler TCMB EVDS ve BDDK bültenlerinden çekilir, BDDK ayrıntı sekmesinde 2.500 banka serisi aranabilir.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+/* Layout: üstte sekmeli görünümler; Özet = KPI kartları + 2 grafik; diğer sekmeler = sol filtre paneli + grafik + tablo */
+:root{
+  --bg:#f4f6f8; --panel:#ffffff; --fg:#17212b; --mute:#5d6b79; --line:#dfe4ea; --accent:#1b5e7e; --accent-soft:#e3eff5;
+  --up:#a23b2a; --down:#1f7a54;
+  --c1:#1b6f9c; --c2:#d7821f; --c3:#2f9a86; --c4:#b24f7c; --c5:#7566c4; --c6:#8c923a;
+  --font:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f161d; --panel:#17212b; --fg:#e6ecf2; --mute:#97a5b3; --line:#2a3745; --accent:#6bb4d6; --accent-soft:#1d3342;
+  --up:#e58a79; --down:#6fcaa0;
+  --c1:#5aa9d6; --c2:#eea04a; --c3:#58c3ae; --c4:#d983a8; --c5:#9d90e0; --c6:#b9bf6a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f161d; --panel:#17212b; --fg:#e6ecf2; --mute:#97a5b3; --line:#2a3745; --accent:#6bb4d6; --accent-soft:#1d3342;
+  --up:#e58a79; --down:#6fcaa0;
+  --c1:#5aa9d6; --c2:#eea04a; --c3:#58c3ae; --c4:#d983a8; --c5:#9d90e0; --c6:#b9bf6a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:14px;line-height:1.45;
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+h1{font-size:22px;font-weight:600;margin:0;letter-spacing:-.01em}
+.meta{color:var(--mute);font-size:12.5px}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);border-radius:4px;padding:1px 7px;font-size:11.5px;font-weight:500;margin-left:8px;vertical-align:2px}
+nav{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:18px;min-width:0}
+nav button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);font:500 13.5px var(--font);padding:9px 14px;cursor:pointer;white-space:nowrap}
+nav button:hover{color:var(--fg)}
+nav button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible,.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-width:0}
+.card:hover{border-color:var(--accent)}
+.card .lbl{font-size:12.5px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.card .val{font:500 28px var(--mono);letter-spacing:-.02em;margin:4px 0 0;font-variant-numeric:tabular-nums}
+.card .val small{font-size:13px;color:var(--mute);margin-left:4px;font-family:var(--font)}
+.card .sub{font-size:12px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;margin-top:2px;font-variant-numeric:tabular-nums}
+.card svg{display:block;width:100%;height:38px;margin-top:8px}
+.up{color:var(--up)} .down{color:var(--down)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;min-width:0}
+.panel h2{font-size:14px;font-weight:600;margin:0 0 2px}
+.panel .src{font-size:11.5px;color:var(--mute);margin-bottom:8px}
+.chartbox{position:relative;height:280px}
+.chartbox.tall{height:360px}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}}
+aside.panel{display:flex;flex-direction:column;gap:10px}
+label.f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mute)}
+select,input[type=search]{font:14px var(--font);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px 8px;width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.list{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+.list h3{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0;padding:7px 8px 3px;position:sticky;top:0;background:var(--bg)}
+.list label{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;cursor:pointer;font-size:13px}
+.list label:hover{background:var(--accent-soft)}
+.list label.dis{opacity:.4}
+.list input{margin-top:3px;accent-color:var(--accent)}
+.list .last{display:block;font-size:11px;color:var(--mute);font-family:var(--mono)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.seg button{background:var(--panel);border:0;color:var(--mute);font:13px var(--font);padding:5px 11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:500}
+.btn{background:var(--panel);border:1px solid var(--line);border-radius:4px;color:var(--fg);font:13px var(--font);padding:5px 11px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.chk{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
+.note{font-size:12px;color:var(--mute);margin:6px 0 0}
+.tablewrap{overflow:auto;max-height:340px;border:1px solid var(--line);border-radius:4px;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--panel)}
+thead th{position:sticky;top:0;background:var(--panel);font-weight:500;color:var(--mute);max-width:220px;overflow:hidden;text-overflow:ellipsis}
+td{font-family:var(--mono)}
+footer{margin-top:22px;font-size:12px;color:var(--mute);max-width:90ch}
+.empty{padding:60px 10px;text-align:center;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s}}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>Makro veri paneli<span class="badge">Prototip</span></h1>
+  <div class="meta" id="meta"></div>
+</header>
+<nav id="tabs" role="tablist" aria-label="Görünümler"></nav>
+<main id="main"></main>
+<footer>Veriler TCMB EVDS ve BDDK bültenlerinden betikle çekilir; EVDS'te bulunmayan göstergeler (TÜİK yıllık işgücü tabloları, Türk-İş, icra, net rezerv) iktisatçı ekibin Veri_Takibi.xlsx dosyasından alınır ve seçim ekranında kaynağı "Excel" olarak görünür. MA: mevsim etkilerinden arındırılmış. BDDK Kar Zarar kalemleri yıl içi birikimlidir.</footer>
+</div>
+
+<script>
+(async()=>{
+let D;try{D=await (await fetch('data/veri_panel.json')).json()}catch(e){document.getElementById('main').innerHTML='<div class="empty">Veri dosyası yüklenemedi. Sayfayı yenileyin.</div>';return}
+const RAW=D.seriler;
+const GRP_NAME={'Enflasyon ve Fiyat':'Enflasyon ve fiyat','Milli Gelir':'Milli gelir','İşgücü ve işsizlik':'İşgücü ve işsizlik','Dış Ticaret':'Dış ticaret','Sanayi ve Üretim':'Sanayi ve üretim','Merkez Bankası Rezervleri':'Merkez Bankası rezervleri','Talep ve Güven':'Talep ve güven','Esnaf, Şirket ve İcra İstatistikleri':'Esnaf, şirket ve icra','Ödemeler Dengesi':'Ödemeler dengesi','Merkezi Yönetim Bütçesi':'Merkezi yönetim bütçesi','Banka ve Finans':'Banka ve finans','Para, Kredi, Borç':'Para, kredi, borç','Kamu Borcu ve Dış Borç Göstergeleri':'Kamu ve dış borç'};
+const SRCS_OLD={'Enflasyon ve Fiyat':'TÜİK, Türk-İş','Milli Gelir':'TÜİK','İşgücü ve işsizlik':'TÜİK','Dış Ticaret':'Ticaret Bakanlığı / TÜİK','Sanayi ve Üretim':'TÜİK, TCMB','Merkez Bankası Rezervleri':'TCMB','Talep ve Güven':'TCMB, TÜİK','Esnaf, Şirket ve İcra İstatistikleri':'TOBB / TESK, Adalet Bak.','Ödemeler Dengesi':'TCMB','Merkezi Yönetim Bütçesi':'Hazine ve Maliye Bak.','Banka ve Finans':'BDDK','Para, Kredi, Borç':'BDDK / TCMB'};
+const S=RAW.map((o,i)=>({id:i,g:o.g,src:o.src||'',full:o.n,u:o.u,f:o.f,p:o.p,m:new Map(o.p),
+  n:o.n.replace(/\s*\(Parantez[^)]*\)/,'').replace(/\s*\(Mevsim[^)]*\)/,' · MA').replace(/\s+/g,' ').trim(),last:o.p[o.p.length-1][0]}));
+const find=(g,pre,f)=>{const s=S.find(x=>(!g||x.g===g)&&x.n.startsWith(pre)&&(!f||x.f===f));return s?s.id:null};
+const VIEWS=[
+ {k:'ozet',t:'Özet'},
+ {k:'enf',t:'Enflasyon',g:['Enflasyon ve Fiyat'],d:[find(0,'Tüketici Fiyat Endeksi (TÜFE) yıllık'),find(0,'Yurtiçi üretici'),find(0,'Gıda ve alkolsüz')]},
+ {k:'isg',t:'İşgücü ve işsizlik',g:['İşgücü ve işsizlik'],d:[find(0,'İşsizlik oranı',  'Aylık'),find(0,'Genç işsizlik oranı','Aylık')]},
+ {k:'dis',t:'Dış ekonomi',g:['Dış Ticaret','Ödemeler Dengesi','Merkez Bankası Rezervleri','Kamu Borcu ve Dış Borç Göstergeleri'],d:[find(0,'İhracat (Aylık)'),find(0,'İthalat (Aylık)')]},
+ {k:'buy',t:'Büyüme ve güven',g:['Milli Gelir','Sanayi ve Üretim','Talep ve Güven'],d:[find(0,'Tüketici Güven'),find(0,'Reel Kesim Güven Endeksi · MA'),find(0,'Ekonomik Güven')]},
+ {k:'but',t:'Bütçe',g:['Merkezi Yönetim Bütçesi'],d:[find(0,'Gelirler'),find(0,'Harcamalar')]},
+ {k:'par',t:'Para, kredi ve firmalar',g:['Para, Kredi, Borç','Banka ve Finans','Esnaf, Şirket ve İcra İstatistikleri'],d:[find(0,'Mevduatlar'),find(0,'Krediler')]},
+ {k:'bddk',t:'BDDK ayrıntı',b:1,g:null,d:[]},
+ {k:'tum',t:'Tüm göstergeler',g:null,d:[find(0,'Tüketici Fiyat Endeksi (TÜFE) yıllık')]}
+];
+const KPI=[
+ ['TÜFE, yıllık',find(0,'Tüketici Fiyat Endeksi (TÜFE) yıllık')],['İşsizlik oranı (MA)',find(0,'İşsizlik oranı','Aylık')],
+ ['Büyüme, yıllık',find(0,'Büyüme Oranı')],['Cari işlemler dengesi, yıllıklandırılmış',find(0,'Cari işlemler dengesi (Yıllıklandırılmış)')],
+ ['Dış ticaret dengesi, yıllıklandırılmış',find(0,'Dış ticaret dengesi (Yıllıklandırılmış)')],['TCMB resmi rezerv varlıkları',find(0,'Resmi rezerv')],
+ ['Kapasite kullanım oranı (MA)',find(0,'İmalat sanayi kapasite kullanım oranı · MA')],['Tüketici güven endeksi',find(0,'Tüketici Güven')]];
+const MON=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+const fmtL=k=>{let m;if(m=k.match(/^(\d{4})-(\d{2})-(\d{2})$/))return m[3]+'.'+m[2]+'.'+m[1].slice(2);if(m=k.match(/^(\d{4})-(\d{2})$/))return MON[+m[2]-1]+' '+m[1].slice(2);if(m=k.match(/^(\d{4})-Ç(\d)$/))return m[1]+' Ç'+m[2];return k};
+const nf=new Intl.NumberFormat('tr-TR',{maximumFractionDigits:2});
+const short=v=>{const a=Math.abs(v);if(a>=1e9)return nf.format(v/1e9)+' Mr';if(a>=1e6)return nf.format(v/1e6)+' Mn';return nf.format(v)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const COL=()=>[1,2,3,4,5,6].map(i=>css('--c'+i));
+const st={view:'ozet',grp:'',q:'',freq:'',sel:[],from:'',to:'',type:'auto',idx:false};
+const charts={};
+function mk(id,cfg){if(charts[id])charts[id].destroy();const el=document.getElementById(id);if(!el)return;charts[id]=new Chart(el,cfg)}
+function chartCfg(series,o={}){
+  const cols=COL(),mute=css('--mute'),line=css('--line'),fg=css('--fg');
+  const labels=[...new Set(series.flatMap(s=>s.p.map(x=>x[0])))].sort();
+  const units=[...new Set(series.map(s=>s.u))];
+  const index=o.idx||units.length>2;
+  const bar=o.type==='bar'||(o.type==='auto'&&series.every(s=>s.f==='Yıllık'||s.f==='Çeyreklik'));
+  const lo=o.from?labels.indexOf(o.from):0, hi=o.to?labels.indexOf(o.to):labels.length-1;
+  const L=labels.slice(Math.max(lo,0),hi+1);
+  const ds=series.map((s,i)=>{let base=null;
+    const data=L.map(k=>{let v=s.m.get(k);if(v===undefined)return null;if(index){if(base===null){if(v===0)return null;base=v}v=v/base*100}return v});
+    return{label:s.n,data,borderColor:cols[i%6],backgroundColor:bar?cols[i%6]:cols[i%6]+'22',borderWidth:2,pointRadius:L.length>30?0:3,pointHoverRadius:4,tension:.15,spanGaps:true,fill:false,yAxisID:(!index&&units.indexOf(s.u)===1)?'y1':'y'}});
+  const ax=(pos,t)=>({position:pos,title:{display:!!t,text:t,color:mute,font:{size:11}},ticks:{color:mute,callback:v=>short(v),maxTicksLimit:6},grid:{color:line,drawOnChartArea:pos==='left'},border:{display:false}});
+  const scales={x:{ticks:{color:mute,maxRotation:0,autoSkip:true,maxTicksLimit:10,callback:function(v){return fmtL(this.getLabelForValue(v))}},grid:{display:false},border:{color:line}},y:ax('left',index?'Başlangıç = 100':units[0])};
+  if(!index&&units.length>1)scales.y1=ax('right',units[1]);
+  return{type:bar?'bar':'line',data:{labels:L,datasets:ds},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+    plugins:{legend:{display:series.length>1,position:'bottom',labels:{color:fg,boxWidth:12,boxHeight:3,font:{size:12}}},
+      tooltip:{callbacks:{title:i=>fmtL(i[0].label),label:c=>' '+c.dataset.label+': '+(c.parsed.y==null?'–':nf.format(c.parsed.y))+(index?'':' '+series[c.datasetIndex].u)}}},scales}};
+}
+function spark(s){const p=s.p.slice(-24).map(x=>x[1]),mn=Math.min(...p),mx=Math.max(...p),w=240,h=38,r=(mx-mn)||1;
+  const pts=p.map((v,i)=>[p.length>1?i/(p.length-1)*(w-6)+3:w/2,h-4-(v-mn)/r*(h-8)]);const d=pts.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join('');
+  const e=pts[pts.length-1];return`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}L${e[0]} ${h}L${pts[0][0]} ${h}Z" fill="var(--accent)" opacity=".1"/><path d="${d}" fill="none" stroke="var(--accent)" stroke-width="1.8" vector-effect="non-scaling-stroke"/><circle cx="${e[0]}" cy="${e[1]}" r="3" fill="var(--accent)"/></svg>`}
+function kpiCard([t,id]){if(id===null)return'';const s=S[id],n=s.p.length,v=s.p[n-1][1],pv=n>1?s.p[n-2][1]:null,dv=pv===null?null:v-pv;
+  const unit=s.u==='%'?'%':s.u;const big=Math.abs(v)>=1e4?short(v):nf.format(v);
+  return`<button class="card" data-id="${id}" title="${esc(s.full)}"><div class="lbl"><span>${esc(t)}</span></div>
+  <div class="val">${s.u==='%'?'%'+big:big}${s.u==='%'?'':'<small>'+esc(unit)+'</small>'}</div>
+  <div class="sub"><span>${fmtL(s.last)}</span><span>${dv===null?'':(dv>0?'▲ ':dv<0?'▼ ':'')+nf.format(dv)+(s.u==='%'?' puan':'')}</span></div>${spark(s)}</button>`}
+function renderTabs(){document.getElementById('tabs').innerHTML=VIEWS.map(v=>`<button role="tab" data-k="${v.k}" aria-selected="${v.k===st.view}">${v.t}</button>`).join('')}
+function ozet(){
+  document.getElementById('main').innerHTML=`<div class="kpis">${KPI.map(kpiCard).join('')}</div>
+  <div class="grid2"><section class="panel"><h2>Enflasyon</h2><div class="src">TÜFE ve ÜFE yıllık değişim, % · TÜİK</div><div class="chartbox"><canvas id="c1"></canvas></div></section>
+  <section class="panel"><h2>Dış ticaret</h2><div class="src">Aylık ihracat ve ithalat, milyon $ · Ticaret Bakanlığı</div><div class="chartbox"><canvas id="c2"></canvas></div></section></div>`;
+  const a=[find(0,'Tüketici Fiyat Endeksi (TÜFE) yıllık'),find(0,'Yurtiçi üretici')].map(i=>S[i]),b=[find(0,'İhracat (Aylık)'),find(0,'İthalat (Aylık)')].map(i=>S[i]);
+  mk('c1',chartCfg(a,{type:'line'}));mk('c2',chartCfg(b,{type:'bar'}));
+  document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{const id=+c.dataset.id;const v=VIEWS.find(v=>v.g&&v.g.includes(S[id].g))||VIEWS.at(-1);go(v.k,[id])});
+}
+const isB=s=>s.g.startsWith('BDDK ');
+const gname=g=>GRP_NAME[g]||g.replace('BDDK ','BDDK · ');
+function pool(){const v=VIEWS.find(x=>x.k===st.view);return S.filter(s=>(v.b?isB(s):(!isB(s)&&(!v.g||v.g.includes(s.g))))&&(!st.grp||s.g===st.grp)&&(!st.freq||s.f===st.freq)&&(!st.q||s.full.toLowerCase().includes(st.q.toLowerCase())))}
+function explorer(){
+  const v=VIEWS.find(x=>x.k===st.view),inV=s=>v.b?isB(s):(!isB(s)&&(!v.g||v.g.includes(s.g))),gs=[...new Set(S.filter(inV).map(s=>s.g))],fs=[...new Set(S.filter(inV).map(s=>s.f))];
+  document.getElementById('main').innerHTML=`<div class="app"><aside class="panel">
+   <label class="f">Ara<input type="search" id="q" placeholder="Gösterge adı" value="${esc(st.q)}"></label>
+   <div class="row2"><label class="f">Grup<select id="grp"><option value="">Tümü</option>${gs.map(g=>`<option value="${esc(g)}"${g===st.grp?' selected':''}>${esc(gname(g))}</option>`).join('')}</select></label>
+   <label class="f">Sıklık<select id="freq"><option value="">Tümü</option>${fs.map(f=>`<option${f===st.freq?' selected':''}>${f}</option>`).join('')}</select></label></div>
+   <div class="list" id="list"></div><div class="note" id="selnote"></div></aside>
+   <section class="panel"><div class="tools"><div class="row2" style="min-width:min(100%,280px)"><label class="f">Başlangıç<select id="from"></select></label><label class="f">Bitiş<select id="to"></select></label></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><label class="chk"><input type="checkbox" id="idx"${st.idx?' checked':''}>Ortak ölçek (=100)</label>
+    <div class="seg" id="typ"><button data-t="auto" aria-pressed="${st.type==='auto'}">Otomatik</button><button data-t="line" aria-pressed="${st.type==='line'}">Çizgi</button><button data-t="bar" aria-pressed="${st.type==='bar'}">Sütun</button></div></div></div>
+    <div class="chartbox tall"><canvas id="cx"></canvas></div><div class="note" id="cnote"></div>
+    <div class="tools" style="margin-top:12px"><strong style="font-size:13px">Veri tablosu</strong><button class="btn" id="copy">Tabloyu kopyala</button></div><div class="tablewrap" id="tbl"></div></section></div>`;
+  q('q').oninput=e=>{st.q=e.target.value;list()};q('grp').onchange=e=>{st.grp=e.target.value;list()};q('freq').onchange=e=>{st.freq=e.target.value;list()};
+  q('from').onchange=e=>{st.from=e.target.value;draw()};q('to').onchange=e=>{st.to=e.target.value;draw()};q('idx').onchange=e=>{st.idx=e.target.checked;draw()};
+  q('typ').onclick=e=>{const t=e.target.dataset.t;if(!t)return;st.type=t;[...q('typ').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));draw()};
+  q('copy').onclick=copy;list();draw();
+}
+const q=id=>document.getElementById(id);
+function list(){
+  const P0=pool(),big=P0.length>150&&!st.grp&&!st.q,P=big?P0.filter(s=>st.sel.includes(s.id)):P0,by={};P.forEach(s=>(by[s.g]=by[s.g]||[]).push(s));const f0=st.sel.length?S[st.sel[0]].f:null;
+  q('list').innerHTML=Object.keys(by).map(g=>`<h3>${esc(gname(g))}</h3>`+by[g].map(s=>`<label class="${f0&&s.f!==f0&&!st.sel.includes(s.id)?'dis':''}" title="${esc(s.full)}"><input type="checkbox" value="${s.id}"${st.sel.includes(s.id)?' checked':''}><span>${esc(s.n)}<span class="last">${s.f} · ${fmtL(s.last)} · ${esc(s.u)}</span></span></label>`).join('')).join('')||(big?'':'<div class="empty">Eşleşen gösterge yok</div>');
+  if(big)q('list').insertAdjacentHTML('afterbegin','<div class="note" style="margin:0 0 8px">'+P0.length+' gösterge var. Bir grup seçin ya da arayın.</div>');
+  q('list').onchange=e=>{const id=+e.target.value;
+    if(e.target.checked){if(st.sel.length&&S[st.sel[0]].f!==S[id].f){st.sel=[];}if(st.sel.length>=6){e.target.checked=false;return}st.sel.push(id)}else st.sel=st.sel.filter(x=>x!==id);
+    st.from=st.to='';list();draw()};
+}
+function draw(){
+  const ser=st.sel.map(i=>S[i]);q('selnote').textContent=ser.length?ser.length+' gösterge seçili (en çok 6). Farklı sıklıkta bir gösterge seçmek seçimi sıfırlar.':'Soldan en az bir gösterge seçin.';
+  const labels=[...new Set(ser.flatMap(s=>s.p.map(x=>x[0])))].sort();
+  for(const [id,val] of [['from',st.from||labels[0]],['to',st.to||labels.at(-1)]]){q(id).innerHTML=labels.map(l=>`<option value="${l}"${l===val?' selected':''}>${fmtL(l)}</option>`).join('')}
+  if(!ser.length){if(charts.cx){charts.cx.destroy();delete charts.cx}q('tbl').innerHTML='<div class="empty">Grafik ve tablo, seçilen göstergelerle burada görünür.</div>';q('cnote').textContent='';return}
+  const u=new Set(ser.map(s=>s.u));q('cnote').textContent=(u.size>2?'İkiden fazla birim seçildi, seriler başlangıç = 100 olarak gösteriliyor. ':'')+'Kaynak: '+[...new Set(ser.map(s=>s.src))].join(', ')+'. Son dönemler: '+ser.map(s=>fmtL(s.last)).join(', ')+'.';
+  mk('cx',chartCfg(ser,{type:st.type,from:q('from').value,to:q('to').value,idx:st.idx}));
+  const a=labels.indexOf(q('from').value),b=labels.indexOf(q('to').value),L=labels.slice(a,b+1).reverse();
+  q('tbl').innerHTML=`<table><thead><tr><th>Dönem</th>${ser.map(s=>`<th title="${esc(s.full)}">${esc(s.n)}</th>`).join('')}</tr></thead><tbody>${L.map(k=>`<tr><td>${fmtL(k)}</td>${ser.map(s=>`<td>${s.m.has(k)?nf.format(s.m.get(k)):'–'}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+function copy(){const t=q('tbl').querySelector('table');if(!t)return;const txt=[...t.rows].map(r=>[...r.cells].map(c=>c.textContent).join('\t')).join('\n');
+  const done=()=>{q('copy').textContent='Kopyalandı';setTimeout(()=>q('copy').textContent='Tabloyu kopyala',1500)};
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(done).catch(()=>{const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);q('copy').textContent='Seçildi, Ctrl+C ile kopyalayın'})}
+let bLoaded=false;
+async function loadB(){if(bLoaded)return;bLoaded=true;try{const B=await (await fetch('data/bddk_tum.json')).json();B.seriler.forEach(o=>{const i=S.length;S.push({id:i,g:o.g,src:o.src||'BDDK',full:o.n,u:o.u,f:o.f,p:o.p,m:new Map(o.p),n:o.n.startsWith(o.g+' ')?o.n.slice(o.g.length+1):o.n,last:o.p[o.p.length-1][0]})})}catch(e){bLoaded=false;throw e}}
+function go(k,sel){st.view=k;st.q='';st.grp='';st.freq='';st.from=st.to='';st.type='auto';st.idx=false;
+  const v=VIEWS.find(x=>x.k===k);st.sel=(sel||v.d||[]).filter(x=>x!==null);renderTabs();if(v.b&&!bLoaded){q('main').innerHTML='<div class="empty">BDDK serileri yükleniyor…</div>';loadB().then(()=>{if(st.view===k)explorer()}).catch(()=>q('main').innerHTML='<div class="empty">BDDK dosyası yüklenemedi.</div>');return}k==='ozet'?ozet():explorer();try{history.replaceState(null,'','#'+k)}catch(e){}}
+document.getElementById('tabs').onclick=e=>{const k=e.target.dataset.k;if(k)go(k)};
+const lastAll=S.map(s=>s.last).filter(x=>/^\d{4}-\d{2}$/.test(x)).sort().at(-1);
+const gd=(D.guncelleme||'').slice(0,10).split('-').reverse().join('.');
+const nB=S.filter(s=>!isB(s)).length;q('meta').textContent=nB+' gösterge · en yeni aylık dönem: '+fmtL(lastAll)+' · veri çekimi: '+gd+' · TCMB EVDS, BDDK, TÜİK, Hazine ve Maliye Bak.';
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>go(st.view,st.sel));
+const h=location.hash.slice(1);go(VIEWS.some(v=>v.k===h)?h:'ozet');
+})();
+</script>

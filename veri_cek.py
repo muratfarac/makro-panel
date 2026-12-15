@@ -1,0 +1,630 @@
+#!/usr/bin/env python3
+"""
+Makro veri toplayıcı.
+
+Üç kaynağı birleştirir ve data/veri.json dosyasını üretir:
+  1) TCMB EVDS      -> katalogdaki "EVDS'ten çekilecek" göstergeler (API anahtarı gerekir)
+  2) PDF raporlar   -> pdfler/ klasöründeki Türk-İş ve KOSGEB aylık PDF'leri
+     BDDK            -> aylık ve haftalık bültenlerden doğrudan çekim (çalışmazsa bddk/ klasöründeki Excel'ler yedek)
+  3) Elle veri      -> manuel_veri.csv (icra, atıl işgücü gibi otomatik gelmeyenler)
+
+Kullanım:
+  export EVDS_API_KEY="..."          # anahtarı koda yazma
+  python veri_cek.py                 # hepsi
+  python veri_cek.py --sadece pdf    # yalnızca PDF'ler
+  python veri_cek.py --dene          # yazmadan, ne bulduğunu ekrana basar
+  python veri_cek.py --bddk-tum      # BDDK'nın tüm sekmelerini data/bddk_tum.json'a yazar (uzun sürer)
+
+Gerekenler: pip install requests openpyxl pypdf
+"""
+import argparse, csv, json, os, re, sys, time
+from datetime import date
+from pathlib import Path
+
+KATALOG = "Gosterge_Katalogu_Taslak_v2.xlsx"
+PDF_DIR = Path("pdfler")
+MANUEL = Path("manuel_veri.csv")
+OUT = Path("data/veri.json")
+EVDS_URL = "https://evds3.tcmb.gov.tr/igmevdsms-dis/"
+BASLANGIC = "01-01-2015"
+
+AYLAR = {"OCAK": 1, "SUBAT": 2, "MART": 3, "NISAN": 4, "MAYIS": 5, "HAZIRAN": 6,
+         "TEMMUZ": 7, "AGUSTOS": 8, "EYLUL": 9, "EKIM": 10, "KASIM": 11, "ARALIK": 12}
+_FOLD = str.maketrans("İıÇçĞğÖöŞşÜü", "IiCcGgOoSsUu")
+
+
+def fold(s):
+    """Türkçe harfleri sadeleştirip büyük harfe çevirir (regex'ler bu biçime göre)."""
+    return s.translate(_FOLD).upper()
+
+
+def sayi(s):
+    """'31.224' -> 31224.0, '3,58' -> 3.58, '-10,6' -> -10.6"""
+    s = s.strip().replace("%", "")
+    if "," in s:
+        s = s.replace(".", "").replace(",", ".")
+    elif re.fullmatch(r"-?\d{1,3}(\.\d{3})+", s):
+        s = s.replace(".", "")
+    return float(s)
+
+
+# ---------------------------------------------------------------- EVDS
+def evds_tarih(t):
+    t = str(t).strip()
+    if m := re.fullmatch(r"(\d{4})-(\d{1,2})", t):
+        return f"{m[1]}-{int(m[2]):02d}"
+    if m := re.fullmatch(r"(\d{1,2})-(\d{1,2})-(\d{4})", t):
+        return f"{m[3]}-{int(m[2]):02d}-{int(m[1]):02d}"
+    if m := re.fullmatch(r"(\d{4})-Q(\d)", t):
+        return f"{m[1]}-Ç{m[2]}"
+    return t
+
+
+def evds_cek(requests, anahtar, kod, formul, bas=BASLANGIC):
+    bit = date.today().strftime("%d-%m-%Y")
+    url = (f"{EVDS_URL}series={kod}&startDate={bas}&endDate={bit}&type=json"
+           + (f"&formulas={formul}" if formul else ""))
+    for deneme in range(3):
+        r = requests.get(url, headers={"key": anahtar}, timeout=60)
+        if r.status_code == 200:
+            break
+        if r.status_code == 403:
+            raise SystemExit("EVDS 403: API anahtarı eksik veya hatalı.")
+        time.sleep(2 * (deneme + 1))
+    else:
+        raise RuntimeError(f"{kod}: HTTP {r.status_code}")
+    pts = {}
+    for it in r.json().get("items", []):
+        # değer alanı seri koduyla başlar (TP_AB_TOPLAM); Tarih, UNIXTIME, YEARWEEK gibi yardımcı alanlar atlanır
+        on = kod.upper().replace(".", "_")
+        alan = [k for k in it if k.upper().startswith(on)] or \
+               [k for k in it if k not in ("Tarih", "UNIXTIME", "YEARWEEK")]
+        if not alan or it.get(alan[0]) in (None, ""):
+            continue
+        try:
+            pts[evds_tarih(it["Tarih"])] = round(float(it[alan[0]]), 4)
+        except (TypeError, ValueError):
+            continue
+    return sorted(pts.items())
+
+
+def katalog_oku(yol):
+    import openpyxl
+    ws = openpyxl.load_workbook(yol, data_only=True)["Gösterge Kataloğu"]
+    rows = list(ws.iter_rows(values_only=True))
+    h = {k: i for i, k in enumerate(rows[0])}
+    out = []
+    for r in rows[1:]:
+        if r[h["EVDS Durumu"]] not in ("Doğrudan seri", "EVDS dönüşümü") or not r[h["EVDS Seri Kodu"]]:
+            continue
+        m = re.search(r"formulas=(\d)", str(r[h["EVDS Dönüşümü / Hesap"]] or ""))
+        out.append(dict(no=r[h["No"]], g=r[h["Blok"]], n=r[h["Gösterge"]], u=r[h["Birim"]] or "",
+                        f=r[h["Sıklık"]], kod=r[h["EVDS Seri Kodu"]], formul=int(m[1]) if m else 0))
+    return out
+
+
+def evds_modulu(args):
+    import requests
+    anahtar = os.environ.get("EVDS_API_KEY")
+    if not anahtar:
+        raise SystemExit("EVDS_API_KEY ortam değişkeni tanımlı değil.")
+    gostergeler = katalog_oku(args.katalog)
+    onbellek, sonuc, hata = {}, [], []
+    for g in gostergeler:
+        k = (g["kod"], g["formul"])
+        try:
+            if k not in onbellek:
+                onbellek[k] = evds_cek(requests, anahtar, *k)
+            p = onbellek[k]
+        except Exception as e:  # tek seri hatası tümünü durdurmasın
+            hata.append(f'{g["no"]} {g["kod"]}: {e}')
+            continue
+        if p:
+            sonuc.append(dict(id=f'evds-{g["no"]}', g=g["g"], n=g["n"], u=g["u"], f=g["f"],
+                              src=f'TCMB EVDS {g["kod"]}' + (f' (formül {g["formul"]})' if g["formul"] else ""), p=p))
+    print(f"EVDS: {len(sonuc)} gösterge, {len(onbellek)} benzersiz çağrı, {len(hata)} hata")
+    for h in hata:
+        print("  HATA", h)
+    return sonuc
+
+
+# ---------------------------------------------------------------- PDF'ler
+def donem_bul(metin, dosya):
+    m = re.search(r"(OCAK|SUBAT|MART|NISAN|MAYIS|HAZIRAN|TEMMUZ|AGUSTOS|EYLUL|EKIM|KASIM|ARALIK)\s+(20\d\d)", fold(metin[:3000]))
+    if not m:
+        m = re.search(r"(OCAK|SUBAT|MART|NISAN|MAYIS|HAZIRAN|TEMMUZ|AGUSTOS|EYLUL|EKIM|KASIM|ARALIK)\D{0,3}(20\d\d)", fold(dosya))
+    return f"{m[2]}-{AYLAR[m[1]]:02d}" if m else None
+
+
+def turkis_ayristir(metin):
+    t = re.sub(r"\s+", " ", fold(metin))
+    v = {}
+    if m := re.search(r"ACLIK SINIRI\)?\s*([\d.]+)\s*TL", t):
+        v["Açlık Sınırı"] = ("TL", sayi(m[1]))
+    if m := re.search(r"YOKSULLUK SINIRI\)?\s*(?:[^\d]{0,60}?)([\d.]{5,})\s*TL", t):
+        v["Yoksulluk Sınırı"] = ("TL", sayi(m[1]))
+    if m := re.search(r"MUTFAK ENFLASYONU AYLIK %\s*(-?[\d,]+) ON IKI AYLIK %\s*(-?[\d,]+)", t):
+        v["TÜRK-İŞ mutfak enflasyonu (aylık)"] = ("%", sayi(m[1]))
+        v["TÜRK-İŞ mutfak enflasyonu (12 aylık)"] = ("%", sayi(m[2]))
+    return v
+
+
+def kosgeb_ayristir(metin):
+    """Tablo 2/3: satır = 'Etiket önceki_yıl bu_yıl değişim%'. İkinci sayı içinde bulunulan yıl."""
+    v, bolum = {}, None
+    for satir in metin.splitlines():
+        s = fold(satir).strip()
+        if s.startswith("KURULAN"):
+            bolum = "Kurulan"
+        elif s.startswith("KAPANAN"):
+            bolum = "Kapanan"
+        elif s.startswith("TASFIYE"):
+            bolum = None
+        for etiket, ad in (("SIRKET", "şirket"), ("KOOPERATIF", "kooperatif"),
+                           ("GERCEK KISI TICARI ISLETMESI", "gerçek kişi ticari işletmesi")):
+            if bolum and s.startswith(etiket) and (m := re.findall(r"-?\d[\d.]*(?:,\d+)?", s[len(etiket):])):
+                if len(m) >= 2 and f"{bolum} {ad}" not in v:
+                    v[f"{bolum} {ad} (TOBB)"] = ("Adet", sayi(m[1]))
+        for etiket, ad in (("SICIL TERKIN", "Esnaf sicil terkin"), ("MESLEK TERKIN", "Esnaf meslek terkin")):
+            if s.startswith(etiket) and (m := re.findall(r"-?\d[\d.]*(?:,\d+)?", s[len(etiket):])) and len(m) >= 2 and ad not in v:
+                v[ad] = ("Adet", sayi(m[1]))
+    return v
+
+
+def pdf_metni(yol):
+    from pypdf import PdfReader
+    return "\n".join((p.extract_text() or "") for p in PdfReader(str(yol)).pages)
+
+
+def pdf_modulu(args):
+    seri = {}
+    if not PDF_DIR.exists():
+        print(f"PDF: {PDF_DIR}/ klasörü yok, atlandı")
+        return []
+    for yol in sorted(PDF_DIR.glob("*.pdf")):
+        metin = pdf_metni(yol)
+        f = fold(yol.name)
+        if "ACLIK" in f or "TURK-IS" in f or "TURK_IS" in f:
+            kaynak, v = "Türk-İş", turkis_ayristir(metin)
+        elif "KURULAN" in f or "KOSGEB" in f:
+            kaynak, v = "KOSGEB (TOBB/TESK)", kosgeb_ayristir(metin)
+        else:
+            print(f"PDF {yol.name}: tür anlaşılamadı, atlandı")
+            continue
+        donem = donem_bul(metin, yol.name)
+        print(f"PDF {yol.name}: dönem={donem}, bulunan={len(v)} -> {', '.join(f'{k}={x[1]}' for k, x in v.items()) or 'HİÇBİR ŞEY'}")
+        if not donem:
+            continue
+        for ad, (birim, deger) in v.items():
+            s = seri.setdefault(ad, dict(id=f"pdf-{fold(ad)[:30]}", g="PDF raporlar", n=ad, u=birim, f="Aylık", src=kaynak, p={}))
+            s["p"][donem] = deger
+    for s in seri.values():
+        s["p"] = sorted(s["p"].items())
+    return list(seri.values())
+
+
+# ---------------------------------------------------------------- BDDK (canlı çekim + Excel yedek)
+BDDK_DIR = Path("bddk")
+BDDK_ONBELLEK = Path("bddk_onbellek")
+BDDK_AYLIK = "https://www.bddk.org.tr/BultenAylik/"
+BDDK_HAFTALIK = "https://www.bddk.org.tr/BultenHaftalik/"
+BDDK_TABLO_NO = {"KARZARAR": 2, "TUKETICI": 4, "KOBI": 6}  # aylık bülten sekme numaraları
+# tür -> [(satır no, seri adı, sütun başlığı)]; başlık None ise "Toplam" sütunu alınır
+BDDK_ISTEK = {
+    "TUKETICI": [(1, "Tüketici kredileri", None), (9, "Bireysel kredi kartları", None),
+                 (13, "Takipteki tüketici kredileri", None), (17, "Takipteki bireysel kredi kartları", None),
+                 (18, "Takipteki tüketici kredileri ve kredi kartları toplamı", None)],
+    "KOBI": [(1, "KOBİ nakdi kredileri", "TOPLAM NAKDI KREDILER"), (1, "Takipteki KOBİ kredileri", "TOPLAM TAKIPTEKI KREDILER")],
+    "KARZARAR": [(2, "Bankaların tüketici kredi faiz gelirleri", None), (3, "Bankaların kredi kartı faiz gelirleri", None)],
+}
+BDDK_BIRIKIMLI = {"KARZARAR"}  # Kar-Zarar yıl içi birikimli; aylığı fark alınarak çıkarılır
+# haftalık bülten: sekme id -> [(satır kodu, seri adı)]  (son sütun TOPLAM alınır, birim milyon TL)
+BDDK_HAFTALIK_ISTEK = {
+    289: [("1.0.1", "Toplam krediler"), ("1.0.2", "Tüketici kredileri ve bireysel kredi kartları"), ("1.0.11", "KOBİ kredileri")],
+    290: [("2.0.1", "Takipteki alacaklar"), ("2.0.9", "Takipteki tüketici kredileri ve bireysel kredi kartları"),
+          ("2.0.4", "Takipteki KOBİ kredileri")],
+}
+
+
+def bddk_ayristir(tur, baslik, satirlar):
+    """baslik: sütun adları; satirlar: [taraf, no, ad, ...değerler] listeleri (Excel ve JSON için ortak)."""
+    sonuc = {}
+    for no, ad, bas in BDDK_ISTEK[tur]:
+        for r in satirlar:
+            if r[0] != "Sektör" or r[1] != no:
+                continue
+            if bas:
+                idx = next((i for i, h in enumerate(baslik) if fold(str(h or "")) == bas), None)
+            else:
+                idx = max(i for i, v in enumerate(r) if isinstance(v, (int, float)))
+            if idx is not None and idx < len(r) and isinstance(r[idx], (int, float)):
+                sonuc[ad] = float(r[idx])
+            break
+    return sonuc
+
+
+def bddk_tur_donem(baslik_metni):
+    metin = fold(str(baslik_metni or ""))
+    tur = "TUKETICI" if metin.startswith("TUKETICI KREDILERI") else "KOBI" if metin.startswith("KOBI") \
+        else "KARZARAR" if metin.startswith("KAR") else None
+    m = re.search(r"DONEM:\s*(\d{4})/(\d{1,2})", metin)
+    return (tur, f"{m[1]}-{int(m[2]):02d}") if tur and m else (None, None)
+
+
+def bddk_excel_kayitlari():
+    """bddk/ klasöründeki Excel dışa aktarımları -> [(tür, dönem, {ad: değer})]"""
+    if not BDDK_DIR.exists():
+        return []
+    import openpyxl
+    out = []
+    for yol in sorted(BDDK_DIR.glob("*.xlsx")):
+        rows = [list(r) for r in openpyxl.load_workbook(yol, data_only=True).worksheets[0].iter_rows(values_only=True)]
+        tur, donem = bddk_tur_donem(rows[0][2] if rows and len(rows[0]) > 2 else "")
+        if not tur:
+            print(f"BDDK {yol.name}: tür veya dönem anlaşılamadı, atlandı")
+            continue
+        out.append((tur, donem, bddk_ayristir(tur, rows[0], rows[1:])))
+    return out
+
+
+def ay_listesi(baslangic):
+    y, m = map(int, baslangic.split("-"))
+    bugun = date.today()
+    while (y, m) <= (bugun.year, bugun.month):
+        yield y, m
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+
+
+def bddk_aylik_canli(oturum, baslangic):
+    BDDK_ONBELLEK.mkdir(exist_ok=True)
+    oturum.get(BDDK_AYLIK, timeout=60)
+    bugun = date.today()
+    out = []
+    for y, m in ay_listesi(baslangic):
+        taze = (bugun.year * 12 + bugun.month) - (y * 12 + m) <= 2  # son 2 ay her seferinde yeniden çekilir
+        for tur, tablo in BDDK_TABLO_NO.items():
+            onb = BDDK_ONBELLEK / f"aylik_{tablo}_{y}-{m:02d}.json"
+            if onb.exists() and not taze:
+                metin = onb.read_text(encoding="utf-8")
+            else:
+                r = oturum.post(BDDK_AYLIK + "tr/Home/BasitRaporGetir",
+                                data=dict(tabloNo=tablo, yil=y, ay=m, paraBirimi="TL", taraf=10001),
+                                headers={"X-Requested-With": "XMLHttpRequest", "Referer": BDDK_AYLIK}, timeout=60)
+                metin = r.text
+                time.sleep(0.4)
+            try:
+                j = json.loads(metin).get("Json") or {}
+                rows = [x["cell"] for x in j["data"]["rows"]]
+            except Exception:
+                continue  # henüz yayımlanmamış dönem
+            t, donem = bddk_tur_donem(j.get("caption"))
+            if t != tur or donem != f"{y}-{m:02d}":
+                continue
+            onb.write_text(metin, encoding="utf-8")
+            out.append((tur, donem, bddk_ayristir(tur, j["colNames"], rows)))
+    return out
+
+
+AYAD = {"OCAK": 1, "SUBAT": 2, "MART": 3, "NISAN": 4, "MAYIS": 5, "HAZIRAN": 6, "TEMMUZ": 7, "AGUSTOS": 8,
+        "EYLUL": 9, "EKIM": 10, "KASIM": 11, "ARALIK": 12}
+
+
+def bddk_haftalik_tablo(html_metni, istek):
+    import html as _h
+    s = html_metni[html_metni.index('id="Tablo"'):]
+    s = s[:s.index("</table>")]
+    kod_deger = {}
+    for m in re.finditer(r'<tr class="satir".*?</tr>', s, re.S):
+        r = m.group(0)
+        kod = re.search(r"ShowModalGraph\('([^']+)'", r)
+        vals = re.findall(r'class="sutun solaYasla"[^>]*>\s*([^<]*)<', r)
+        if kod and vals:
+            kod_deger[kod[1]] = sayi(_h.unescape(vals[-1]).strip())
+    return {ad: kod_deger[k] for k, ad in istek if k in kod_deger}
+
+
+def bddk_haftalik_canli(oturum, baslangic):
+    r = oturum.get(BDDK_HAFTALIK, timeout=60)
+    tok = re.search(r'name="__RequestVerificationToken" type="hidden" value="([^"]+)"', r.text)
+    if not tok:
+        raise RuntimeError("haftalık bültende doğrulama kodu bulunamadı")
+    tok = tok[1]
+    donemler = []
+    for m in re.finditer(r'<option value="(\d+)" class="Yil-(\d{4}) YilDonem"[^>]*>\s*([^</]+)/(\d+)', r.text):
+        import html as _h
+        ay = AYAD.get(fold(_h.unescape(m[3]).strip()))
+        if ay:
+            donemler.append((int(m[1]), date(int(m[2]), ay, int(m[4]))))
+    by, bm = map(int, baslangic.split("-"))
+    donemler = sorted(d for d in donemler if d[1] >= date(by, bm, 1))
+    BDDK_ONBELLEK.mkdir(exist_ok=True)
+    out, son = [], donemler[-3:]
+    for did, tarih in donemler:
+        onb = BDDK_ONBELLEK / f"haftalik_{did}.json"
+        if onb.exists() and (did, tarih) not in son:
+            v = json.loads(onb.read_text(encoding="utf-8"))
+        else:
+            oturum.post(BDDK_HAFTALIK + "tr/Home/DonemDegistir",
+                        data={"__RequestVerificationToken": tok, "yil": tarih.year, "donemId": did, "para": "TL"}, timeout=60)
+            v = {}
+            for tablo, istek in BDDK_HAFTALIK_ISTEK.items():
+                h = oturum.post(BDDK_HAFTALIK, data={"__RequestVerificationToken": tok, "tabloId": tablo}, timeout=60).text
+                if f"{tarih.day} " not in h[h.find("Tarih:"):h.find("Tarih:") + 120] and "Tarih:" in h:
+                    print(f"  uyarı: haftalık dönem {did} beklenen tarihle ({tarih}) eşleşmedi")
+                v.update(bddk_haftalik_tablo(h, istek))
+            onb.write_text(json.dumps(v, ensure_ascii=False), encoding="utf-8")
+            time.sleep(0.4)
+        out.append((tarih.isoformat(), v))
+    return out
+
+
+def bddk_seri_olustur(aylik, haftalik):
+    seri = {}
+    for tur, donem, v in aylik:
+        for ad, deger in v.items():
+            ad2 = ad + (" (yıl içi birikimli)" if tur in BDDK_BIRIKIMLI else "")
+            s = seri.setdefault(ad2, dict(id=f"bddk-{len(seri)}", g="Banka ve Finans", n=ad2, u="Milyon TL", f="Aylık",
+                                          src="BDDK Aylık Bülten", p={}, _b=tur in BDDK_BIRIKIMLI, _ad=ad))
+            s["p"][donem] = deger
+    for s in list(seri.values()):
+        b, ad = s.pop("_b"), s.pop("_ad")
+        if b:
+            aylik_d = {}
+            for d, x in s["p"].items():
+                onceki = f"{d[:4]}-{int(d[5:]) - 1:02d}"
+                if d[5:] == "01":
+                    aylik_d[d] = x
+                elif onceki in s["p"]:
+                    aylik_d[d] = round(x - s["p"][onceki], 3)  # önceki ay yoksa hesaplanamaz
+            seri[ad + " (aylık)"] = dict(id=s["id"] + "-a", g=s["g"], n=ad + " (aylık)", u=s["u"], f="Aylık",
+                                         src=s["src"] + ", birikimliden fark", p=sorted(aylik_d.items()))
+    for tarih, v in haftalik:
+        for ad, deger in v.items():
+            s = seri.setdefault(ad + " (haftalık)", dict(id=f"bddk-h{len(seri)}", g="Para, Kredi, Borç", n=ad + " (haftalık)",
+                                                         u="Milyon TL", f="Haftalık", src="BDDK Haftalık Bülten", p={}))
+            s["p"][tarih] = deger
+    for s in seri.values():
+        if isinstance(s["p"], dict):
+            s["p"] = sorted(s["p"].items())
+    return [s for s in seri.values() if s["p"]]  # boş seri (ör. tek ayda aylık fark) çıkmaz
+
+
+def bddk_modulu(args):
+    aylik, haftalik = [], []
+    try:
+        import requests
+        oturum = requests.Session()
+        oturum.headers["User-Agent"] = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/159.0 Safari/537.36"
+        aylik = bddk_aylik_canli(oturum, args.bddk_baslangic)
+        print(f"BDDK aylık: {len(aylik)} tablo/dönem")
+        haftalik = bddk_haftalik_canli(oturum, args.bddk_baslangic)
+        print(f"BDDK haftalık: {len(haftalik)} hafta")
+    except Exception as e:
+        print(f"BDDK canlı çekim hatası: {e}")
+    if not aylik:  # canlı çekim çalışmadıysa bddk/ klasöründeki Excel'lere dön
+        aylik = bddk_excel_kayitlari()
+        print(f"BDDK Excel yedeği: {len(aylik)} dosya")
+    return bddk_seri_olustur(aylik, haftalik)
+
+
+# ---------------------------------------------------------------- BDDK: tüm sekmeler (aylık 17, haftalık 9)
+BDDK_AYLIK_SEKMELER = {1: "Bilanço", 2: "Kar Zarar", 3: "Krediler", 4: "Tüketici Kredileri", 5: "Sektörel Kredi Dağılımı",
+                       6: "KOBİ Kredileri", 7: "Sendikasyon Sekürizasyon Kredileri", 8: "Menkul Kıymetler",
+                       9: "Mevduat Türler İtibarıyla", 10: "Mevduat Vade İtibarıyla", 11: "Likidite Durumu",
+                       12: "Sermaye Yeterliliği", 13: "Yabancı Para Pozisyonu", 14: "Bilanço Dışı İşlemler",
+                       15: "Rasyolar", 16: "Diğer Bilgiler", 17: "Yurt Dışı Şube Rasyoları"}
+BDDK_HAFTALIK_SEKMELER = {289: "Krediler", 290: "Takipteki Alacaklar", 291: "Menkul Değerler", 292: "Mevduat",
+                          293: "Diğer Bilanço Kalemleri", 294: "Bilanço Dışı İşlemler",
+                          295: "Bankalarda Saklanan Menkul Değerler - 1", 296: "Bankalarda Saklanan Menkul Değerler - 2",
+                          297: "Yabancı Para Pozisyonu"}
+
+
+def bddk_aylik_tum_satirlar(j):
+    """JSON yanıtı -> (birim, [(sıra, ad, kolon, değer, birim)]). Hücre düzeni: taraf, sıra, ad, font, değerler..."""
+    m = re.search(r"\(([^)]*)\)", j.get("caption") or "")
+    birim = m[1].strip() if m else ""
+    out = []
+    for x in j["data"]["rows"]:
+        c = x["cell"]
+        for i in range(4, len(c)):
+            if i >= len(j["colNames"]):
+                break
+            v = c[i]
+            if isinstance(v, str):  # Rasyolar gibi sekmelerde sayılar metin ("12,5") gelebilir
+                try:
+                    v = sayi(v)
+                except ValueError:
+                    continue
+            if isinstance(v, (int, float)) and not isinstance(v, bool):
+                ad_ = str(c[2]).strip()
+                kol_ = str(j["colNames"][i]).strip()
+                bu = birim
+                if not bu:  # Rasyolar gibi sekmelerde birim başlıkta değil, etiketin sonunda: "... (%)", "(Bin TL)"
+                    mm = re.search(r"\(([^()]*)\)\s*$", ad_)
+                    bu = mm[1].strip() if mm and mm[1].strip() in ("%", "Bin TL", "Kişi", "Gün", "Adet", "Milyon TL") \
+                        else ("%" if kol_ == "Rasyo" else kol_)
+                out.append((c[1], ad_, kol_, float(v), bu))
+    return birim, out
+
+
+def bddk_haftalik_tum_tablo(html_metni):
+    """HTML -> (tablo başlığı, [(kod, etiket, {kolon: değer})])"""
+    import html as _h
+    if 'id="Tablo"' not in html_metni:
+        return "", []
+    s = html_metni[html_metni.index('id="Tablo"'):]
+    s = s[:s.index("</table>")]
+    ths = [re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", "", t))).strip() for t in re.findall(r"<th[^>]*>(.*?)</th>", s, re.S)]
+    baslik = ths[1] if len(ths) > 1 else ""
+    satirlar = []
+    for m in re.finditer(r'<tr class="satir".*?</tr>', s, re.S):
+        r = m.group(0)
+        kod = re.search(r"ShowModalGraph\('([^']+)'", r)
+        et = re.search(r'<td class="ortala">(.*?)</td>', r, re.S)
+        if not kod or not et:
+            continue
+        label = re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", "", et[1])).replace("\xa0", " ")).strip()
+        vals = {}
+        for kol, ham in re.findall(r'<td data-label="([^"]*)"[^>]*class="sutun[^"]*"[^>]*>\s*([^<]*)<', r):
+            try:
+                vals[_h.unescape(kol).strip()] = sayi(_h.unescape(ham).strip())
+            except ValueError:
+                pass
+        if vals:
+            satirlar.append((kod[1], label, vals))
+    return baslik, satirlar
+
+
+def bddk_tum_modulu(args):
+    import requests
+    BDDK_ONBELLEK.mkdir(exist_ok=True)
+    o = requests.Session()
+    o.headers["User-Agent"] = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/159.0 Safari/537.36"
+    seri = {}
+
+    def ekle(id_, g, n, u, f, src, nokta, deger):
+        s = seri.setdefault(id_, dict(id=id_, g=g, n=n, u=u, f=f, src=src, p={}))
+        s["p"][nokta] = deger
+
+    # --- aylık
+    o.get(BDDK_AYLIK, timeout=60)
+    bugun = date.today()
+    gecerli_aylar = set()  # başlığında "Dönem:" yazan sekmelerle doğrulanmış aylar
+    for y, m in ay_listesi(args.bddk_baslangic):
+        taze = (bugun.year * 12 + bugun.month) - (y * 12 + m) <= 2
+        durum = []
+        for tablo, ad in BDDK_AYLIK_SEKMELER.items():
+            onb = BDDK_ONBELLEK / f"aylik_{tablo}_{y}-{m:02d}.json"
+            if onb.exists() and not taze:
+                metin = onb.read_text(encoding="utf-8")
+            else:
+                try:
+                    metin = o.post(BDDK_AYLIK + "tr/Home/BasitRaporGetir",
+                                   data=dict(tabloNo=tablo, yil=y, ay=m, paraBirimi="TL", taraf=10001),
+                                   headers={"X-Requested-With": "XMLHttpRequest", "Referer": BDDK_AYLIK}, timeout=60).text
+                except Exception as e:
+                    durum.append(f"{tablo}:HATA"); continue
+                time.sleep(0.4)
+            try:
+                j = json.loads(metin)["Json"]
+                birim, satirlar = bddk_aylik_tum_satirlar(j)
+            except Exception:
+                durum.append(f"{tablo}:yok")
+                if m == 10:
+                    (BDDK_ONBELLEK / f"yok_aylik_{tablo}_{y}-{m:02d}.txt").write_text(metin[:20000], encoding="utf-8")
+                continue
+            baslik_f = fold(j.get("caption") or "")
+            donem_var = "DONEM:" in baslik_f
+            donem_ok = bool(re.search(rf"DONEM:\s*{y}/{m}\b", baslik_f)) if donem_var else (y, m) in gecerli_aylar
+            if donem_ok and donem_var:
+                gecerli_aylar.add((y, m))
+            if not satirlar or not donem_ok:
+                durum.append(f"{tablo}:yok")
+                if m == 10 or (y, m) == (bugun.year, bugun.month - 1):  # tanı için ham yanıtı sakla
+                    (BDDK_ONBELLEK / f"yok_aylik_{tablo}_{y}-{m:02d}.txt").write_text(metin[:20000], encoding="utf-8")
+                continue
+            onb.write_text(metin, encoding="utf-8")
+            for sira, ad2, kol, deger, bu in satirlar:
+                ekle(f"bddka-{tablo}-{sira}-{kol}", f"BDDK Aylık › {ad}", f"{ad2} [{kol}]", bu, "Aylık",
+                     "BDDK Aylık Bülten", f"{y}-{m:02d}", deger)
+            durum.append(f"{tablo}:{len(satirlar)}")
+        print(f"aylık {y}-{m:02d}: " + " ".join(durum))
+
+    # --- haftalık
+    r = o.get(BDDK_HAFTALIK, timeout=60)
+    tok = re.search(r'name="__RequestVerificationToken" type="hidden" value="([^"]+)"', r.text)
+    if tok:
+        import html as _h
+        tok = tok[1]
+        donemler = []
+        for m in re.finditer(r'<option value="(\d+)" class="Yil-(\d{4}) YilDonem"[^>]*>\s*([^</]+)/(\d+)', r.text):
+            ay = AYAD.get(fold(_h.unescape(m[3]).strip()))
+            if ay:
+                donemler.append((int(m[1]), date(int(m[2]), ay, int(m[4]))))
+        by, bm = map(int, args.bddk_baslangic.split("-"))
+        donemler = sorted(d for d in donemler if d[1] >= date(by, bm, 1))
+        son = donemler[-3:]
+        for did, tarih in donemler:
+            onb = BDDK_ONBELLEK / f"haftalik_tum_{did}.json"
+            if onb.exists() and (did, tarih) not in son:
+                veri = json.loads(onb.read_text(encoding="utf-8"))
+            else:
+                o.post(BDDK_HAFTALIK + "tr/Home/DonemDegistir",
+                       data={"__RequestVerificationToken": tok, "yil": tarih.year, "donemId": did, "para": "TL"}, timeout=60)
+                veri = {}
+                for tablo in BDDK_HAFTALIK_SEKMELER:
+                    try:
+                        h = o.post(BDDK_HAFTALIK, data={"__RequestVerificationToken": tok, "tabloId": tablo}, timeout=60).text
+                        veri[str(tablo)] = bddk_haftalik_tum_tablo(h)
+                    except Exception:
+                        veri[str(tablo)] = ["", []]
+                    time.sleep(0.3)
+                onb.write_text(json.dumps(veri, ensure_ascii=False), encoding="utf-8")
+            n = 0
+            for tablo, (baslik, satirlar) in veri.items():
+                for kod, et, vals in satirlar:
+                    for kol, deger in vals.items():
+                        ekle(f"bddkh-{kod}-{kol}", f"BDDK Haftalık › {BDDK_HAFTALIK_SEKMELER[int(tablo)]}", f"{et} [{kol}]",
+                             "Milyon TL", "Haftalık", "BDDK Haftalık Bülten", tarih.isoformat(), deger)
+                        n += 1
+            print(f"haftalık {tarih}: {n} değer")
+    else:
+        print("haftalık: doğrulama kodu bulunamadı")
+    for s in seri.values():
+        s["p"] = sorted(s["p"].items())
+    print(f"BDDK tüm sekmeler: {len(seri)} seri")
+    return list(seri.values())
+
+
+# ---------------------------------------------------------------- Elle veri
+def manuel_modulu(args):
+    """manuel_veri.csv sütunları: grup;gosterge;birim;siklik;donem;deger;kaynak"""
+    if not MANUEL.exists():
+        return []
+    seri = {}
+    with open(MANUEL, encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f, delimiter=";"):
+            if not r.get("deger", "").strip():
+                continue
+            s = seri.setdefault(r["gosterge"], dict(id=f"manuel-{len(seri)}", g=r["grup"], n=r["gosterge"], u=r["birim"],
+                                                     f=r["siklik"], src=r.get("kaynak") or "Elle giriş", p={}))
+            s["p"][r["donem"]] = sayi(r["deger"])
+    for s in seri.values():
+        s["p"] = sorted(s["p"].items())
+    print(f"Elle veri: {len(seri)} gösterge")
+    return list(seri.values())
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--katalog", default=KATALOG)
+    ap.add_argument("--bddk-baslangic", default="2026-01", help="BDDK verisinin başlangıç ayı (YYYY-AA)")
+    ap.add_argument("--sadece", choices=["evds", "pdf", "bddk", "manuel"])
+    ap.add_argument("--dene", action="store_true", help="dosya yazmadan özet göster")
+    ap.add_argument("--bddk-tum", action="store_true", help="BDDK'nın tüm aylık (17) ve haftalık (9) sekmelerini data/bddk_tum.json'a yaz")
+    args = ap.parse_args()
+    if args.bddk_tum:
+        seri = bddk_tum_modulu(args)
+        if not args.dene:
+            yol = OUT.parent / "bddk_tum.json"
+            yol.parent.mkdir(exist_ok=True)
+            yol.write_text(json.dumps(dict(guncelleme=date.today().isoformat(), seriler=seri), ensure_ascii=False,
+                                      separators=(",", ":")), encoding="utf-8")
+            print(f"{len(seri)} seri -> {yol}")
+        return
+    modul = {"evds": evds_modulu, "pdf": pdf_modulu, "bddk": bddk_modulu, "manuel": manuel_modulu}
+    tum = []
+    for ad, fn in modul.items():
+        if not args.sadece or args.sadece == ad:
+            tum += fn(args)
+    if args.dene:
+        print(f"\nToplam {len(tum)} seri (dosya yazılmadı)")
+        return
+    OUT.parent.mkdir(exist_ok=True)
+    OUT.write_text(json.dumps(dict(guncelleme=date.today().isoformat(), seriler=tum), ensure_ascii=False,
+                              separators=(",", ":")), encoding="utf-8")
+    print(f"\n{len(tum)} seri -> {OUT}")
+
+
+if __name__ == "__main__":
+    main()
