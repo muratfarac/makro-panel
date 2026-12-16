@@ -17,7 +17,7 @@ Kullanım:
 
 Gerekenler: pip install requests openpyxl pypdf
 """
-import argparse, csv, json, os, re, sys, time
+import argparse, csv, io, json, os, re, sys, time
 try:
     sys.stdout.reconfigure(line_buffering=True)  # GitHub Actions logunda satırlar anında görünsün
 except Exception:
@@ -1285,6 +1285,159 @@ def eurostat_modulu(args=None):
 
 
 
+# ---- Türkiye için BIS ve OECD serileri (EVDS ve TÜİK'te bulunmayanlar) ----
+DK_GRUP = "Dış kaynaklar (BIS, OECD) › "
+BIS_TABAN = "https://stats.bis.org/api/v2/data/dataflow/BIS/"
+OECD_TABAN = "https://sdmx.oecd.org/public/rest/data/"
+# veri seti, süzgeç (sütun: değer), konu, birim, kaynak notu
+BIS_SERILER = [
+    ("WS_EER", dict(REF_AREA="TR", FREQ="M", EER_TYPE="R", EER_BASKET="B"), "Reel efektif döviz kuru (geniş sepet, 64 ekonomi)", "Endeks, 2020=100", "BIS efektif döviz kurları"),
+    ("WS_EER", dict(REF_AREA="TR", FREQ="M", EER_TYPE="N", EER_BASKET="B"), "Nominal efektif döviz kuru (geniş sepet, 64 ekonomi)", "Endeks, 2020=100", "BIS efektif döviz kurları"),
+    ("WS_CREDIT_GAP", dict(BORROWERS_CTY="TR", FREQ="Q", TC_BORROWERS="P", TC_LENDERS="A", CG_DTYPE="A"), "Özel sektör kredi/GSYH oranı", "%", "BIS kredi/GSYH açığı"),
+    ("WS_CREDIT_GAP", dict(BORROWERS_CTY="TR", FREQ="Q", TC_BORROWERS="P", TC_LENDERS="A", CG_DTYPE="C"), "Özel sektör kredi/GSYH açığı (trendden sapma)", "Yüzde puan", "BIS kredi/GSYH açığı"),
+    ("WS_DSR", dict(BORROWERS_CTY="TR", FREQ="Q", DSR_BORROWERS="P"), "Özel sektör borç servis oranı", "%", "BIS borç servis oranları"),
+    ("WS_SPP", dict(REF_AREA="TR", FREQ="Q", VALUE="R", UNIT_MEASURE="771"), "Konut fiyatları, reel yıllık değişim", "%", "BIS konut fiyatları"),
+    ("WS_SPP", dict(REF_AREA="TR", FREQ="Q", VALUE="N", UNIT_MEASURE="771"), "Konut fiyatları, nominal yıllık değişim", "%", "BIS konut fiyatları"),
+]
+_BIS_CPP = {("0", "B"): "Ofis fiyatları, Türkiye geneli", ("0", "C"): "Perakende mülk fiyatları, Türkiye geneli",
+            ("0", "D"): "Ofis ve perakende fiyatları, Türkiye geneli", ("2", "B"): "Ofis fiyatları, İstanbul",
+            ("2", "C"): "Perakende mülk fiyatları, İstanbul", ("2", "D"): "Ofis ve perakende fiyatları, İstanbul"}
+OECD_SERILER = [
+    ("OECD.SDD.STES", "DSD_STES@DF_CLI", "4.1", dict(MEASURE="LI", ADJUSTMENT="AA", TRANSFORMATION="IX", FREQ="M"),
+     "Bileşik öncü gösterge (CLI, genlik uyarlamalı)", "Endeks, uzun dönem ort.=100", "OECD öncü göstergeler"),
+    ("OECD.SDD.STES", "DSD_STES@DF_CLI", "4.1", dict(MEASURE="BCICP", ADJUSTMENT="AA", TRANSFORMATION="IX", FREQ="M"),
+     "İş güveni (OECD, genlik uyarlamalı)", "Endeks, uzun dönem ort.=100", "OECD öncü göstergeler"),
+    ("OECD.SDD.STES", "DSD_STES@DF_CLI", "4.1", dict(MEASURE="CCICP", ADJUSTMENT="AA", TRANSFORMATION="IX", FREQ="M"),
+     "Tüketici güveni (OECD, genlik uyarlamalı)", "Endeks, uzun dönem ort.=100", "OECD öncü göstergeler"),
+    ("OECD.ECO.MPD", "DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES", "1.0", dict(MEASURE="HPI", FREQ="Q"), "Nominal konut fiyat endeksi", "Endeks, 2015=100", "OECD analitik konut fiyatları"),
+    ("OECD.ECO.MPD", "DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES", "1.0", dict(MEASURE="RHP", FREQ="Q"), "Reel konut fiyat endeksi", "Endeks, 2015=100", "OECD analitik konut fiyatları"),
+    ("OECD.ECO.MPD", "DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES", "1.0", dict(MEASURE="RPI", FREQ="Q"), "Kira endeksi", "Endeks, 2015=100", "OECD analitik konut fiyatları"),
+    ("OECD.ECO.MPD", "DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES", "1.0", dict(MEASURE="HPI_RPI", FREQ="Q"), "Konut fiyat/kira oranı", "Endeks, 2015=100", "OECD analitik konut fiyatları"),
+]
+
+
+def _dk_seri(ad, birim, kaynak, gozlem, ek=""):
+    """gozlem: [(TIME_PERIOD, değer)] -> panel serisi. Günlük ve yıllık dönemler alınmaz."""
+    p, sik = {}, None
+    for d, v in gozlem:
+        dn, f = _tuik_donem(d)
+        if not dn or f == "Yıllık":
+            continue
+        try:
+            p[dn] = round(float(v), 3)
+        except ValueError:
+            continue
+        sik = f
+    if not p:
+        return None
+    kimlik = "dk-" + re.sub(r"[^a-z0-9]+", "-", fold(ad).lower()).strip("-") + ek
+    konu = next((v for k, v in (("efektif", "Kur ve rekabetçilik"), ("kredi/gsyh", "Kredi ve borç"), ("borç servis", "Kredi ve borç"),
+                                ("konut", "Konut ve gayrimenkul"), ("gayrimenkul", "Konut ve gayrimenkul"), ("öncü", "Öncü göstergeler")) if k in kaynak.lower()), "Diğer")
+    return dict(id=kimlik, g=DK_GRUP + konu, n=ad, u=birim, f=sik, src=kaynak + " (Türkiye)",
+                p=sorted([k, v] for k, v in p.items()))
+
+
+def _dk_al(oturum, url, params, zaman=120):
+    for deneme in range(2):
+        try:
+            r = oturum.get(url, params=params, timeout=zaman)
+        except Exception as ex:
+            print(f"  {type(ex).__name__}")
+            time.sleep(3)
+            continue
+        return r
+    return None
+
+
+def turkiye_dis_kaynak_modulu(args=None):
+    """BIS ve OECD'den yalnızca Türkiye serileri. Anahtar gerekmez. Bir kaynak başarısız olursa o kaynağın
+    önceki serileri data/veri.json'dan korunur."""
+    import requests
+    oturum = requests.Session()
+    bitis = time.time() + 480
+    seriler, hata = [], 0
+    onceki = {}
+    try:
+        for s in json.loads(OUT.read_text(encoding="utf-8")).get("seriler", []):
+            if s["id"].startswith("dk-"):
+                onceki[s["id"]] = s
+    except Exception:
+        pass
+    # --- BIS: veri setini bir kez alıp Türkiye satırlarını ayıklar
+    onbellek = {}
+    for kod, suzgec, ad, birim, kaynak in BIS_SERILER + [("WS_CPP", {}, "", "", "")]:
+        if kod in onbellek:
+            continue
+        if time.time() > bitis:
+            break
+        r = _dk_al(oturum, BIS_TABAN + f"{kod}/1.0/*", {"format": "csv", "startPeriod": "2010-01"})
+        if r is None or r.status_code != 200:
+            print(f"  BIS {kod}: alınamadı ({getattr(r, 'status_code', '-')})")
+            hata += 1
+            onbellek[kod] = None
+            continue
+        okuyucu = csv.DictReader(io.StringIO(r.text))
+        onbellek[kod] = [s for s in okuyucu if (s.get("REF_AREA") or s.get("BORROWERS_CTY")) == "TR"]
+    for kod, suzgec, ad, birim, kaynak in BIS_SERILER:
+        satirlar = onbellek.get(kod)
+        if not satirlar:
+            continue
+        sec = [s for s in satirlar if all(s.get(k) == v for k, v in suzgec.items())]
+        sr = _dk_seri(ad, birim, "BIS " + kaynak.replace("BIS ", ""), [(s["TIME_PERIOD"], s["OBS_VALUE"]) for s in sec])
+        if sr:
+            seriler.append(sr)
+        else:
+            print(f"  BIS {kod}: {ad} için veri bulunamadı")
+            hata += 1
+    for (alan, tur), ad in _BIS_CPP.items():
+        satirlar = onbellek.get("WS_CPP") or []
+        sec = [s for s in satirlar if s.get("FREQ") == "Q" and s.get("COVERED_AREA") == alan and s.get("RE_TYPE") == tur]
+        sr = _dk_seri(ad, "Endeks", "BIS ticari gayrimenkul fiyatları", [(s["TIME_PERIOD"], s["OBS_VALUE"]) for s in sec], ek=f"-{alan}{tur}".lower())
+        if sr:
+                        seriler.append(sr)
+        elif satirlar:
+            hata += 1
+    # --- OECD
+    boyutlar = {}
+    for ajans, akis, surum, suzgec, ad, birim, kaynak in OECD_SERILER:
+        kod = (ajans, akis, surum)
+        if kod not in onbellek:
+            if time.time() > bitis:
+                break
+            boyut = boyutlar.get(kod, 11)
+            r = None
+            for _ in range(3):
+                r = _dk_al(oturum, OECD_TABAN + f"{ajans},{akis},{surum}/TUR" + "." * (boyut - 1), {"format": "csvfile", "startPeriod": "2010-01"})
+                m = re.search(r"expecting (\d+) got", r.text) if r is not None and r.status_code == 403 else None
+                if m and int(m.group(1)) != boyut:
+                    boyut = int(m.group(1))
+                    continue
+                break
+            if r is None or r.status_code != 200:
+                print(f"  OECD {akis}: alınamadı ({getattr(r, 'status_code', '-')})")
+                hata += 1
+                onbellek[kod] = None
+                continue
+            onbellek[kod] = list(csv.DictReader(io.StringIO(r.text)))
+        satirlar = onbellek.get(kod)
+        if not satirlar:
+            continue
+        sec = [s for s in satirlar if all(s.get(k) == v for k, v in suzgec.items())]
+        sr = _dk_seri(ad, birim, kaynak, [(s["TIME_PERIOD"], s["OBS_VALUE"]) for s in sec])
+        if sr:
+            seriler.append(sr)
+        else:
+            print(f"  OECD {akis}: {ad} için veri bulunamadı")
+            hata += 1
+    yeni = {s["id"] for s in seriler}
+    for k, s in onceki.items():
+        if k not in yeni:
+            seriler.append(s)
+            print(f"  önceki değer korundu: {s['n']}")
+    print(f"BIS/OECD Türkiye: {len(seriler)} seri, {hata} hata")
+    return seriler
+
+
 IMF_DIR = Path("imf")
 IMF_GOSTERGE = {
     "NGDP_RPCH": ("Büyüme, IMF WEO (tahminli)", "%"),
@@ -1408,7 +1561,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--katalog", default=KATALOG)
     ap.add_argument("--bddk-baslangic", default="2026-01", help="BDDK verisinin başlangıç ayı (YYYY-AA)")
-    ap.add_argument("--sadece", choices=["evds", "pdf", "bddk", "manuel", "icra", "tuik"])
+    ap.add_argument("--sadece", choices=["evds", "pdf", "bddk", "manuel", "icra", "tuik", "dis"])
     ap.add_argument("--icra-baslangic", default="2024-01", help="UYAP icra verisinin başlangıç ayı (YYYY-AA)")
     ap.add_argument("--dene", action="store_true", help="dosya yazmadan özet göster")
     ap.add_argument("--bddk-tum", action="store_true", help="BDDK'nın tüm aylık (17) ve haftalık (9) sekmelerini data/bddk_tum.json'a yaz")
@@ -1442,7 +1595,7 @@ def main():
         except Exception as ex:
             print("Uluslararası modül atlandı:", ex)
         args.bddk_tum = False  # aşağıdaki ana akış (EVDS, BDDK seçili, PDF, elle) da çalışsın
-    modul = {"evds": evds_modulu, "pdf": pdf_modulu, "bddk": bddk_modulu, "icra": uyap_icra_modulu, "tuik": tuik_modulu, "manuel": manuel_modulu}
+    modul = {"evds": evds_modulu, "pdf": pdf_modulu, "bddk": bddk_modulu, "icra": uyap_icra_modulu, "tuik": tuik_modulu, "dis": turkiye_dis_kaynak_modulu, "manuel": manuel_modulu}
     tum = []
     for ad, fn in modul.items():
         if not args.sadece or args.sadece == ad:
