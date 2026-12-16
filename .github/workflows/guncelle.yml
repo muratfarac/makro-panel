@@ -22,6 +22,7 @@ jobs:
       - name: Veriyi çek
         env:
           EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
+          TUIK_SDMX_API_KEY: ${{ secrets.TUIK_SDMX_API_KEY }}
         run: python veri_cek.py --bddk-tum
       - name: Panel verisini birleştir
         run: python merge.py
