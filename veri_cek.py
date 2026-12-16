@@ -1141,9 +1141,9 @@ EUROSTAT_TABAN = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0
 EUROSTAT_ULKE = {"TR": "Türkiye", "DE": "Almanya", "FR": "Fransa", "IT": "İtalya", "ES": "İspanya", "PL": "Polonya",
                  "HU": "Macaristan", "RO": "Romanya", "EU27_2020": "AB 27", "EA21": "Avro bölgesi", "US": "ABD", "CN": "Çin",
                  "IN": "Hindistan", "BR": "Brezilya", "MX": "Meksika", "ZA": "Güney Afrika", "ID": "Endonezya", "KR": "Güney Kore"}
-_AB = ["TR", "DE", "FR", "IT", "ES", "PL", "HU", "RO", "EU27_2020", "EA21"]
-_G20 = ["US", "CN", "IN", "BR", "MX", "ZA", "ID", "KR"]
-_TUM = list(EUROSTAT_ULKE)
+_AB = ["TR"]
+_G20 = []
+_TUM = ["TR"]
 _GUVEN = {"BS-ICI-BAL": ("Sanayi güven göstergesi", "Puan"), "BS-SCI-BAL": ("Hizmet güven göstergesi", "Puan"),
           "BS-RCI-BAL": ("Perakende güven göstergesi", "Puan"), "BS-CCI-BAL": ("İnşaat güven göstergesi", "Puan"),
           "BS-CSMCI-BAL": ("Tüketici güven göstergesi", "Puan"), "BS-ESI-I": ("Ekonomik duyarlılık endeksi", "Endeks")}
@@ -1151,8 +1151,6 @@ _GUVEN = {"BS-ICI-BAL": ("Sanayi güven göstergesi", "Puan"), "BS-SCI-BAL": ("H
 EUROSTAT_SERILER = [
     dict(e="tufe", kod="prc_hicp_minr", f={"unit": ["RCH_A"], "coicop18": ["TOTAL"]}, geo=_AB,
          konu="Enflasyon (TÜFE) yıllık değişim, aylık, Eurostat", u="%", src="Eurostat HICP (uyumlaştırılmış TÜFE)"),
-    dict(e="tufeg20", kod="prc_ipc_g20", f={"unit": ["RCH_A"]}, geo=_G20,
-         konu="Enflasyon (TÜFE) yıllık değişim, aylık, Eurostat", u="%", src="Eurostat G20 TÜFE (ulusal TÜFE)"),
     dict(e="issiz", kod="une_rt_m", f={"s_adj": ["SA"], "unit": ["PC_ACT"], "age": ["TOTAL"], "sex": ["T"]}, geo=_TUM,
          konu="İşsizlik oranı, aylık, MA, Eurostat", u="%", src="Eurostat işgücü anketi"),
     dict(e="issizg", kod="une_rt_m", f={"s_adj": ["SA"], "unit": ["PC_ACT"], "age": ["Y_LT25"], "sex": ["T"]}, geo=_TUM,
