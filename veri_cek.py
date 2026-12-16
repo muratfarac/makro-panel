@@ -694,31 +694,104 @@ ULKE_GOSTERGE = [
 ]
 
 
-# ---------------------------------------------------------------- UYAP icra ve iflas istatistikleri
+# ---------------------------------------------------------------- UYAP adalet istatistikleri (tüm tablolar)
 UYAP_RAPOR = "https://istatistikler.uyap.gov.tr/vatandas_giris/tr/{g:02d}_{a:02d}_{y}/rapor.html"
 UYAP_ONBELLEK = Path("uyap_onbellek.json")
-UYAP_ETIKET = "icra dairelerindeki icra (esas) ve iflas dosya sayilari"
+UYAP_ORNEK = Path("uyap_ornek.html")  # en son okunan sayfa, yapı değişirse incelemek için
+UYAP_ICRA = "icra dairelerindeki icra (esas) ve iflas dosya sayilari"
 UYAP_AD = "İcra Dairelerindeki İcra (Esas) ve İflas Dosya Sayıları"
-UYAP_GRUP = "Esnaf, Şirket ve İcra İstatistikleri"
+UYAP_ICRA_GRUP = "Esnaf, Şirket ve İcra İstatistikleri"
+UYAP_GRUP = "Adalet İstatistikleri (UYAP)"
+_SAYI = re.compile(r"^-?\d{1,3}(?:\.\d{3})+$|^-?\d+$|^-?\d+,\d+$")
+
+
+def _uyap_sayi(s):
+    s = s.strip().replace("\xa0", " ").strip()
+    if not _SAYI.match(s):
+        return None
+    return float(s.replace(".", "").replace(",", ".")) if "," in s else int(s.replace(".", ""))
+
+
+def uyap_tablolari_oku(html_metni):
+    """Sayfadaki her tabloyu (başlık metni, sütun adları, satır etiketi, değerler) olarak çıkarır."""
+    from html.parser import HTMLParser
+
+    class P(HTMLParser):
+        def __init__(s):
+            super().__init__(convert_charrefs=True)
+            s.son_metin, s.yigin, s.tablolar = "", [], []
+        def handle_starttag(s, tag, a):
+            if tag == "table":
+                s.yigin.append(dict(baslik=s.son_metin, satirlar=[], satir=None, hucre=None))
+            elif s.yigin and tag == "tr":
+                s.yigin[-1]["satir"] = []
+            elif s.yigin and tag in ("td", "th"):
+                s.yigin[-1]["hucre"] = []
+        def handle_endtag(s, tag):
+            if not s.yigin:
+                return
+            T = s.yigin[-1]
+            if tag in ("td", "th") and T["hucre"] is not None:
+                if T["satir"] is not None:
+                    T["satir"].append(re.sub(r"\s+", " ", "".join(T["hucre"])).strip())
+                T["hucre"] = None
+            elif tag == "tr" and T["satir"] is not None:
+                if any(T["satir"]):
+                    T["satirlar"].append(T["satir"])
+                T["satir"] = None
+            elif tag == "table":
+                s.tablolar.append(s.yigin.pop())
+        def handle_data(s, d):
+            if s.yigin and s.yigin[-1]["hucre"] is not None:
+                s.yigin[-1]["hucre"].append(d)
+            elif not s.yigin and d.strip():
+                s.son_metin = re.sub(r"\s+", " ", d).strip()
+
+    p = P()
+    p.feed(html_metni)
+    cikti = []
+    for T in p.tablolar:
+        basliklar, sutun = [], None
+        for satir in T["satirlar"]:
+            sayilar = [_uyap_sayi(h) for h in satir[1:]]
+            if len([x for x in sayilar if x is not None]) >= 1 and satir[0] and _uyap_sayi(satir[0]) is None:
+                if sutun is None and basliklar:
+                    sutun = basliklar[-1]
+                degerler = {}
+                kay = 1 if (sutun and len(sutun) >= len(satir)) else 0  # başlık satırında boş ilk hücre yoksa kaydırma yok
+                for i, v in enumerate(sayilar):
+                    if v is None:
+                        continue
+                    j = i + kay
+                    ad = sutun[j] if sutun and j < len(sutun) and sutun[j] else f"Sütun {i + 1}"
+                    degerler[ad] = v
+                if degerler:
+                    cikti.append(dict(bolum=T["baslik"] or "Diğer", etiket=satir[0], deger=degerler))
+            elif not any(_uyap_sayi(h) is not None for h in satir):
+                basliklar.append(satir)
+    return cikti
 
 
 def uyap_rapor_ayristir(html_metni):
-    """Günlük rapor sayfasındaki icra tablosundan beş sayıyı okur:
-    günlük gelen, günlük çıkan, yıl içinde gelen, yıl içinde çıkan, seçili gün derdest."""
-    import html as _h
-    duz = re.sub(r"<[^>]+>", " ", html_metni)
-    duz = re.sub(r"\s+", " ", _h.unescape(duz))
-    kat = fold(duz).lower()
-    i = kat.rfind(UYAP_ETIKET)  # ilki başlık, sonuncusu tablo satırının etiketi
-    if i < 0:
-        return None
-    sayilar = re.findall(r"\d{1,3}(?:\.\d{3})+|\d+", duz[i + len(UYAP_ETIKET):])[:5]
-    if len(sayilar) < 5:
-        return None
-    g_gelen, g_cikan, y_gelen, y_cikan, derdest = [int(x.replace(".", "")) for x in sayilar]
-    if not (y_gelen >= g_gelen and y_cikan >= g_cikan and derdest > 100000):
-        return None  # tablo yapısı beklenenden farklı, yanlış sayı yazmayalım
-    return dict(gelen=y_gelen, cikan=y_cikan, derdest=derdest)
+    """Sayfadaki tüm tabloları okur. Sonuç {anahtar: sayı}; anahtar 'bölüm || satır || sütun'.
+    Günlük sütunlar tek günün değeri olduğu için atılır; yıl içi birikimli ve derdest sütunları alınır.
+    İcra tablosu sağlamlık kontrolünden geçmezse sayfa reddedilir."""
+    satirlar = uyap_tablolari_oku(html_metni)
+    sonuc, icra_var = {}, False
+    for s in satirlar:
+        for sutun, v in s["deger"].items():
+            if fold(sutun).lower().startswith("gunluk"):
+                continue
+            sonuc[f"{s['bolum']} || {s['etiket']} || {sutun}"] = v
+        if fold(s["etiket"]).lower() == UYAP_ICRA:
+            d = {fold(k).lower(): v for k, v in s["deger"].items()}
+            gelen = next((v for k, v in d.items() if "yil" in k and "gelen" in k), None)
+            cikan = next((v for k, v in d.items() if "yil" in k and "cikan" in k), None)
+            derdest = next((v for k, v in d.items() if "derdest" in k), None)
+            if None in (gelen, cikan, derdest) or derdest < 100000 or gelen < 1:
+                return None
+            icra_var = True
+    return sonuc if icra_var else None
 
 
 def _uyap_getir(oturum, gun):
@@ -736,15 +809,34 @@ def _uyap_getir(oturum, gun):
         return None
     for kod in ("utf-8", "cp1254"):
         try:
-            return uyap_rapor_ayristir(r.content.decode(kod))
+            metin = r.content.decode(kod)
         except UnicodeDecodeError:
             continue
+        UYAP_ORNEK.write_text(metin, encoding="utf-8")
+        return uyap_rapor_ayristir(metin)
     return None
 
 
+def _uyap_seri_adi(anahtar):
+    """(grup, ad, tür) üretir. İcra tablosu eski Excel adlarıyla eşleşir, böylece Excel'deki satırın yerini alır."""
+    bolum, etiket, sutun = [x.strip() for x in anahtar.split("||")]
+    k = fold(sutun).lower()
+    tur = "stok" if "derdest" in k or ("secili gun" in k) else "birikimli"
+    if fold(etiket).lower() == UYAP_ICRA:
+        if "yil" in k and "gelen" in k:
+            return UYAP_ICRA_GRUP, f"{UYAP_AD} (Yıl İçinde Gelen/ Birikimli)", "birikimli"
+        if "yil" in k and "cikan" in k:
+            return UYAP_ICRA_GRUP, f"{UYAP_AD} (Yıl İçinde Çıkan/ Birikimli)", "birikimli"
+        if "derdest" in k:
+            return UYAP_ICRA_GRUP, f"{UYAP_AD} (Derdest, ay sonu)", "stok"
+    ek = "ay sonu" if tur == "stok" else "yıl içi birikimli"
+    ad = f"{etiket} - {sutun} ({ek})" if fold(bolum).lower() != fold(etiket).lower() else f"{etiket} ({sutun}, {ek})"
+    return UYAP_GRUP, f"{bolum} › {ad}", tur
+
+
 def uyap_icra_modulu(args):
-    """UYAP İstatistik Bilgi Sistemi'nin günlük raporlarından, her ayın son gününe ait yıl içi birikimli gelen/çıkan
-    ve derdest icra-iflas dosya sayılarını okur. Tamamlanmış aylar önbelleğe alınır."""
+    """UYAP İstatistik Bilgi Sistemi'nin günlük raporlarından her ayın son gününe ait değerleri okur
+    (sayfadaki tüm tablolar). Tamamlanmış aylar önbelleğe alınır."""
     import calendar, requests
     from datetime import timedelta
     baslangic = getattr(args, "icra_baslangic", "2024-01")
@@ -759,8 +851,8 @@ def uyap_icra_modulu(args):
         ay_sonu = date(y, m, calendar.monthrange(y, m)[1])
         if ay_sonu >= bugun:  # ay henüz bitmedi
             break
-        if anahtar in onbellek:
-            veri[anahtar] = onbellek[anahtar]
+        if anahtar in onbellek and isinstance(onbellek[anahtar], dict) and "v" in onbellek[anahtar]:
+            veri[anahtar] = onbellek[anahtar]["v"]
         else:
             sonuc = None
             for geri in range(0, 4):  # rapor o gün yoksa en fazla 3 gün öncesine bak
@@ -771,12 +863,11 @@ def uyap_icra_modulu(args):
                     hata.append(f"{anahtar}: {str(ex)[:100]}")
                     break
                 if sonuc:
-                    sonuc["tarih"] = gun.isoformat()
+                    onbellek[anahtar] = dict(tarih=gun.isoformat(), v=sonuc)
+                    veri[anahtar] = sonuc
                     break
                 time.sleep(0.5)
-            if sonuc:
-                veri[anahtar] = onbellek[anahtar] = sonuc
-            else:
+            if not sonuc:
                 hata.append(f"{anahtar}: rapor okunamadı")
             time.sleep(0.5)
         m += 1
@@ -784,36 +875,37 @@ def uyap_icra_modulu(args):
             y, m = y + 1, 1
     if veri and not args.dene:
         UYAP_ONBELLEK.write_text(json.dumps(onbellek, ensure_ascii=False, indent=0), encoding="utf-8")
-    anahtarlar = sorted(veri)
-    if not anahtarlar:
-        print(f"UYAP icra: veri yok, {len(hata)} hata", hata[:3])
+    aylar = sorted(veri)
+    if not aylar:
+        print(f"UYAP: veri yok, {len(hata)} hata", hata[:3])
         return []
     src = "UYAP İstatistik Bilgi Sistemi (Adalet Bakanlığı)"
-    def seri(id_, ad, nokta):
-        return dict(id=id_, g=UYAP_GRUP, n=ad, u="Adet", f="Aylık", src=src, p=nokta)
-    gelen = [[k, veri[k]["gelen"]] for k in anahtarlar]
-    cikan = [[k, veri[k]["cikan"]] for k in anahtarlar]
-    derdest = [[k, veri[k]["derdest"]] for k in anahtarlar]
-    def aylik(nokta):  # birikimli seriden aylık fark; ocakta birikimli değerin kendisi
-        sonuc, onceki = [], None
-        for k, v in nokta:
-            if k.endswith("-01"):
-                sonuc.append([k, v])
-            elif onceki is not None and onceki[0] == f"{k[:4]}-{int(k[5:7]) - 1:02d}":
-                sonuc.append([k, v - onceki[1]])
-            onceki = (k, v)
-        return sonuc
-    cikti = [
-        seri("uyap-gelen-birikimli", f"{UYAP_AD} (Yıl İçinde Gelen/ Birikimli)", gelen),
-        seri("uyap-cikan-birikimli", f"{UYAP_AD} (Yıl İçinde Çıkan/ Birikimli)", cikan),
-        seri("uyap-derdest", f"{UYAP_AD} (Derdest, ay sonu)", derdest),
-        seri("uyap-gelen-aylik", f"{UYAP_AD} (Aylık Gelen)", aylik(gelen)),
-        seri("uyap-cikan-aylik", f"{UYAP_AD} (Aylık Çıkan)", aylik(cikan)),
-    ]
-    print(f"UYAP icra: {len(anahtarlar)} ay ({anahtarlar[0]} - {anahtarlar[-1]}), {len(hata)} hata")
+    anahtarlar = sorted({k for a in aylar for k in veri[a]})
+    cikti = []
+    for i, k in enumerate(anahtarlar):
+        grup, ad, tur = _uyap_seri_adi(k)
+        nokta = [[a, veri[a][k]] for a in aylar if k in veri[a]]
+        if len(nokta) < 1:
+            continue
+        kimlik = "uyap-" + re.sub(r"[^a-z0-9]+", "-", fold(ad).lower()).strip("-")[:90] + f"-{i}"
+        cikti.append(dict(id=kimlik, g=grup, n=ad, u="Adet", f="Aylık", src=src, p=nokta))
+        if tur == "birikimli":  # aylık fark: ocakta birikimli değerin kendisi
+            fark, onceki = [], None
+            for a, v in nokta:
+                if a.endswith("-01"):
+                    fark.append([a, v])
+                elif onceki and onceki[0] == f"{a[:4]}-{int(a[5:7]) - 1:02d}":
+                    fark.append([a, v - onceki[1]])
+                onceki = (a, v)
+            if fark:
+                ad2 = ad.replace("(Yıl İçinde Gelen/ Birikimli)", "(Aylık Gelen)").replace("(Yıl İçinde Çıkan/ Birikimli)", "(Aylık Çıkan)")
+                if ad2 == ad:
+                    ad2 = ad.replace("yıl içi birikimli", "aylık değişim")
+                cikti.append(dict(id=kimlik + "-aylik", g=grup, n=ad2, u="Adet", f="Aylık", src=src, p=fark))
+    print(f"UYAP: {len(aylar)} ay ({aylar[0]} - {aylar[-1]}), {len(anahtarlar)} satır/sütun, {len(cikti)} seri, {len(hata)} hata")
     for h in hata[:5]:
         print("  hata:", h)
-    return [c for c in cikti if c["p"]]
+    return cikti
 
 
 IMF_DIR = Path("imf")
