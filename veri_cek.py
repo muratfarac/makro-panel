@@ -389,12 +389,91 @@ def bddk_seri_olustur(aylik, haftalik):
     return [s for s in seri.values() if s["p"]]  # boş seri (ör. tek ayda aylık fark) çıkmaz
 
 
+
+def bddk_eksik_ara_sertifika(host, port=443, taban=None):
+    """Sunucu ara sertifikayı göndermiyorsa, yaprak sertifikadaki "CA Issuers" (AIA) adresinden
+    ara sertifikayı indirir ve güvenilen kök listesiyle birleştirip dosya yolunu döndürür.
+    Doğrulama kapatılmaz: zincir yine güvenilen köke kadar doğrulanır."""
+    import ssl, tempfile, requests, certifi
+    from cryptography import x509
+    from cryptography.x509.oid import ExtensionOID, AuthorityInformationAccessOID
+    from cryptography.hazmat.primitives import serialization, hashes
+    pem = ssl.get_server_certificate((host, port))  # yalnızca herkese açık sertifikayı okur
+    cert = x509.load_pem_x509_certificate(pem.encode())
+    ekler = []
+    for _ in range(4):
+        try:
+            aia = cert.extensions.get_extension_for_oid(ExtensionOID.AUTHORITY_INFORMATION_ACCESS).value
+        except x509.ExtensionNotFound:
+            break
+        adres = next((d.access_location.value for d in aia
+                      if d.access_method == AuthorityInformationAccessOID.CA_ISSUERS), None)
+        if not adres:
+            break
+        ham = requests.get(adres, timeout=30).content
+        try:
+            cert = x509.load_der_x509_certificate(ham)
+        except ValueError:
+            cert = x509.load_pem_x509_certificate(ham)
+        ekler.append(cert.public_bytes(serialization.Encoding.PEM).decode())
+        if cert.issuer == cert.subject:
+            break
+    if not ekler:
+        return None
+    with open(taban or certifi.where(), encoding="utf-8") as f:
+        kok = f.read()
+    # Güvenlik: indirilen zincir, güvenilen kök listesindeki bir köke imza zinciriyle bağlanmalı.
+    # Aksi halde sunucunun gösterdiği adres sahte bir sertifika yedirmek için kullanılabilirdi.
+    zincir = [x509.load_pem_x509_certificate(e.encode()) for e in ekler]
+    kokler = [x509.load_pem_x509_certificate(b.encode()) for b in
+              re.findall(r"-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----", kok, re.S)]
+    try:
+        onceki = x509.load_pem_x509_certificate(pem.encode())
+        for c in zincir:
+            onceki.verify_directly_issued_by(c)
+            onceki = c
+    except Exception:
+        return None
+    if not any(onceki.fingerprint(hashes.SHA256()) == k.fingerprint(hashes.SHA256()) for k in kokler):
+        baglandi = False
+        for k in kokler:
+            if k.subject == onceki.issuer:
+                try:
+                    onceki.verify_directly_issued_by(k)
+                    baglandi = True
+                    break
+                except Exception:
+                    continue
+        if not baglandi:
+            return None
+    yol = Path(tempfile.gettempdir()) / "bddk_ca_paketi.pem"
+    yol.write_text(kok + "\n" + "\n".join(ekler), encoding="utf-8")
+    return str(yol)
+
+
+def bddk_ssl_ayarla(oturum):
+    """Önce normal doğrulamayla dener. BDDK ara sertifikayı göndermediği için GitHub Actions gibi
+    ortamlarda hata alınabiliyor; bu durumda eksik ara sertifika indirilip doğrulama açık kalarak denenir."""
+    import requests
+    try:
+        oturum.get(BDDK_AYLIK, timeout=60)
+        return
+    except requests.exceptions.SSLError:
+        print("BDDK: sertifika zinciri eksik, ara sertifika indiriliyor (doğrulama açık kalıyor).")
+    yol = bddk_eksik_ara_sertifika("www.bddk.org.tr")
+    if not yol:
+        raise SystemExit("BDDK sertifika zinciri tamamlanamadı.")
+    oturum.verify = yol
+    oturum.get(BDDK_AYLIK, timeout=60)
+    print("BDDK: zincir tamamlandı.")
+
 def bddk_modulu(args):
     aylik, haftalik = [], []
     try:
         import requests
         oturum = requests.Session()
         oturum.headers["User-Agent"] = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/159.0 Safari/537.36"
+        bddk_ssl_ayarla(oturum)
         aylik = bddk_aylik_canli(oturum, args.bddk_baslangic)
         print(f"BDDK aylık: {len(aylik)} tablo/dönem")
         haftalik = bddk_haftalik_canli(oturum, args.bddk_baslangic)
@@ -480,6 +559,7 @@ def bddk_tum_modulu(args):
     BDDK_ONBELLEK.mkdir(exist_ok=True)
     o = requests.Session()
     o.headers["User-Agent"] = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/159.0 Safari/537.36"
+    bddk_ssl_ayarla(o)
     seri = {}
 
     def ekle(id_, g, n, u, f, src, nokta, deger):
