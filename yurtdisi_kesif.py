@@ -4,9 +4,10 @@ import json, sys, time
 import requests
 
 TABAN = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
-ULKELER = ["TR", "DE", "FR", "IT", "ES", "PL", "HU", "RO", "EU27_2020", "EA21", "US"]
+ULKELER = ["TR", "DE", "FR", "IT", "ES", "PL", "HU", "RO", "EU27_2020", "EA21", "US", "CN", "IN", "BR", "MX", "ZA", "ID", "KR"]
 SETLER = [  # (kod, açıklama)
-    ("prc_hicp_manr", "Uyumlaştırılmış TÜFE, yıllık değişim"),
+    ("prc_hicp_minr", "TÜFE (ECOICOP 2), aylık endeks ve değişim oranları"),
+    ("prc_ipc_g20", "G20 ülkeleri TÜFE (genel)"),
     ("une_rt_m", "Aylık işsizlik oranı"),
     ("namq_10_gdp", "Çeyreklik GSYH"),
     ("sts_inpr_m", "Sanayi üretim endeksi"),
