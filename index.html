@@ -38,6 +38,22 @@ button:focus-visible,select:focus-visible,input:focus-visible,.card:focus-visibl
 .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-bottom:16px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-width:0}
 .card:hover{border-color:var(--accent)}
+.kpibar{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.kpibar .note{margin:0 auto 0 0}
+.cardw{position:relative;min-width:0}
+.cardw .card{width:100%;height:100%;cursor:default;padding-top:40px}
+.acts{position:absolute;top:8px;right:8px;display:flex;gap:4px}
+.acts button{background:var(--bg);border:1px solid var(--line);color:var(--fg);border-radius:4px;font:inherit;font-size:12px;padding:2px 8px;cursor:pointer}
+.acts button:hover{border-color:var(--accent)}
+.addc{display:flex;align-items:center;justify-content:center;min-height:120px;color:var(--mute);border-style:dashed}
+.pick{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-start;justify-content:center;padding:8vh 16px;z-index:50}
+.pickbox{background:var(--panel);border:1px solid var(--line);border-radius:6px;width:min(600px,100%);padding:16px;display:flex;flex-direction:column;gap:10px;max-height:80vh;min-width:0}
+.pickbox input{background:var(--bg);border:1px solid var(--line);border-radius:4px;color:var(--fg);font:inherit;padding:8px 10px}
+.plist{overflow:auto;display:flex;flex-direction:column;gap:2px;min-height:120px}
+.plist button{display:flex;justify-content:space-between;gap:12px;text-align:left;background:none;border:0;border-radius:4px;color:var(--fg);font:inherit;font-size:13px;padding:7px 8px;cursor:pointer}
+.plist button:hover{background:var(--accent-soft)}
+.plist .last{color:var(--mute);font-size:12px;white-space:nowrap}
+
 .card .lbl{font-size:12.5px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
 .card .val{font:500 28px var(--mono);letter-spacing:-.02em;margin:4px 0 0;font-variant-numeric:tabular-nums}
 .card .val small{font-size:13px;color:var(--mute);margin-left:4px;font-family:var(--font)}
@@ -115,11 +131,16 @@ const VIEWS=[
  {k:'ulk',t:'Ülke kıyaslama',u:1,g:null,d:[]},
  {k:'tum',t:'Tüm göstergeler',g:null,d:[find(0,'Tüketici Fiyat Endeksi (TÜFE) yıllık')]}
 ];
-const KPI=[
+const KPI0=[
  ['TÜFE, yıllık',find(0,'Tüketici Fiyat Endeksi (TÜFE) yıllık')],['İşsizlik oranı (MA)',find(0,'İşsizlik oranı','Aylık')],
  ['Büyüme, yıllık',find(0,'Büyüme Oranı')],['Cari işlemler dengesi, yıllıklandırılmış',find(0,'Cari işlemler dengesi (Yıllıklandırılmış)')],
  ['Dış ticaret dengesi, yıllıklandırılmış',find(0,'Dış ticaret dengesi (Yıllıklandırılmış)')],['TCMB resmi rezerv varlıkları',find(0,'Resmi rezerv')],
  ['Kapasite kullanım oranı (MA)',find(0,'İmalat sanayi kapasite kullanım oranı · MA')],['Tüketici güven endeksi',find(0,'Tüketici Güven')]];
+const kpiKey=id=>S[id].full+'|'+S[id].f;
+const KPI_DEF=KPI0.filter(x=>x[1]!==null).map(x=>({t:x[0],k:kpiKey(x[1])}));
+let kpiList=(()=>{try{const j=JSON.parse(localStorage.getItem('kpi-v1'));if(Array.isArray(j)&&j.every(x=>x&&typeof x.t==='string'&&typeof x.k==='string'))return j}catch(e){}return KPI_DEF.map(x=>({...x}))})();
+const kpiSave=()=>{try{localStorage.setItem('kpi-v1',JSON.stringify(kpiList))}catch(e){}};
+let kpiEdit=false,kpiPick=null; // kpiPick: değiştirilen kartın sırası, -1 = yeni kart, null = kapalı
 const MON=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
 const fmtL=k=>{let m;if(m=k.match(/^(\d{4})-(\d{2})-(\d{2})$/))return m[3]+'.'+m[2]+'.'+m[1].slice(2);if(m=k.match(/^(\d{4})-(\d{2})$/))return MON[+m[2]-1]+' '+m[1].slice(2);if(m=k.match(/^(\d{4})-Ç(\d)$/))return m[1]+' Ç'+m[2];return k};
 const nf=new Intl.NumberFormat('tr-TR',{maximumFractionDigits:2});
@@ -156,14 +177,47 @@ function kpiCard([t,id]){if(id===null)return'';const s=S[id],n=s.p.length,v=s.p[
   return`<button class="card" data-id="${id}" title="${esc(s.full)}"><div class="lbl"><span>${esc(t)}</span></div>
   <div class="val">${s.u==='%'?'%'+big:big}${s.u==='%'?'':'<small>'+esc(unit)+'</small>'}</div>
   <div class="sub"><span>${fmtL(s.last)}</span><span>${dv===null?'':(dv>0?'▲ ':dv<0?'▼ ':'')+nf.format(dv)+(s.u==='%'?' puan':'')}</span></div>${spark(s)}</button>`}
+function kpiHtml(){
+  const idx=new Map(S.map(s=>[kpiKey(s.id),s.id]));
+  const cards=kpiList.map((x,i)=>{const id=idx.get(x.k);if(id===undefined)return'';const c=kpiCard([x.t,id]);if(!kpiEdit)return c;
+    return`<div class="cardw">${c}<div class="acts">${i>0?`<button data-a="l" data-i="${i}" title="Sola taşı" aria-label="Sola taşı">‹</button>`:''}${i<kpiList.length-1?`<button data-a="r" data-i="${i}" title="Sağa taşı" aria-label="Sağa taşı">›</button>`:''}<button data-a="c" data-i="${i}">Değiştir</button><button data-a="x" data-i="${i}" title="Kaldır" aria-label="Kartı kaldır">✕</button></div></div>`}).join('');
+  return cards+(kpiEdit&&kpiList.length<12?'<button class="card addc" data-a="add">+ Kart ekle</button>':'')}
+function kpiPicker(){
+  const old=document.getElementById('pick');if(old)old.remove();if(kpiPick===null)return;
+  const el=document.createElement('div');el.id='pick';el.className='pick';
+  el.innerHTML='<div class="pickbox" role="dialog" aria-label="Gösterge seç"><input type="search" id="pq" placeholder="Gösterge ara (örn. TÜFE, işsizlik, rezerv)"><div class="plist" id="pl"></div><div class="note">Yalnızca ana göstergeler listelenir. BDDK ayrıntı ve ülke serileri kartlara eklenemez.</div><div><button class="btn" id="pcancel">Vazgeç</button></div></div>';
+  document.body.appendChild(el);
+  const fill=()=>{const t=document.getElementById('pq').value.toLowerCase().trim();
+    const r=S.filter(s=>!isB(s)&&!isU(s)&&(!t||s.full.toLowerCase().includes(t))).slice(0,60);
+    document.getElementById('pl').innerHTML=r.map(s=>`<button data-id="${s.id}"><span>${esc(s.n)}</span><span class="last">${s.f} · ${fmtL(s.last)} · ${esc(s.u)}</span></button>`).join('')||'<div class="empty">Eşleşen gösterge yok</div>'};
+  fill();document.getElementById('pq').oninput=fill;document.getElementById('pq').focus();
+  document.getElementById('pcancel').onclick=()=>{kpiPick=null;kpiPicker()};
+  el.onclick=e=>{if(e.target===el){kpiPick=null;kpiPicker();return}const b=e.target.closest('button[data-id]');if(!b)return;
+    const id=+b.dataset.id,x={t:S[id].n.length>46?S[id].n.slice(0,44)+'…':S[id].n,k:kpiKey(id)};
+    if(kpiPick===-1)kpiList.push(x);else kpiList[kpiPick]=x;kpiSave();kpiPick=null;el.remove();ozet()};
+  el.onkeydown=e=>{if(e.key==='Escape'){kpiPick=null;kpiPicker()}}}
 function renderTabs(){document.getElementById('tabs').innerHTML=VIEWS.map(v=>`<button role="tab" data-k="${v.k}" aria-selected="${v.k===st.view}">${v.t}</button>`).join('')}
 function ozet(){
-  document.getElementById('main').innerHTML=`<div class="kpis">${KPI.map(kpiCard).join('')}</div>
+  document.getElementById('main').innerHTML=`<div class="kpibar">${kpiEdit?'<span class="note">Kartı taşı, değiştir ya da kaldır. Düzenin yalnızca bu tarayıcıda saklanır.</span><button class="btn" id="kreset">Varsayılana dön</button><button class="btn" id="kdone">Bitti</button>':'<button class="btn" id="kedit">Kartları düzenle</button>'}</div><div class="kpis" id="kpis">${kpiHtml()}</div>
   <div class="grid2"><section class="panel"><h2>Enflasyon</h2><div class="src">TÜFE ve ÜFE yıllık değişim, % · TÜİK</div><div class="chartbox"><canvas id="c1"></canvas></div></section>
   <section class="panel"><h2>Dış ticaret</h2><div class="src">Aylık ihracat ve ithalat, milyon $ · Ticaret Bakanlığı</div><div class="chartbox"><canvas id="c2"></canvas></div></section></div>`;
   const a=[find(0,'Tüketici Fiyat Endeksi (TÜFE) yıllık'),find(0,'Yurtiçi üretici')].map(i=>S[i]),b=[find(0,'İhracat (Aylık)'),find(0,'İthalat (Aylık)')].map(i=>S[i]);
   mk('c1',chartCfg(a,{type:'line'}));mk('c2',chartCfg(b,{type:'bar'}));
-  document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{const id=+c.dataset.id;const v=VIEWS.find(v=>v.g&&v.g.includes(S[id].g))||VIEWS.at(-1);go(v.k,[id])});
+  const kb=id=>{const e=document.getElementById(id);return e};
+  if(kb('kedit'))kb('kedit').onclick=()=>{kpiEdit=true;ozet()};
+  if(kb('kdone'))kb('kdone').onclick=()=>{kpiEdit=false;ozet()};
+  if(kb('kreset'))kb('kreset').onclick=()=>{kpiList=KPI_DEF.map(x=>({...x}));try{localStorage.removeItem('kpi-v1')}catch(e){}ozet()};
+  document.getElementById('kpis').onclick=e=>{
+    const a=e.target.closest('[data-a]');
+    if(a){const i=+a.dataset.i,t=a.dataset.a;
+      if(t==='l'&&i>0)[kpiList[i-1],kpiList[i]]=[kpiList[i],kpiList[i-1]];
+      else if(t==='r'&&i<kpiList.length-1)[kpiList[i+1],kpiList[i]]=[kpiList[i],kpiList[i+1]];
+      else if(t==='x')kpiList.splice(i,1);
+      else if(t==='c'){kpiPick=i;kpiPicker();return}
+      else if(t==='add'){kpiPick=-1;kpiPicker();return}
+      kpiSave();ozet();return}
+    if(kpiEdit)return;
+    const c=e.target.closest('.card');if(!c)return;const id=+c.dataset.id;const v=VIEWS.find(v=>v.g&&v.g.includes(S[id].g))||VIEWS.at(-1);go(v.k,[id])};
 }
 const isB=s=>s.g.startsWith('BDDK ');
 const isU=s=>s.g.startsWith('Uluslararası ');
