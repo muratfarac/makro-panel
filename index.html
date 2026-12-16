@@ -1,3 +1,6 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Makro veri paneli</title>
 <meta name="claude:search" content="Türkiye makroekonomik göstergeleri için iç kullanım veri paneli: enflasyon, işsizlik, büyüme, dış ticaret, ödemeler dengesi, bütçe ve kredi serileri. Özet kartları, grup ve dönem filtreleri, grafik ve tablo içerir. Veriler TCMB EVDS ve BDDK bültenlerinden çekilir, BDDK ayrıntı sekmesinde 2.500 banka serisi aranabilir.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -86,7 +89,7 @@ footer{margin-top:22px;font-size:12px;color:var(--mute);max-width:90ch}
 </header>
 <nav id="tabs" role="tablist" aria-label="Görünümler"></nav>
 <main id="main"></main>
-<footer>Veriler TCMB EVDS ve BDDK bültenlerinden betikle çekilir; EVDS'te bulunmayan göstergeler (TÜİK yıllık işgücü tabloları, Türk-İş, icra, net rezerv) iktisatçı ekibin Veri_Takibi.xlsx dosyasından alınır ve seçim ekranında kaynağı "Excel" olarak görünür. MA: mevsim etkilerinden arındırılmış. BDDK Kar Zarar kalemleri yıl içi birikimlidir.</footer>
+<footer>Veriler TCMB EVDS ve BDDK bültenlerinden betikle çekilir; EVDS'te bulunmayan göstergeler (TÜİK yıllık işgücü tabloları, Türk-İş, icra, net rezerv) iktisatçı ekibin Veri_Takibi.xlsx dosyasından alınır ve seçim ekranında kaynağı "Excel" olarak görünür. MA: mevsim etkilerinden arındırılmış. BDDK Kar Zarar kalemleri yıl içi birikimlidir. Ülke kıyaslama sekmesi Dünya Bankası WDI ve IMF WEO'dan gelir; IMF serilerinde son yıllar tahmindir.</footer>
 </div>
 
 <script>
@@ -107,6 +110,7 @@ const VIEWS=[
  {k:'but',t:'Bütçe',g:['Merkezi Yönetim Bütçesi'],d:[find(0,'Gelirler'),find(0,'Harcamalar')]},
  {k:'par',t:'Para, kredi ve firmalar',g:['Para, Kredi, Borç','Banka ve Finans','Esnaf, Şirket ve İcra İstatistikleri'],d:[find(0,'Mevduatlar'),find(0,'Krediler')]},
  {k:'bddk',t:'BDDK ayrıntı',b:1,g:null,d:[]},
+ {k:'ulk',t:'Ülke kıyaslama',u:1,g:null,d:[]},
  {k:'tum',t:'Tüm göstergeler',g:null,d:[find(0,'Tüketici Fiyat Endeksi (TÜFE) yıllık')]}
 ];
 const KPI=[
@@ -160,10 +164,12 @@ function ozet(){
   document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{const id=+c.dataset.id;const v=VIEWS.find(v=>v.g&&v.g.includes(S[id].g))||VIEWS.at(-1);go(v.k,[id])});
 }
 const isB=s=>s.g.startsWith('BDDK ');
+const isU=s=>s.g.startsWith('Uluslararası ');
+const inView=(v,s)=>v.b?isB(s):v.u?isU(s):(!isB(s)&&!isU(s)&&(!v.g||v.g.includes(s.g)));
 const gname=g=>GRP_NAME[g]||g.replace('BDDK ','BDDK · ');
-function pool(){const v=VIEWS.find(x=>x.k===st.view);return S.filter(s=>(v.b?isB(s):(!isB(s)&&(!v.g||v.g.includes(s.g))))&&(!st.grp||s.g===st.grp)&&(!st.freq||s.f===st.freq)&&(!st.q||s.full.toLowerCase().includes(st.q.toLowerCase())))}
+function pool(){const v=VIEWS.find(x=>x.k===st.view);return S.filter(s=>inView(v,s)&&(!st.grp||s.g===st.grp)&&(!st.freq||s.f===st.freq)&&(!st.q||s.full.toLowerCase().includes(st.q.toLowerCase())))}
 function explorer(){
-  const v=VIEWS.find(x=>x.k===st.view),inV=s=>v.b?isB(s):(!isB(s)&&(!v.g||v.g.includes(s.g))),gs=[...new Set(S.filter(inV).map(s=>s.g))],fs=[...new Set(S.filter(inV).map(s=>s.f))];
+  const v=VIEWS.find(x=>x.k===st.view),inV=s=>inView(v,s),gs=[...new Set(S.filter(inV).map(s=>s.g))],fs=[...new Set(S.filter(inV).map(s=>s.f))];
   document.getElementById('main').innerHTML=`<div class="app"><aside class="panel">
    <label class="f">Ara<input type="search" id="q" placeholder="Gösterge adı" value="${esc(st.q)}"></label>
    <div class="row2"><label class="f">Grup<select id="grp"><option value="">Tümü</option>${gs.map(g=>`<option value="${esc(g)}"${g===st.grp?' selected':''}>${esc(gname(g))}</option>`).join('')}</select></label>
@@ -181,7 +187,7 @@ function explorer(){
 }
 const q=id=>document.getElementById(id);
 function list(){
-  const P0=pool(),big=P0.length>150&&!st.grp&&!st.q,P=big?P0.filter(s=>st.sel.includes(s.id)):P0,by={};P.forEach(s=>(by[s.g]=by[s.g]||[]).push(s));const f0=st.sel.length?S[st.sel[0]].f:null;
+  const P0=pool(),big=P0.length>200&&!st.grp&&!st.q,P=big?P0.filter(s=>st.sel.includes(s.id)):P0,by={};P.forEach(s=>(by[s.g]=by[s.g]||[]).push(s));const f0=st.sel.length?S[st.sel[0]].f:null;
   q('list').innerHTML=Object.keys(by).map(g=>`<h3>${esc(gname(g))}</h3>`+by[g].map(s=>`<label class="${f0&&s.f!==f0&&!st.sel.includes(s.id)?'dis':''}" title="${esc(s.full)}"><input type="checkbox" value="${s.id}"${st.sel.includes(s.id)?' checked':''}><span>${esc(s.n)}<span class="last">${s.f} · ${fmtL(s.last)} · ${esc(s.u)}</span></span></label>`).join('')).join('')||(big?'':'<div class="empty">Eşleşen gösterge yok</div>');
   if(big)q('list').insertAdjacentHTML('afterbegin','<div class="note" style="margin:0 0 8px">'+P0.length+' gösterge var. Bir grup seçin ya da arayın.</div>');
   q('list').onchange=e=>{const id=+e.target.value;
@@ -201,14 +207,18 @@ function draw(){
 function copy(){const t=q('tbl').querySelector('table');if(!t)return;const txt=[...t.rows].map(r=>[...r.cells].map(c=>c.textContent).join('\t')).join('\n');
   const done=()=>{q('copy').textContent='Kopyalandı';setTimeout(()=>q('copy').textContent='Tabloyu kopyala',1500)};
   (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(done).catch(()=>{const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);q('copy').textContent='Seçildi, Ctrl+C ile kopyalayın'})}
-let bLoaded=false;
-async function loadB(){if(bLoaded)return;bLoaded=true;try{const B=await (await fetch('data/bddk_tum.json')).json();B.seriler.forEach(o=>{const i=S.length;S.push({id:i,g:o.g,src:o.src||'BDDK',full:o.n,u:o.u,f:o.f,p:o.p,m:new Map(o.p),n:o.n.startsWith(o.g+' ')?o.n.slice(o.g.length+1):o.n,last:o.p[o.p.length-1][0]})})}catch(e){bLoaded=false;throw e}}
+const LOADED={};
+async function loadX(file,src){if(LOADED[file])return;LOADED[file]=1;try{const B=await (await fetch(file)).json();B.seriler.forEach(o=>{const i=S.length;S.push({id:i,g:o.g,src:o.src||src,full:o.n,u:o.u,f:o.f,p:o.p,m:new Map(o.p),n:o.g.startsWith('Uluslararası ')?o.n.replace(/\s*\([^)]*\)/g,''):(o.n.startsWith(o.g+' ')?o.n.slice(o.g.length+1):o.n),last:o.p[o.p.length-1][0]})})}catch(e){LOADED[file]=0;throw e}}
+const EXTRA={b:['data/bddk_tum.json','BDDK','BDDK serileri yükleniyor…'],u:['data/uluslararasi.json','Dünya Bankası / IMF','Ülke serileri yükleniyor…']};
 function go(k,sel){st.view=k;st.q='';st.grp='';st.freq='';st.from=st.to='';st.type='auto';st.idx=false;
-  const v=VIEWS.find(x=>x.k===k);st.sel=(sel||v.d||[]).filter(x=>x!==null);renderTabs();if(v.b&&!bLoaded){q('main').innerHTML='<div class="empty">BDDK serileri yükleniyor…</div>';loadB().then(()=>{if(st.view===k)explorer()}).catch(()=>q('main').innerHTML='<div class="empty">BDDK dosyası yüklenemedi.</div>');return}k==='ozet'?ozet():explorer();try{history.replaceState(null,'','#'+k)}catch(e){}}
+  const v=VIEWS.find(x=>x.k===k);st.sel=(sel||v.d||[]).filter(x=>x!==null);renderTabs();const ex=v.b?EXTRA.b:v.u?EXTRA.u:null;
+  if(ex&&!LOADED[ex[0]]){q('main').innerHTML='<div class="empty">'+ex[2]+'</div>';loadX(ex[0],ex[1]).then(()=>{if(st.view===k){if(v.u&&!sel)st.sel=['Türkiye','Brezilya','Polonya','Almanya'].map(c=>S.find(s=>isU(s)&&s.full===c+' · Enflasyon (TÜFE, yıllık ortalama)')).filter(Boolean).map(s=>s.id);explorer()}}).catch(()=>q('main').innerHTML='<div class="empty">Veri dosyası yüklenemedi. Henüz oluşmamış olabilir; güncelleme çalıştıktan sonra tekrar deneyin.</div>');return}
+  if(v.u&&!sel&&!st.sel.length)st.sel=['Türkiye','Brezilya','Polonya','Almanya'].map(c=>S.find(s=>isU(s)&&s.full===c+' · Enflasyon (TÜFE, yıllık ortalama)')).filter(Boolean).map(s=>s.id);
+  k==='ozet'?ozet():explorer();try{history.replaceState(null,'','#'+k)}catch(e){}}
 document.getElementById('tabs').onclick=e=>{const k=e.target.dataset.k;if(k)go(k)};
 const lastAll=S.map(s=>s.last).filter(x=>/^\d{4}-\d{2}$/.test(x)).sort().at(-1);
 const gd=(D.guncelleme||'').slice(0,10).split('-').reverse().join('.');
-const nB=S.filter(s=>!isB(s)).length;q('meta').textContent=nB+' gösterge · en yeni aylık dönem: '+fmtL(lastAll)+' · veri çekimi: '+gd+' · TCMB EVDS, BDDK, TÜİK, Hazine ve Maliye Bak.';
+const nB=S.filter(s=>!isB(s)&&!isU(s)).length;q('meta').textContent=nB+' gösterge · en yeni aylık dönem: '+fmtL(lastAll)+' · veri çekimi: '+gd+' · TCMB EVDS, BDDK, TÜİK, Hazine ve Maliye Bak.';
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>go(st.view,st.sel));
 const h=location.hash.slice(1);go(VIEWS.some(v=>v.k===h)?h:'ozet');
 })();

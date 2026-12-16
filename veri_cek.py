@@ -675,6 +675,79 @@ def manuel_modulu(args):
     return list(seri.values())
 
 
+# ---------------------------------------------------------------- Uluslararası kıyaslama
+ULKELER = {"TUR": "Türkiye", "DEU": "Almanya", "USA": "ABD", "CHN": "Çin", "BRA": "Brezilya", "IND": "Hindistan",
+           "POL": "Polonya", "MEX": "Meksika", "ZAF": "Güney Afrika", "IDN": "Endonezya", "HUN": "Macaristan",
+           "ROU": "Romanya", "KOR": "Güney Kore"}
+# (kaynak, kod, konu adı, birim)
+ULKE_GOSTERGE = [
+    ("WB", "NY.GDP.MKTP.KD.ZG", "Büyüme (GSYH, reel yıllık değişim)", "%"),
+    ("WB", "FP.CPI.TOTL.ZG", "Enflasyon (TÜFE, yıllık ortalama)", "%"),
+    ("WB", "SL.UEM.TOTL.ZS", "İşsizlik oranı (ILO tahmini)", "%"),
+    ("WB", "SL.TLF.CACT.ZS", "İşgücüne katılma oranı (15+, ILO tahmini)", "%"),
+    ("WB", "NY.GDP.PCAP.CD", "Kişi başı GSYH (cari $)", "$"),
+    ("WB", "BN.CAB.XOKA.GD.ZS", "Cari işlemler dengesi (% GSYH)", "%"),
+    ("WB", "NE.TRD.GNFS.ZS", "Dış ticaret hacmi (% GSYH)", "%"),
+    ("WB", "FI.RES.TOTL.CD", "Toplam rezervler, altın hariç (cari $)", "$"),
+    ("IMF", "GGXWDG_NGDP", "Genel hükümet brüt borcu (% GSYH)", "%"),
+    ("IMF", "GGXCNL_NGDP", "Genel hükümet net borç verme/alma (% GSYH)", "%"),
+    ("IMF", "NGDP_RPCH", "Büyüme tahmini (IMF WEO)", "%"),
+    ("IMF", "PCPIPCH", "Enflasyon tahmini (IMF WEO, yıllık ortalama)", "%"),
+]
+
+
+def uluslararasi_modulu(args=None):
+    """Dünya Bankası (WDI) ve IMF DataMapper'dan, anahtarsız herkese açık API'lerle yıllık kıyas serileri çeker."""
+    import requests
+    s = requests.Session()
+    s.headers["User-Agent"] = "Mozilla/5.0 makro-panel"
+    seri, hata = {}, []
+    kodlar = ";".join(ULKELER)
+    for kaynak, kod, konu, birim in ULKE_GOSTERGE:
+        g = f"Uluslararası › {konu}"
+        try:
+            if kaynak == "WB":
+                r = s.get(f"https://api.worldbank.org/v2/country/{kodlar}/indicator/{kod}",
+                          params={"format": "json", "per_page": 20000, "date": "2000:2026"}, timeout=90)
+                r.raise_for_status()
+                veri = r.json()
+                satirlar = veri[1] if isinstance(veri, list) and len(veri) > 1 and veri[1] else []
+                for x in satirlar:
+                    if x.get("value") is None:
+                        continue
+                    iso = x["countryiso3code"] or ""
+                    if iso not in ULKELER:
+                        continue
+                    sid = f"wb-{kod}-{iso}"
+                    e = seri.setdefault(sid, dict(id=sid, g=g, n=f"{ULKELER[iso]} · {konu}", u=birim, f="Yıllık",
+                                                  src="Dünya Bankası WDI", p={}))
+                    e["p"][str(x["date"])] = round(float(x["value"]), 3)
+            else:
+                yol = "/".join(ULKELER)
+                r = s.get(f"https://www.imf.org/external/datamapper/api/v1/{kod}/{yol}", timeout=90)
+                r.raise_for_status()
+                for iso, yillar in (r.json().get("values", {}).get(kod, {}) or {}).items():
+                    if iso not in ULKELER:
+                        continue
+                    sid = f"imf-{kod}-{iso}"
+                    e = seri.setdefault(sid, dict(id=sid, g=g, n=f"{ULKELER[iso]} · {konu}", u=birim, f="Yıllık",
+                                                  src="IMF WEO (son yıllar tahmin)", p={}))
+                    for y, v in yillar.items():
+                        if v is not None and "2000" <= y <= "2031":
+                            e["p"][y] = round(float(v), 3)
+        except Exception as ex:
+            hata.append(f"{kod}: {str(ex)[:120]}")
+    cikti = []
+    for e in seri.values():
+        e["p"] = sorted([k, v] for k, v in e["p"].items())
+        if e["p"]:
+            cikti.append(e)
+    print(f"Uluslararası: {len(ULKE_GOSTERGE)} gösterge x {len(ULKELER)} ülke, {len(cikti)} seri, {len(hata)} hata")
+    for h in hata:
+        print("  hata:", h)
+    return cikti
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--katalog", default=KATALOG)
@@ -682,16 +755,36 @@ def main():
     ap.add_argument("--sadece", choices=["evds", "pdf", "bddk", "manuel"])
     ap.add_argument("--dene", action="store_true", help="dosya yazmadan özet göster")
     ap.add_argument("--bddk-tum", action="store_true", help="BDDK'nın tüm aylık (17) ve haftalık (9) sekmelerini data/bddk_tum.json'a yaz")
+    ap.add_argument("--uluslararasi", action="store_true", help="Dünya Bankası ve IMF kıyas serilerini data/uluslararasi.json'a yaz")
     args = ap.parse_args()
-    if args.bddk_tum:
-        seri = bddk_tum_modulu(args)
-        if not args.dene:
-            yol = OUT.parent / "bddk_tum.json"
+    if args.uluslararasi and not args.bddk_tum:
+        seri = uluslararasi_modulu(args)
+        if seri and not args.dene:
+            yol = OUT.parent / "uluslararasi.json"
             yol.parent.mkdir(exist_ok=True)
             yol.write_text(json.dumps(dict(guncelleme=date.today().isoformat(), seriler=seri), ensure_ascii=False,
                                       separators=(",", ":")), encoding="utf-8")
             print(f"{len(seri)} seri -> {yol}")
         return
+    if args.bddk_tum:
+        # Tam çalıştırma (GitHub Actions): BDDK tüm sekmeler + ana veri + uluslararası. Biri başarısız olursa
+        # diğerleri yine yazılır, önceki dosya bozulmaz.
+        OUT.parent.mkdir(exist_ok=True)
+        seri = bddk_tum_modulu(args)
+        if not args.dene:
+            yol = OUT.parent / "bddk_tum.json"
+            yol.write_text(json.dumps(dict(guncelleme=date.today().isoformat(), seriler=seri), ensure_ascii=False,
+                                      separators=(",", ":")), encoding="utf-8")
+            print(f"{len(seri)} seri -> {yol}")
+        try:
+            ulk = uluslararasi_modulu(args)
+            if ulk and not args.dene:
+                (OUT.parent / "uluslararasi.json").write_text(
+                    json.dumps(dict(guncelleme=date.today().isoformat(), seriler=ulk), ensure_ascii=False,
+                               separators=(",", ":")), encoding="utf-8")
+        except Exception as ex:
+            print("Uluslararası modül atlandı:", ex)
+        args.bddk_tum = False  # aşağıdaki ana akış (EVDS, BDDK seçili, PDF, elle) da çalışsın
     modul = {"evds": evds_modulu, "pdf": pdf_modulu, "bddk": bddk_modulu, "manuel": manuel_modulu}
     tum = []
     for ad, fn in modul.items():
