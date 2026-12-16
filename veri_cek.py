@@ -694,6 +694,128 @@ ULKE_GOSTERGE = [
 ]
 
 
+# ---------------------------------------------------------------- UYAP icra ve iflas istatistikleri
+UYAP_RAPOR = "https://istatistikler.uyap.gov.tr/vatandas_giris/tr/{g:02d}_{a:02d}_{y}/rapor.html"
+UYAP_ONBELLEK = Path("uyap_onbellek.json")
+UYAP_ETIKET = "icra dairelerindeki icra (esas) ve iflas dosya sayilari"
+UYAP_AD = "İcra Dairelerindeki İcra (Esas) ve İflas Dosya Sayıları"
+UYAP_GRUP = "Esnaf, Şirket ve İcra İstatistikleri"
+
+
+def uyap_rapor_ayristir(html_metni):
+    """Günlük rapor sayfasındaki icra tablosundan beş sayıyı okur:
+    günlük gelen, günlük çıkan, yıl içinde gelen, yıl içinde çıkan, seçili gün derdest."""
+    import html as _h
+    duz = re.sub(r"<[^>]+>", " ", html_metni)
+    duz = re.sub(r"\s+", " ", _h.unescape(duz))
+    kat = fold(duz).lower()
+    i = kat.rfind(UYAP_ETIKET)  # ilki başlık, sonuncusu tablo satırının etiketi
+    if i < 0:
+        return None
+    sayilar = re.findall(r"\d{1,3}(?:\.\d{3})+|\d+", duz[i + len(UYAP_ETIKET):])[:5]
+    if len(sayilar) < 5:
+        return None
+    g_gelen, g_cikan, y_gelen, y_cikan, derdest = [int(x.replace(".", "")) for x in sayilar]
+    if not (y_gelen >= g_gelen and y_cikan >= g_cikan and derdest > 100000):
+        return None  # tablo yapısı beklenenden farklı, yanlış sayı yazmayalım
+    return dict(gelen=y_gelen, cikan=y_cikan, derdest=derdest)
+
+
+def _uyap_getir(oturum, gun):
+    import requests
+    url = UYAP_RAPOR.format(g=gun.day, a=gun.month, y=gun.year)
+    try:
+        r = oturum.get(url, timeout=40)
+    except requests.exceptions.SSLError:
+        yol = bddk_eksik_ara_sertifika("istatistikler.uyap.gov.tr")  # doğrulama açık kalır
+        if not yol:
+            raise
+        oturum.verify = yol
+        r = oturum.get(url, timeout=40)
+    if r.status_code != 200:
+        return None
+    for kod in ("utf-8", "cp1254"):
+        try:
+            return uyap_rapor_ayristir(r.content.decode(kod))
+        except UnicodeDecodeError:
+            continue
+    return None
+
+
+def uyap_icra_modulu(args):
+    """UYAP İstatistik Bilgi Sistemi'nin günlük raporlarından, her ayın son gününe ait yıl içi birikimli gelen/çıkan
+    ve derdest icra-iflas dosya sayılarını okur. Tamamlanmış aylar önbelleğe alınır."""
+    import calendar, requests
+    from datetime import timedelta
+    baslangic = getattr(args, "icra_baslangic", "2024-01")
+    by, bm = int(baslangic[:4]), int(baslangic[5:7])
+    bugun = date.today()
+    onbellek = json.loads(UYAP_ONBELLEK.read_text(encoding="utf-8")) if UYAP_ONBELLEK.exists() else {}
+    oturum = requests.Session()
+    oturum.headers["User-Agent"] = "makro-panel (kamu verisi okuma)"
+    veri, hata, y, m = {}, [], by, bm
+    while (y, m) <= (bugun.year, bugun.month):
+        anahtar = f"{y}-{m:02d}"
+        ay_sonu = date(y, m, calendar.monthrange(y, m)[1])
+        if ay_sonu >= bugun:  # ay henüz bitmedi
+            break
+        if anahtar in onbellek:
+            veri[anahtar] = onbellek[anahtar]
+        else:
+            sonuc = None
+            for geri in range(0, 4):  # rapor o gün yoksa en fazla 3 gün öncesine bak
+                gun = ay_sonu - timedelta(days=geri)
+                try:
+                    sonuc = _uyap_getir(oturum, gun)
+                except Exception as ex:
+                    hata.append(f"{anahtar}: {str(ex)[:100]}")
+                    break
+                if sonuc:
+                    sonuc["tarih"] = gun.isoformat()
+                    break
+                time.sleep(0.5)
+            if sonuc:
+                veri[anahtar] = onbellek[anahtar] = sonuc
+            else:
+                hata.append(f"{anahtar}: rapor okunamadı")
+            time.sleep(0.5)
+        m += 1
+        if m > 12:
+            y, m = y + 1, 1
+    if veri and not args.dene:
+        UYAP_ONBELLEK.write_text(json.dumps(onbellek, ensure_ascii=False, indent=0), encoding="utf-8")
+    anahtarlar = sorted(veri)
+    if not anahtarlar:
+        print(f"UYAP icra: veri yok, {len(hata)} hata", hata[:3])
+        return []
+    src = "UYAP İstatistik Bilgi Sistemi (Adalet Bakanlığı)"
+    def seri(id_, ad, nokta):
+        return dict(id=id_, g=UYAP_GRUP, n=ad, u="Adet", f="Aylık", src=src, p=nokta)
+    gelen = [[k, veri[k]["gelen"]] for k in anahtarlar]
+    cikan = [[k, veri[k]["cikan"]] for k in anahtarlar]
+    derdest = [[k, veri[k]["derdest"]] for k in anahtarlar]
+    def aylik(nokta):  # birikimli seriden aylık fark; ocakta birikimli değerin kendisi
+        sonuc, onceki = [], None
+        for k, v in nokta:
+            if k.endswith("-01"):
+                sonuc.append([k, v])
+            elif onceki is not None and onceki[0] == f"{k[:4]}-{int(k[5:7]) - 1:02d}":
+                sonuc.append([k, v - onceki[1]])
+            onceki = (k, v)
+        return sonuc
+    cikti = [
+        seri("uyap-gelen-birikimli", f"{UYAP_AD} (Yıl İçinde Gelen/ Birikimli)", gelen),
+        seri("uyap-cikan-birikimli", f"{UYAP_AD} (Yıl İçinde Çıkan/ Birikimli)", cikan),
+        seri("uyap-derdest", f"{UYAP_AD} (Derdest, ay sonu)", derdest),
+        seri("uyap-gelen-aylik", f"{UYAP_AD} (Aylık Gelen)", aylik(gelen)),
+        seri("uyap-cikan-aylik", f"{UYAP_AD} (Aylık Çıkan)", aylik(cikan)),
+    ]
+    print(f"UYAP icra: {len(anahtarlar)} ay ({anahtarlar[0]} - {anahtarlar[-1]}), {len(hata)} hata")
+    for h in hata[:5]:
+        print("  hata:", h)
+    return [c for c in cikti if c["p"]]
+
+
 IMF_DIR = Path("imf")
 IMF_GOSTERGE = {
     "NGDP_RPCH": ("Büyüme, IMF WEO (tahminli)", "%"),
@@ -813,7 +935,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--katalog", default=KATALOG)
     ap.add_argument("--bddk-baslangic", default="2026-01", help="BDDK verisinin başlangıç ayı (YYYY-AA)")
-    ap.add_argument("--sadece", choices=["evds", "pdf", "bddk", "manuel"])
+    ap.add_argument("--sadece", choices=["evds", "pdf", "bddk", "manuel", "icra"])
+    ap.add_argument("--icra-baslangic", default="2024-01", help="UYAP icra verisinin başlangıç ayı (YYYY-AA)")
     ap.add_argument("--dene", action="store_true", help="dosya yazmadan özet göster")
     ap.add_argument("--bddk-tum", action="store_true", help="BDDK'nın tüm aylık (17) ve haftalık (9) sekmelerini data/bddk_tum.json'a yaz")
     ap.add_argument("--uluslararasi", action="store_true", help="Dünya Bankası ve IMF kıyas serilerini data/uluslararasi.json'a yaz")
@@ -846,7 +969,7 @@ def main():
         except Exception as ex:
             print("Uluslararası modül atlandı:", ex)
         args.bddk_tum = False  # aşağıdaki ana akış (EVDS, BDDK seçili, PDF, elle) da çalışsın
-    modul = {"evds": evds_modulu, "pdf": pdf_modulu, "bddk": bddk_modulu, "manuel": manuel_modulu}
+    modul = {"evds": evds_modulu, "pdf": pdf_modulu, "bddk": bddk_modulu, "icra": uyap_icra_modulu, "manuel": manuel_modulu}
     tum = []
     for ad, fn in modul.items():
         if not args.sadece or args.sadece == ad:
