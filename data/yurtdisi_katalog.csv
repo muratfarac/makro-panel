@@ -1,0 +1,39 @@
+kod,baslik,son_guncelleme,veri_baslangic,veri_bitis
+aei_hri,Harmonised risk indicator 1 for pesticides by categorisation of active substances,03.09.2026,2011,2024
+enpe_cpi,Consumer price index - ENP-East countries,03.02.2026,2005,2024
+enps_cpi,Consumer price index - ENP-South countries,05.03.2026,2005,2025
+for_trop,Tropical wood imports to the EU from chapter 44 of the Harmonised System,16.12.2022,1999,2021-12
+prc_hicp_admp,Harmonised index of consumer prices (HICP) - ECOICOP ver.2 - administered prices composition,18.11.2026,2017,2026
+prc_hicp_aind,HICP - annual data (average index and rate of change) (1996-2025),06.02.2026,1996,2025
+prc_hicp_aind,HICP - annual data (average index and rate of change) (1996-2025),06.02.2026,1996,2025
+prc_hicp_aind,HICP - annual data (average index and rate of change) (1996-2025),06.02.2026,1996,2025
+prc_hicp_ainr,"Harmonised index of consumer prices (HICP) - ECOICOP ver.2 - indices and rates of change, annual data",17.09.2026,1996,2025
+prc_hicp_ainr,"Harmonised index of consumer prices (HICP) - ECOICOP ver.2 - indices and rates of change, annual data",17.09.2026,1996,2025
+prc_hicp_ainr,"Harmonised index of consumer prices (HICP) - ECOICOP ver.2 - indices and rates of change, annual data",17.09.2026,1996,2025
+prc_hicp_ainr,"Harmonised index of consumer prices (HICP) - ECOICOP ver.2 - indices and rates of change, annual data",17.09.2026,1996,2025
+prc_hicp_apc,HICP - administered prices (composition) (2001-2025),06.02.2026,2001,2025
+prc_hicp_cann,HICP at constant tax rates - monthly data (annual rate of change) (2003-2025),06.02.2026,2003-01,2025-12
+prc_hicp_cind,HICP at constant tax rates - monthly data (index) (2002-2025),06.02.2026,2002-01,2025-12
+prc_hicp_cmon,HICP at constant tax rates - monthly data (monthly rate of change) (2002-2025),06.02.2026,2002-02,2025-12
+prc_hicp_cow,HICP - country weights (1996-2025),20.08.2025,1996,2025
+prc_hicp_ct,"Harmonised index of consumer prices (HICP) - ECOICOP ver.2 - indices and rates of change at constant tax rates, monthly data",18.11.2026,2002-12,2026-10
+prc_hicp_ctr,Harmonised index of consumer prices (HICP) - ECOICOP ver.2 - contributions to euro area annual inflation,18.11.2026,2002-01,2026-10
+prc_hicp_ctr,Harmonised index of consumer prices (HICP) - ECOICOP ver.2 - contributions to euro area annual inflation,18.11.2026,2002-01,2026-10
+prc_hicp_ctrb,HICP - contributions to EA annual inflation (in percentage points) (2002-2025),06.02.2026,2002-01,2025-12
+prc_hicp_cw,Harmonised index of consumer prices (HICP) - ECOICOP ver.2 - country weights,17.07.2026,1996,2026
+prc_hicp_fp,HICP - first published data (monthly index and annual rate of change) (1996-2025),06.02.2026,1996-01,2025-12
+prc_hicp_fpd,Harmonised index of consumer prices (HICP) - ECOICOP ver.2 - first released data,01.12.2026,1996-01,2026-11
+prc_hicp_fpd,Harmonised index of consumer prices (HICP) - ECOICOP ver.2 - first released data,01.12.2026,1996-01,2026-11
+prc_hicp_inw,HICP - item weights (1996-2025),20.08.2025,1996,2025
+prc_hicp_iw,Harmonised index of consumer prices (HICP) - ECOICOP ver.2 - item weights,16.10.2026,1996,2026
+prc_hicp_manr,HICP - monthly data (annual rate of change) (1997-2025),06.02.2026,1997-01,2025-12
+prc_hicp_midx,HICP - monthly data (index) (1996-2025),06.02.2026,1996-01,2025-12
+prc_hicp_midx,HICP - monthly data (index) (1996-2025),06.02.2026,1996-01,2025-12
+prc_hicp_midx,HICP - monthly data (index) (1996-2025),06.02.2026,1996-01,2025-12
+prc_hicp_minr,"Harmonised index of consumer prices (HICP) - ECOICOP ver.2 - indices and rates of change, monthly data",01.12.2026,1996-01,2026-11
+prc_hicp_minr,"Harmonised index of consumer prices (HICP) - ECOICOP ver.2 - indices and rates of change, monthly data",01.12.2026,1996-01,2026-11
+prc_hicp_minr,"Harmonised index of consumer prices (HICP) - ECOICOP ver.2 - indices and rates of change, monthly data",01.12.2026,1996-01,2026-11
+prc_hicp_minr,"Harmonised index of consumer prices (HICP) - ECOICOP ver.2 - indices and rates of change, monthly data",01.12.2026,1996-01,2026-11
+prc_hicp_mmor,HICP - monthly data (monthly rate of change) (1996-2025),06.02.2026,1996-02,2025-12
+prc_hicp_mv12r,HICP - monthly data (12-month average rate of change) (1997-2025),06.02.2026,1997-12,2025-12
+prc_ipc_g20,G20 CPI all-items - Group of Twenty - Consumer price index,18.11.2026,1996-01,2026-10
