@@ -1,10 +1,17 @@
-=== prc_hicp_manr | Uyumlaştırılmış TÜFE, yıllık değişim
-boyutlar: freq(1), unit(1), coicop(467), geo(10), time(2) | güncelleme: 2026-02-06T23:00:00+0100
+=== prc_hicp_minr | TÜFE (ECOICOP 2), aylık endeks ve değişim oranları
+boyutlar: freq(1), unit(5), coicop18(555), geo(11), time(2) | güncelleme: 2026-12-01T11:00:00+0100
   freq (1): M=Monthly
-  unit (1): RCH_A=Annual rate of change
-  coicop (467): CP00=All-items HICP ; CP01=Food and non-alcoholic beverages ; CP011=Food ; CP0111=Bread and cereals ; CP01111=Rice ; CP01112=Flours and other cereals ; CP01113=Bread ; CP01114=Other bakery products ; CP01115=Pizza and quiche ; CP01116=Pasta products and couscous ; CP01117=Breakfast cereals ; CP01118=Other cereal products ; CP0112=Meat ; CP01121=Beef and veal ; CP01122=Pork ; CP01123=Lamb and goat ; CP01124=Poultry ; CP01125=Other meats ; CP01126=Edible offal ; CP01127=Dried, salted or smoked meat ; CP01128=Other meat preparations ; CP0113=Fish and seafood ; CP01131=Fresh or chilled fish ; CP01132=Frozen fish ; CP01133=Fresh or chilled seafood ; CP01134=Frozen seafood ; CP01135=Dried, smoked or salted fish and seafood ; CP01136=Other preserved or processed fish and seafood an ; CP0114=Milk, cheese and eggs ; CP01141=Fresh whole milk ...
-  time: ['2025-11', '2025-12']
-  geo başına gözlem sayısı (son 2 dönem): EU27_2020=922, DE=880, ES=716, FR=858, IT=808, HU=809, PL=907, RO=832, TR=302, US=0
+  unit (5): I25=Index, 2025=100 ; I15=Index, 2015=100 ; RCH_M=Monthly rate of change ; RCH_A=Annual rate of change ; RCH_MV12MAVR=Moving 12 months average rate of change
+  coicop18 (555): TOTAL=Total ; CP01=Food and non-alcoholic beverages ; CP011=Food ; CP0111=Cereals and cereal products (ND) ; CP01111=Cereals (ND) ; CP01112=Flour of cereals (ND) ; CP01113=Bread and bakery products (ND) ; CP011131=Bread ; CP011139=Other bakery products ; CP01114=Breakfast cereals (ND) ; CP01115=Macaroni, noodles, couscous and similar pasta pr ; CP01119=Other milled cereal and grain products (ND) ; CP0112=Live animals, and meat and other parts of slaugh ; CP01121=Live land animals (ND) ; CP01122=Meat, fresh, chilled or frozen (ND) ; CP011221=Meat of bovine animals, fresh, chilled or frozen ; CP011222=Meat of pigs, fresh, chilled or frozen ; CP011223=Meat of goats, lambs and sheep, fresh, chilled o ; CP011224=Meat of poultry, fresh, chilled or frozen ; CP011225=Meat of hares and rabbits, fresh, chilled or fro ; CP011226=Meat of horses and other equines, fresh, chilled ; CP011229=Other meat, fresh, chilled or frozen ; CP01123=Meat, dried, salted, in brine or smoked (ND) ; CP01124=Offal, blood and other parts of slaughtered anim ; CP01125=Preparations of meat, offal, blood and other par ; CP0113=Fish and other seafood (ND) ; CP01131=Fish, live, fresh, chilled or frozen (ND) ; CP01132=Fish, dried, salted, in brine or smoked (ND) ; CP01133=Fish preparations (ND) ; CP01134=Other seafood, live, fresh, chilled or frozen (N ...
+  time: ['2026-10', '2026-11']
+  geo başına gözlem sayısı (son 2 dönem): EU27_2020=2711, EA21=2715, DE=2481, ES=2060, FR=2445, IT=2345, HU=2303, PL=2653, RO=2345, TR=1830, US=0
+
+=== prc_ipc_g20 | G20 ülkeleri TÜFE (genel)
+boyutlar: freq(1), unit(3), geo(13), time(2) | güncelleme: 2026-11-18T11:00:00+0100
+  freq (1): M=Monthly
+  unit (3): I15=Index, 2015=100 ; RCH_M=Monthly rate of change ; RCH_A=Annual rate of change
+  time: ['2026-09', '2026-10']
+  geo başına gözlem sayısı (son 2 dönem): EU27_2020=2, DE=2, FR=2, IT=2, TR=2, ZA=3, US=5, MX=6, BR=3, CN=6, KR=6, IN=3, ID=6
 
 === une_rt_m | Aylık işsizlik oranı
 boyutlar: freq(1), s_adj(3), age(3), unit(2), sex(3), geo(11), time(2) | güncelleme: 2026-12-02T11:00:00+0100
