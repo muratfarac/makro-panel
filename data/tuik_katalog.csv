@@ -1,0 +1,578 @@
+id,kurum,surum,ad_tr,ad_en,ilgili
+DF_ADNKS_T01,TR,1.1,Yaş grubu ve cinsiyete göre yurt dışı doğumlu nüfus,Foreign-born population by age group and sex,0
+DF_ADNKS_T02,TR,1.1,Yurt dışında doğanların doğum yeri ve cinsiyete göre dağılımı,Foreign-born population by place of birth and sex,0
+DF_ADNKS_T03,TR,1.1,Doğum yeri ve cinsiyete göre nüfus,Population by place of birth and sex,0
+DF_ADNKS_T05,TR,1.1,İkamet edilen il ve doğum yerine göre nüfus,Population by province of residence and place of birth,0
+DF_ADNKS_T06,TR,1.1,İllere ve hanehalkı tiplerine göre hanehalkı sayısı,Number of households by type and provinces,0
+DF_ADNKS_T07,TR,1.1,Hanehalkı tiplerine ve büyüklüklerine göre hanehalkı sayısı,Number of households by size and type,0
+DF_ADNKS_T08,TR,1.1,Tek çekirdek aileden oluşan hanehalklarının illere ve türüne göre sayısı,Number of one-family households by type and provinces,0
+DF_ADNKS_T09,TR,1.1,İkamet edilen ile göre nüfus kütüğüne kayıtlı olunan il,Province of civil registration by province of residence,0
+DF_ADNKS_T10,TR,1.1,"İl, medeni durum ve cinsiyete göre nüfus","Population by province, marital status and sex",0
+DF_ADNKS_T12,TR,1.1,İllere ve cinsiyete göre yabancı nüfus,Foreign population by provinces and sex,0
+DF_ADNKS_T13,TR,1.1,Vatandaşlık ülkesine göre yabancı nüfus,Foreign population by country of citizenship,0
+DF_ADNKS_T14,TR,1.1,"İl ve Cinsiyete Göre İl/İlçe Merkezi, Belde/ Köy Nüfusu",Population of province/district centers and towns/villages by province and sex by province,0
+DF_ADNKS_T15,TR,1.1,Yaş Grubu ve Cinsiyete Göre İl/İlçe Merkezi ve Belde / Köy Nüfusu,Population of province/district centers and towns/villages by age group and sex,0
+DF_ADNKS_T16,TR,1.0,"İl, Yaş Grubu ve Cinsiyete Göre Nüfus","Population by province, age group and sex",0
+DF_ADNKS_T17,TR,1.1,"Nüfus, Yıllık Nüfus Artış Hızı, İl, İlçe, Belde Belediyesi, Köy Sayısı ve Nüfus Yoğunluğu","Population, annual growth rate of population, number of provinces, districts, towns, villages, and population density",0
+DF_ADNKS_T18,TR,1.1,Belediye Sayısı ve Nüfusu,Number and population of municipalities,0
+DF_ADNKS_T19,TR,1.1,Yaş Bağımlılık Oranı,Age dependency ratio,0
+DF_ADNKS_T20,TR,1.1,İllere Göre  Nüfus Yoğunluğu,Population density by provinces,0
+DF_ADNKS_T21,TR,1.1,Medeni Durum ve Cinsiyete Göre Nüfus,Population by marital status and sex,0
+DF_ADNKS_T22,TR,1.1,"İl ve İlçelere Göre İl/İlçe Merkezi, Belde/Köy Nüfusu","Population of province/district centers, towns/villages by provinces and districts",0
+DF_ADNKS_T23,TR,1.1,İllere ve Cinsiyete Göre Ortanca Yaş,Median age by provinces and sex,0
+DF_ADNKS_T24,TR,1.1,İllere Göre Yaş Bağımlılık Oranı,Age dependency ratio by provinces,0
+DF_ADNKS_T25,TR,1.1,İllere Göre Ortalama Hanehalkı Büyüklüğü,Average size of households by provinces,0
+DF_ADNKS_T26,TR,1.1,"Yıllara ve Cinsiyete Göre İl / İlçe Merkezleri ve Belde / Köy Nüfusu, Genel Nüfus Sayımları - ADNKS","Population of province/district centers and towns/villages by years and sex, Population Censuses - ABPRS",0
+DF_ADNKS_T27,TR,1.1,"Yıllara, Yaş Grubu ve Cinsiyete Göre Nüfus, Genel Nüfus Sayımları - ADNKS","Population by years, age group and sex, Population Censuses - ABPRS",0
+DF_ADNKS_T28,TR,1.1,"Yıllara ve Cinsiyete Göre Ortanca Yaş, Genel Nüfus Sayımları - ADNKS","Median age by years and sex, Population Censuses - ABPRS",0
+DF_ADNKS_T29,TR,1.1,Yıllara Göre İllerin Yıllık Nüfus Artış Hızı ve Nüfus Yoğunluğu,Annual growth rate of population and population density of provinces by years,0
+DF_ADNKS_T30,TR,1.1,Yıllara Göre İl Nüfusları,Population of provinces by years,0
+DF_ADNKS_T31,TR,1.1,Yaş grubuna göre cinsiyet oranı,Sex ratio by age group,0
+DF_ADNKS_T32,TR,1.1,Doğum Tarihine Göre En Çok Kullanımda Olan Erkek İsimleri ve İlk 100 İsim İçindeki Sıralaması,The most used male names by the year of birth and order in the first hundred names,0
+DF_ADNKS_T33,TR,1.1,Doğum Tarihine Göre En Çok Kullanımda Olan Kadın İsimleri ve İlk 100 İsim İçindeki Sıralaması,The most used female names by the year of birth and order in the first hundred names,0
+DF_ADNKS_T34,TR,1.1,Yaş grubu ve cinsiyete göre dönemlik nüfus ve nüfus oranları,Periodic population size and proportion by age group and sex,0
+DF_ADNKS_T35,TR,1.1,Geniş Yaş Gruplarına Göre İl Nüfusları,Population of provinces by broad age groups,0
+DF_ADNKS_T36,TR,1.1,"Kent-kır sınıflaması, yaş grubu ve cinsiyete göre nüfus","Population by urban-rural classification, age group and sex",0
+DF_ADNKS_T37,TR,1.1,Kent-kır sınıflaması ve cinsiyete göre il nüfusları,"Population by urban-rural classification, sex and provinces",0
+DF_ADNKS_T38,TR,1.1,İl ve İlçelere Göre Yıllık Nüfus Artış Hızı,Annual growth rate of population by provinces and districts,0
+DF_ADNKS_T4,TR,1.2,İkamet edilen il ve doğum yeri durumuna göre nüfus,Population by province of residence and place of birth status,0
+DF_ALTINSIZ_DTH,TR,1.0,Altın Hariç Dış Ticaret Hadleri,Terms of Trade Excluding Gold,0
+DF_ALTINSIZ_ENERJISIZ_DTH,TR,1.0,Altın ve Enerji Hariç Dış Ticaret Hadleri,Terms of Trade Excluding Gold and Energy,0
+DF_ALTINSIZ_ENERJISIZ_IHRACAT_BDE,TR,1.0,Altın ve Enerji Hariç İhracat Birim Değer Endeksi,Export Unit Value Index Excluding Gold and Energy,0
+DF_ALTINSIZ_ENERJISIZ_IME,TR,1.0,Altın ve Enerji Hariç İhracat Miktar Endeksi,Export Volume Index Excluding Gold and Energy,0
+DF_ALTINSIZ_ENERJISIZ_ITHALAT_BDE,TR,1.0,Altın ve Enerji Hariç İthalat Birim Değer Endeksi,Import Unit Value Index Excluding Gold and Energy,0
+DF_ALTINSIZ_IHRACAT_BDE,TR,1.0,Altın Hariç İhracat Birim Değer Endeksi,Export Unit Value Index Excluding Gold,0
+DF_ALTINSIZ_IME,TR,1.0,Altın Hariç İhracat Miktar Endeksi,Export Volume Index Excluding Gold,0
+DF_ALTINSIZ_ITHALAT_BDE,TR,1.0,Altın Hariç İthalat Birim Değer Endeksi,Import Unit Value Index Excluding Gold,0
+DF_ALTINSIZ_ITHALAT_ENERJISIZ_ME,TR,1.0,Altın ve Enerji Hariç İthalat Miktar Endeksi,Import Volume Index Excluding Gold and Energy,0
+DF_ALTINSIZ_ITHALAT_ME,TR,1.0,Altın Hariç İthalat Miktar Endeksi,Import Volume Index Excluding Gold,0
+DF_ANNEYASGR_EGT_C,TR,1.0,Annenin Yaş Grubu ve Eğitim Durumuna Göre Doğumlar,Births by mother's Age Group and Mother's Educational Level,0
+DF_ATIK_BELEDIYE_ARITMA_CAMURU_V1,TR,1.0,Belediye Atıksu Arıtma Çamuru İstatistikleri,Municipal Sewage Sludge Statistics,0
+DF_ATIK_BELEDIYE_ATIKYONETIMI_V1,TR,1.0,Belediye Atık Yönetimi İstatistikleri (İllere göre),Municipal Waste Management Statistics (by Provinces),0
+DF_ATIK_BELEDIYE_HIZMET_V1,TR,1.0,Belediye Atık Hizmeti İstatistikleri (İllere göre),Municipal Waste Services Statistics (by Provinces),0
+DF_ATIK_BELEDIYE_HIZMET_YONETIM_GOSTERGE_V1,TR,1.0,Belediye Atık Hizmeti ve Yönetimi Göstergeleri,Municipal Waste Services and Management Indicators,0
+DF_ATIK_BERTARAF_GERI_KAZANIM_TESIS_V1,TR,1.0,Atık Bertaraf ve Geri Kazanım Tesis İstatistikleri,Waste Disposal and Recovery Facilities Statistics,0
+DF_ATIK_IMALAT_SANAYI_ALT_SEKTORLER_V1,TR,1.0,İmalat Sanayi Alt Sektörler Atık İstatistikleri,Waste Statistics of Manufacturing Industry Sub-Sectors,0
+DF_ATIK_IMALAT_SANAYI_GOSTERGELER_V1,TR,1.0,İmalat Sanayi Atık Göstergeleri,Manufacturing Industry Waste Indicators,0
+DF_ATIK_IMALAT_SANAYI_YONETIM_V1,TR,1.0,İmalat Sanayi Atık Yönetimi İstatistikleri,Manufacturing Industry Waste Management Statistics,0
+DF_ATIK_MADEN_ISLETMELERI_V1,TR,1.0,Maden İşletmeleri Atık İstatistikleri,Mining Establishments Waste Statistics,0
+DF_ATIK_ORGANIZE_SANAYI_BOLGELERI_V1,TR,1.0,Organize Sanayi Bölgeleri Atık İstatistikleri,Organized Industrial Zones Waste Statistics,0
+DF_ATIK_TERMIK_SANTRALLER_V1,TR,1.0,Termik Santraller Atık İstatistikleri,Thermal Power Plants Waste Statistics,0
+DF_AY_TUR_RESM_ILAN_ADET,TR,1.0,Aylara ve türlerine göre resmi ilan ve reklam bedelleri,Official announcement and advertisement fees by month and type,0
+DF_AY_YAYM_ILAN_ADET,TR,1.0,Aylara göre yayımlanan resmi ilan adetleri,Number of official announcements published by month,0
+DF_BANKA_ISTIHDAM_GOSTERGE,TR,1.0,Bankalarda istihdam ve temel göstergeler,Employment and basic indicators in banks,1
+DF_BD_DOGUM_OLUM_N2_1_C,TR,1.0,Doğum ve Ölüm Göstergeleri,Birth and Death Indicators,0
+DF_BD_DOGUM_TEKNO_DUZEY_N2_1_C,TR,1.0,İmalat Sanayinde Doğan Girişimlerin Teknoloji Düzeyine Göre Dağılımı,Distribution of Enterprises Born in Manufacturing by Technology Level,0
+DF_BD_HAYATTA_KALMA_N2_1_C,TR,1.0,Hayatta Kalma Göstergeleri,Survival Indicators of Enterprises,0
+DF_BD_HIZLI_BUYUYEN_N2_1_C,TR,1.0,Hızlı Büyüyen ve Ceylan Girişim Göstergeleri,High Growth and Gazelle Enterprises Indicators,0
+DF_BD_HUKUKI_DOGUM_OLUM_N2_1,TR,1.0,Hukuki Durumlarına Göre Doğum ve Ölüm Göstergeleri,Birth and Death Indicators by Legal Form,0
+DF_BD_HUKUK_DURUM_ALL_N2_1_C,TR,1.0,Hukuki Durumlarına Göre Girişimlerin Ekonomik Göstergeleri,Economic Indicators of Enterprises by Legal Status,0
+DF_BD_KURULUS_YIL_N2_1_C,TR,1.0,Girişimlerin Kuruluş Yıllarına Göre Ekonomik Göstergeleri,Economic Indicators of Enterprises by Date of Foundation,0
+DF_BD_SEKTOREL_ALL_N2_1_C,TR,1.0,Sektörlere Göre Girişimlerin Ekonomik Göstergeleri (Nace Rev. 2.1),Economic Indicators of Enterprises by Sectors (Nace Rev. 2.1),0
+DF_BD_SEKTOREL_DOGUM_OLUM_N2_1_C,TR,1.0,Sektörlere Göre Doğum ve Ölüm Göstergeleri (Nace Rev. 2.1),Birth and Death Indicators by Sectors (Nace Rev. 2.1),0
+DF_BD_SEKTOREL_HIZLI_BUYUYEN_N2_1_C,TR,1.0,Hızlı Büyüyen Girişimlerin Sektörlere Göre Dağılımı (Nace Rev. 2.1),Distribution of High Growth Enterprises by Sectors (Nace Rev. 2.1),0
+DF_BED_NUFUS_DAGILIM,TR,1.0,Bitirilen eğitim düzeyine göre nüfusun dağılımı,Distribution of population by the level of education completed,0
+DF_BESERI_KALKINMA_ENDEKS,TR,1.0,"İllere göre beşeri kalkınma endeksi, alt endeksleri ve değişim oranları","Human development index, sub-indices, and change ratios by provinces",0
+DF_BILANCO_BANKA_ISTIHDAM_GOSTERGE,TR,1.0,Bilanço büyüklük grubuna göre bankalarda istihdam ve temel göstergeler,Employment and basic indicators in banks by size of balance sheet's group,1
+DF_BILANCO_FAKTORING_ISTIHDAM_GOSTERGE,TR,1.0,"Bilanço büyüklük grubuna göre faktoring şirketleri, varlık yönetim şirketleri, menkul kıymet, gayrimenkul ve girişim sermayesi yatırım ortaklıklarında istihdam ve temel göstergeler","Employment and basic indicators in factoring companies, asset management companies, securities investment associations, real estate investment associations and venture capital trusts by size of balance sheet's group",1
+DF_BILANCO_FINANS_BANKA_ISTIHDAM_GOSTERGE,TR,1.0,Bilanço büyüklük grubuna göre özel finans kurumları / katılım bankalarında istihdam ve temel göstergeler,Employment and basic indicators in special finance houses / participation banks by size of balance sheet's group,1
+DF_BILANCO_FINANS_ISTIHDAM_GOSTERGE,TR,1.0,Bilanço büyüklük grubuna göre finansal kiralama şirketlerinde istihdam ve temel göstergeler,Employment and basic indicators in financial leasing companies by size of balance sheet's group,1
+DF_BILANCO_HESAPLAR_NACEREV2,TR,1.0,Ekonomik Faaliyetlere ve Yıllara göre Firmaların Bilanço Hesapları (NACE Rev.2) (2009-2022),Balance Sheet of Companies by Economic Activity and Year (NACE Rev.2) (2009-2022),0
+DF_BILANCO_HESAPLAR_NACEREV21,TR,1.0,Ekonomik Faaliyetlere ve Yıllara Göre Firmaların Bilanço Hesapları (NACE Rev.2.1),Balance Sheet of Companies by Economic Activity and Year (NACE Rev.2.1),0
+DF_BILANCO_KREDI_ISTIHDAM_GOSTERGE,TR,1.0,Bilanço Büyüklük Grubuna Göre Kredi Kuruluşlarında İstihdam ve Temel Göstergeler,Employment and Basic Indicators In Credit Institutions by Size of Balance Sheet's Group,1
+DF_BILANCO_MENKUL_ISTIHDAM_GOSTERGE,TR,1.0,"Bilanço büyüklük grubuna göre menkul değerler, vadeli işlemler aracılık şirketleri ve döviz bürolarında istihdam ve temel göstergeler","Employment and basic indicators in mutual funds, futures brokerage firms and foreign exchange offices by size of balance sheet's group",1
+DF_BILISIM_TEKNOLOJILERI_KULLANIM_T7,TR,1.0,Cinsiyete ve yaş grubuna göre çocukların sadece kendi kullanımında olan bilişim teknolojileri ürünlerinin oranı,Proportion of children using ICT products for their own use alone by sex and age group,0
+DF_BILISIM_UZMAN,TR,1.0,Büyüklük grubuna göre bilgi ve iletişim uzmanı istihdam eden girişimlerin oranı (%),Proportion of enterprises employing ICT/IT specialists by size group (%),1
+DF_BILISIM_UZMAN_ALIM,TR,1.0,Büyüklük grubuna göre bilgi ve iletişim uzmanı işe alan veya almayı deneyen ve alım sürecinde güçlükle karşılaşan girişimlerin oranı (%),Proportion of enterprises recruited or tried to recruit ICT/IT specialists and having difficulties to fill vacancies by size group (%),0
+DF_BIYOTEKNLOJI_TEKNIK_FAALIYET,TR,1.0,Biyoteknoloji teknikleri için yürütülen faaliyetlerin sayısı,Number of enterprises researching/using biotechnology techniques and activities conducted for biotechnology techniques,0
+DF_BIYOTEKNOLOJI_AR_GE_HARCAMALARI_V2,TR,1.0,Biyoteknoloji Ar-Ge harcamaları,Biotechnology R&D expenditures,0
+DF_BIYOTEKNOLOJI_EGITIM_DURUMU,TR,1.0,Biyoteknoloji faaliyeti yürütenlerin eğitim durumuna ilişkin göstergeler,Indicators on the educational status of individuals engaged in biotechnology activities,0
+DF_BIYOTEKNOLOJI_FAALIYET_ENGEL,TR,1.0,Biyoteknolojik Ar-Ge faaliyetleri önündeki engellerin sayısı,The number of barriers to biotechnological R&D activities,0
+DF_BIYOTEKNOLOJI_IST_URUN_STRATEJI,TR,1.0,Biyoteknoloji ürünlerinin ve stratejilerinin sayısı,The number of biotechnology products and strategies,0
+DF_BIYOTEKNOLOJI_TEKNIK_ARASTIRAN_KULLANAN,TR,1.0,Biyoteknoloji tekniklerini araştıran/kullanan girişimlerin sayısı,Enterprises researching/using biotechnology techniques,0
+DF_BIYOTEKNOLOJI_TICARI_ENGEL,TR,1.0,Biyoteknoloji ürünlerinin ticarileştirilmesinin önündeki engellerin sayısı,The number of barriers to the commercialization of biotechnology products,0
+DF_BIYOTEK_FAALIYET,TR,1.0,Biyoteknoloji faaliyetinde bulunan girişimlerin sayısı,Number of enterprises active in biotechnology,0
+DF_BIYOTEK_PATENT,TR,1.0,Biyoteknoloji faaliyetinde bulunan girişimlerin büyüklük grubuna göre biyoteknoloji patent ve tescil sayıları,Number of biotechnology patent applications and approved biotechnology patents of enterprises active in biotechnology by size group,0
+DF_BIYOTEK_UYGULAMA,TR,1.0,Biyoteknoloji uygulamalarını kullanan girişim sayısı,Number of enterprises using biotechnology applications,0
+DF_BIYOTEK_UYGULAMA_FAALIYET,TR,1.0,Biyoteknoloji uygulamaları için yürütülen biyoteknoloji faaliyetlerin sayısı,Number of enterprises using biotechnology applications and biotechnology activitiesc conducted for biotechnology applications,0
+DF_BOLGESEL_FIYAT_DUZEYI_GENEL_V1,TR,1.0,İstatistiki Bölgelere Göre Tüketim Harcamaları Geneline İlişkin Fiyat Düzeyi Endeksleri,Regional Price Level Indices for Consumption Expenditures,0
+DF_BOLGESEL_FIYAT_DUZEYI_TUKETIM_ANA_GRUPLAR_V1,TR,1.0,Tüketim Harcamaları Ana Gruplarına Göre Bölgesel Fiyat Düzeyi Endeksleri,Regional Price Level Indices for the Main Groups of Consumption Expenditures,0
+DF_BOLGESEL_SGP_TUKETIM_ANA_GRUPLAR_V1,TR,1.0,Tüketim Harcamaları Ana Gruplarına Göre Bölgesel Satınalma Gücü Paritesi Değerleri,Regional Purchasing Power Parities for the Main Groups of Consumption Expenditures,0
+DF_BOSANMA_ANNEBABA_VEL_VER,TR,1.0,Anne ve Babanın Velayetine Verilen Çocuk Sayısına Göre Boşanmalar,Divorces by Number of Children Given to Parent's Guardianship,0
+DF_BOSANMA_CINS_YASGR,TR,1.0,"İl, Cinsiyet ve Yaş Grubuna Göre Boşanmalar","Divorces by Province, Sex and Age Group",0
+DF_BOSANMA_DAVA_SURE,TR,1.0,İl ve Dava Süresine Göre Boşanmalar,Divorces by Provinces and Duration of Divorce Case,0
+DF_BOSANMA_DOGUMULKE,TR,1.0,Erkeğin ve Kadının Doğum Ülkesine Göre Boşanmalar,Divorces by Country of Birth of Male and Female,0
+DF_BOSANMA_ERKKAD_UYRUK,TR,1.0,Erkeğin ve Kadının Uyruğuna Göre Boşanmalar,Divorces by Citizenship of Male and Female,0
+DF_BOSANMA_ES_YASFARK,TR,1.0,İl ve Eşlerin Yaş Farkına Göre Boşanmalar,Divorces by Province and Age Difference of Spouses,0
+DF_BOSANMA_EVLSURE,TR,1.0,İl ve Evlilik Süresine Göre Boşanmalar,Divorces by Provinces and Duration of Marriage,0
+DF_BOSANMA_EVLSURE_YASGR_IL,TR,1.0,"İl, Evlilik Süresi ve Yaş Grubuna Göre Boşanmalar","Divorces by Provinces, Duration of Marriage and Age Group",0
+DF_BOSANMA_EVL_SURE_YASGR,TR,1.0,Evlilik Süresi ve Yaş Grubuna Göre Boşanmalar,Divorces by Duration of Marriage and Age Group,0
+DF_BOSANMA_IL_ILCE,TR,1.0,İl ve İlçe Boşanma Sayısı,Number of Divorces by Province and District,0
+DF_BOSANMA_KARSILIKLI_EGT,TR,1.0,Erkeğin ve Kadının Eğitim Durumuna Göre Boşanmalar,Divorces by Educational Attainment of Male and Female,0
+DF_BOSANMA_KARSILIKLI_YASGR,TR,1.0,İl ve Eşlerin Karşılıklı Yaş Grubuna Göre Boşanmalar,Divorces by Province and Mutual Age Group of Spouses,0
+DF_BOSANMA_VEL_AL,TR,1.0,Velayetini Aldığı Çocuk Sayısına Göre Boşanan Kişi Sayısı,Number of Divorced Persons by The Number of Children Whose Guardianship Were Taken by Parents,0
+DF_BOSANMA_VEL_VER_ORAN,TR,1.0,Velayete Verilen Çocuk Sayısı ile Annenin ve Babanın Velayetine Verilen Çocuk Oranı,Number of Children Given to Guardianship and Proportion of Children Given to Parent's Guardianship,0
+DF_BOSANMA_YASGR_EGT,TR,1.0,Yaş Grubu ve Eğitim Durumuna Göre Boşanmalar,Divorces by Age Group and Educational Attainment,0
+DF_BR_BUYUKLUK_GIRISIM_V1,TR,1.0,Büyüklük Grubuna Göre Girişim Sayısı,Number of Enterprises by Size Group,0
+DF_BR_FAALIYET_BUYUKLUK_GIRISIM_IBBS3_09_13_V1,TR,1.0,Ekonomik Faaliyet ve Büyüklük Grubuna Göre Girişim Sayısı (İBSS 3 Düzeyinde 2009-2013 ),"Number of Enterprises by Economic Activity and Size Group (NUTS 3 Level, 2009-2013)",0
+DF_BR_FAALIYET_BUYUKLUK_GIRISIM_IBBS3_14_18_V1,TR,1.0,Ekonomik Faaliyet ve Büyüklük Grubuna Göre Girişim Sayısı (İBSS 3 Düzeyinde 2014-2018),"Number of Enterprises by Economic Activity and Size Group (NUTS 3 Level, 2014-2018)",0
+DF_BR_FAALIYET_BUYUKLUK_GIRISIM_IBBS3_19_23,TR,1.0,Ekonomik Faaliyet ve Büyüklük Grubuna Göre Girişim Sayısı (İBSS 3 Düzeyinde 2019-2023),"Number of Enterprises by Economic Activity and Size Group (NUTS 3 Level, 2019-2023)",0
+DF_BR_FAALIYET_BUYUKLUK_GIRISIM_IBBS3_24_28,TR,1.0,Ekonomik Faaliyet ve Büyüklük Grubuna Göre Girişim Sayısı (İBSS 3 Düzeyinde 2024 ve Sonrası),"Number of Enterprises by Economic Activity and Size Group (At IBSS 3 level, 2024 and Beyond)",0
+DF_BR_FAALIYET_BUYUKLUK_GIRISIM_TR_IBBS1_2_V1,TR,1.0,Ekonomik Faaliyet ve Büyüklük Grubuna Göre Girişim Sayısı (TR-İBBS 1-İBBS 2 Düzeylerinde),Number of Enterprises by Economic Activity and Size Group (At TR–NUTS Level 1 and NUTS Level 2),0
+DF_BR_FAALIYET_GIRISIM_ONCE_V1,TR,1.0,Ekonomik Faaliyete Göre Girişim Sayısı (2020 öncesi),Number of Enterprises by Economic Activity(Before 2020),0
+DF_BR_FAALIYET_GIRISIM_V1,TR,1.0,Ekonomik Faaliyete Göre Girişim Sayısı (2020 ve sonrası),Number of Enterprises by Economic Activity(2020 and onwards),0
+DF_BUY_GRUP_BULUT_BILISIM,TR,1.0,Büyüklük grubuna göre ücretli bulut bilişim uygulaması kullanan girişimlerin oranı (%),Proportion of enterprises using cloud computing services by size group (%),1
+DF_BUY_GRUP_EKO_FAALIYET,TR,1.0,Ekonomik faaliyete ve büyüklük grubuna göre sosyal medya uygulamalarını kullanan girişimlerin oranı,Proportion of enterprises that had web sales or EDI type sales by economic activity and size group,0
+DF_BUY_GRUP_EKO_FAALIYET_V1,TR,1.0,Ekonomik faaliyete ve büyüklük grubuna göre sosyal medya uygulamalarını kullanan girişimlerin oranı (Nace Rev 2 .1)(%),Proportion of enterprises using social media by economic activity and size group (Nace Rev 2 .1)(%),0
+DF_BUY_GRUP_EKO_FAAL_MAL_HIZMET_SATIS,TR,1.0,Ekonomik faaliyet ve büyüklük grubuna göre web sitesi ya da mobil uygulamalar üzerinden veya elektronik veri alışverişi ile mal/hizmet satışı yapan girişimlerin oranı (%),Proportion of enterprises that had web sales or EDI type sales which use computers (%),0
+DF_BUY_GRUP_EKO_FAAL_MAL_HIZMET_SATIS_V1,TR,1.0,Ekonomik faaliyet ve büyüklük grubuna göre web sitesi ya da mobil uygulamalar üzerinden veya elektronik veri alışverişi ile mal/hizmet satışı yapan girişimlerin oranı (Nace Rev 2 .1)(%),Proportion of enterprises that had web sales or EDI type sales which use computers (Nace Rev 2 .1)(%),0
+DF_BUY_GRUP_WEB_SATIS,TR,1.0,Büyüklük grubuna göre web satışı yapan girişimlerin oranı,Proportion of enterprises that had web sales by size group,0
+DF_CEVRESEL_VERGI,TR,1.0,Çevresel Vergiler,Environmental Taxes,0
+DF_CEVRE_KORUMA_HARCAMA_SEKTORLER,TR,1.0,Kurumsal Sektörlere Göre Toplam Çevre Koruma Harcamaları,Environmental Protection Expenditure by Institutional,0
+DF_CINSIYETE_GORE_SATISLAR_V3,TR,1.0,Yıllık Satışların Cinsiyete Göre Payları (%),Share of Annual Sales by Gender (%),0
+DF_CIRO_ENDEKS_DEGISIM_C,TR,1.0,Ciro Endeksleri ve Değişim Oranları [2021=100],Turnover Indices and Percentage Change [2021=100],0
+DF_CIRO_ENDEKS_DEGISIM_O,TR,1.0,Ciro Endeksleri ve Değişim Oranları [2021=100]-Revizyon Geçmişi,Turnover Indices and Percentage Change [2021=100]-Revision History,0
+DF_COCUKLARAD_BILISIM_TEKNOLOJILERI_T5,TR,1.0,Cinsiyete ve yaş grubuna göre düzenli cep telefonu/akıllı telefon kullanan çocukların telefonu kullanım amaçları,Purposes of phone usage of children who use mobile phone/smartphone regularly by sex and age group,0
+DF_COCUKLARDA_BILIISIM_TEKNOLOJILERI_T3,TR,1.1,Cinsiyete ve yaş grubuna göre düzenli internet kullanan çocukların internet kullanım amaçları,Internet usage purposes of children who use Internet regularly by sex and age group,0
+DF_COCUKLARDA_BILISIM_TEKNOLOJILERI_T2,TR,1.0,Cinsiyet yaş grubu ve günlük ortalama kullanım sürelerine göre düzenli bilişim teknolojileri kullanım oranı,"Proportion of regular use of ICT by sex, age group and average daily usage time",0
+DF_COCUKLARDA_BILISIM_TEKNOLOJILER_T9,TR,1.0,Cinsiyete ve yaş grubuna göre çocukların ekran başında geçirdiği sürelerin neden olduğu durumlar konusundaki düşünceleri,Opinions of the children on the situations caused by the time they spend in front of the screen by sex and age group,0
+DF_COCUKLARDA_BILISIM_TEKNOLOJI_T5,TR,1.0,Cinsiyete ve yaş grubuna göre düzenli cep telefonu/akıllı telefon kullanan çocukların telefon kullanımı davranışları,Phone usage behaviours of children who use mobile phone/smartphone regularly by sex and age group,0
+DF_COCUKLARDA_BLISIM_TEKNOLOJILERI_T4,TR,1.0,Cinsiyete ve yaş grubuna göre çocukların sosyal medya platformlarını kullanım oranı,Proportion of children using social media platforms by sex and age group,0
+DF_COCUK_BILISIM_TEKNO_KULLANIM_ORAN_CINSIYET_YAS,TR,1.1,Cinsiyete ve yaş grubuna göre çocukların bilişim teknolojileri kullanım oranı,Proportion of ICT usage for children by sex and age group,0
+DF_DERGI_YAYIN_SIKLIK,TR,1.0,Resmi reklam yayımlayan dergilerin yayımlanma sıklığına göre sayısı,Number of magazines publishing official advertisements by frequency of publication,0
+DF_DF_CEVRESEL_MAL_HIZMET_SEKTOR,TR,1.0,Çevresel Faaliyetlere Göre Çevresel Mal ve Hizmetler Sektörü Üretim Değeri,Environmental Goods and Services Sector Output by Environmental Activity,0
+DF_DF_CEVRE_KORUMA_V2,TR,1.0,Konulara Göre Çevre Koruma Harcamaları,Environmental Protection Expenditure by Domains,0
+DF_DF_MERKEZI_YONETIM_BUTCESI,TR,1.0,Uluslararası düzeyde koordine edilen  Ar-Ge faaliyetlerine ayrılan kamu finansmanı,National public funding to transnationally  coordinated R&D,0
+DF_DIJITAL_OYUN_DUSUNCE_T__8,TR,1.0,Cinsiyete ve yaş grubuna göre düzenli dijital oyun oynayan çocukların dijital oyun oynama konusundaki düşünceleri,Proportion of children using ICT products for their own use alone by sex and age group,0
+DF_DIS_TICARET_HADLERI_V1,TR,1.0,Dış Ticaret Hadleri,Terms of Trade,0
+DF_DNG_NUFUS_ORAN,TR,1.0,"Seçilmiş Ülkelere Göre Toplam Nüfus, Çocuk, Genç, Yaşlı Nüfus ve Oranı","Total Population, Child, Youth, Elderly Population and Proportion by Selected Countries",0
+DF_DNG_TDH,TR,1.0,Seçilmiş Ülkelere göre Toplam Doğurganlık Hızı (Çocuk Sayısı),Total Fertility Rate by Selected Countries (Number of Children),0
+DF_DNG_YS,TR,1.0,Seçilmiş Ülkelerin Cinsiyete göre Doğuşta Beklenen Yaşam Süresi (Yıl),Life Expectancy at Birth of Selected Countries by Sex (Year),0
+DF_DOGUM_ANNEEGT_TDH_C,TR,1.0,İl ve Annenin Eğitim Durumuna Göre Toplam Doğurganlık Hızı,Total Fertility Rate by Provinces and Mother's Educational Level,0
+DF_DOGUM_ANNEMEDENI_C,TR,1.0,İl ve Annenin Yasal Medeni Durumuna Göre Doğumlar,Births by Province and Legal Marital Status of Mother,0
+DF_DOGUM_ANNEYASGR_C,TR,1.0,Annenin Yaş Grubuna Göre Doğumlar,Births by Age Group of Mother,0
+DF_DOGUM_ANNEYASGR_IL_C,TR,1.0,İllere ve Annenin Yaş Grubuna Göre Doğumlar,Births by Provinces and Age Group of Mother and Regions,0
+DF_DOGUM_ANNEYAS_ULKE_C,TR,1.0,Annenin Yaş Grubu ve Doğduğu Ülkeye Göre Doğumlar,Births by Mother's Age Group and Country of Birth,0
+DF_DOGUM_ANNE_ORTYAS_C,TR,1.0,İllere Göre Annenin Ortalama Yaşı,Mean Age of Mother by Provinces,0
+DF_DOGUM_ANNE_UYRUK_C,TR,1.0,Annenin Uyruğuna Göre Doğumlar,Births by Citizenship of Mother,0
+DF_DOGUM_ANNE_YAS_DOGUM_SIRA_C,TR,1.0,Annenin Yaş Grubu ve Doğum Sırasına Göre Doğumlar,Births by Mother's Age Group and Birth Order,0
+DF_DOGUM_ARALIK_AY_ANNEYASGR_C,TR,1.0,Annenin Yaş Grubuna Göre Son İki Doğumu Arasındaki Süre (Ay),The Duration Between the Mother's Last Two Births by Age Group of Mother,0
+DF_DOGUM_ARALIK_AY_C,TR,1.0,Annenin Son İki Doğumu Arasındaki Doğum Aralığı (Ay),The Birth Interval Between the Mother's Last Two Births (Month),0
+DF_DOGUM_BABAYASGR_C,TR,1.0,İl ve Babanın Yaş Grubuna Göre Doğumlar,Births by Province and Age Group of Father,0
+DF_DOGUM_BABA_UYRUK_C,TR,1.0,Babanın Uyruğuna Göre Doğumlar,Births by Citizenship of Father,0
+DF_DOGUM_COGUL_C,TR,1.0,Çoğul Doğumlar,Multiple Births,0
+DF_DOGUM_DOGARA_ORTSURE_ANNEYASGR_C,TR,1.0,Annenin Yaş Grubuna Göre Son İki Doğumu Arasındaki Ortalama Süre (Yıl),The Average Duration Between the Mother's Last Two Births by Age Group of Mother (Year),0
+DF_DOGUM_DOGARA_ORTSURE_C,TR,1.0,İllere Göre Annenin Son İki Doğumu Arası Ortalama Süre (Yıl),The Average Duration Between the Mother's Last Two Births by Provinces (Year),0
+DF_DOGUM_EVLSURE_C,TR,1.0,İl ve Annenin Evlilik Süresine Göre Doğumlar,Births by Provinces and Mother's Duration of Marriage,0
+DF_DOGUM_GDH_C,TR,1.0,İllere Göre Genel Doğurganlık Hızı,General Fertility Rate by Provinces,0
+DF_DOGUM_IL_AY_C,TR,1.0,İl ve Aya Göre Doğumlar,Births by Province and Months,0
+DF_DOGUM_IL_ILCE_C,TR,1.0,İl ve İlçeye göre Doğumlar,Births by Province and District,0
+DF_DOGUM_IL_TDH_C,TR,1.0,İllere Göre Toplam Doğurganlık Hızı (Çocuk Sayısı),Total Fertility Rate by Provinces (Number of Children),0
+DF_DOGUM_IL_YASA_OZEL_DOGHIZ_C,TR,1.0,İllere göre Yaşa Özel Doğurganlık Hızı,Age Specific Fertility Rate by Provinces,0
+DF_DOGUM_KDH_C,TR,1.0,İllere Göre Kaba Doğum Hızı (‰),Crude Birth Rate by Provinces (‰),0
+DF_DOGUM_KENTKIR_TDH_C,TR,1.0,İl ve Kent-Kır Sınıflamasına Göre Toplam Doğurganlık Hızı,Total Fertility Rate by Province and Urban-Rural Classification,0
+DF_DOGUM_ORTYAS_ILKDOG_C,TR,1.0,İllere Göre İlk Doğumdaki Ortalama Anne Yaşı,Mean Age of Mother at Birth of First Child by Provinces,0
+DF_DOGUM_SIRA_C,TR,1.0,Doğum sırasına Göre Doğumların Oranı,Proportion of Births by Birth Order,0
+DF_DOGUM_TEMEL_DOG_GOST_C,TR,1.0,Temel Doğurganlık Göstergeleri,Basic Fertility Indicators,0
+DF_DOGUM_YASA_OZEL_DOGHIZ_C,TR,1.0,Yaşa Özel Doğurganlık Hızları,Age Specific Fertility Rates,0
+DF_DOLAYLI_ARGE_TESVIK_V2,TR,1.0,Dolaylı Ar-Ge teşvikleri,Government tax relief for R&D,0
+DF_DOLAYL_ARGE_MERKEZI_YONETIM_BUTCE,TR,1.0,Merkezi yönetim bütçesinden Ar-Ge faaliyetleri için ayrılan ödenek ve  harcamalar,Central government budget appropriations and outlays on  R&D,0
+DF_EGITIM_HARCAMA_EGITIM_DUZEY_OGRENCI_BASI,TR,1.0,Eğitim düzeylerine göre öğrenci başına eğitim harcaması,Education expenditure per student by level of education,0
+DF_EGITIM_HARCAMA_FINANS_KAYNAK,TR,1.0,Finans kaynağı ve eğitim düzeylerine göre eğitim harcamaları,Education expenditure by level of education and financial source,0
+DF_EGITIM_HARCAMA_HIZMET_SUNUCU,TR,1.0,Hizmet sunucuları ve eğitim düzeylerine göre eğitim harcamaları,Education expenditures by service providers and level of education,0
+DF_EGITIM_OGRETIM_ALAN,TR,1.0,Eğitim ve öğretim alanlarına ve cinsiyete göre yükseköğretim mezunlarının beyin göçü oranı,Brain drain rate of higher education graduates by fields of education and training and sex,0
+DF_EKONOMIK_FAALIYET_SERMAYE_SATIS,TR,1.0,Ekonomik Faaliyete Göre Sabit Sermaye Yatırımları ve Satışları,Fixed Capital Investments and Sales By Economic Activity,0
+DF_EKONOMIK_FAALIYET_TEMEL_GOSTERGE,TR,1.0,Ekonomik faaliyete göre istihdam ve temel göstergeler,Employment and basic indicators by economic activity,1
+DF_EKONOMIK_GUVEN_SDMX_C,TR,1.0,Ekonomik Güven Endeksi ve Değişim Oranları,Economic Confidence Index and Change Rates,0
+DF_EMISYON_DEGISIM_ORAN,TR,1.1,Emisyon Değişim Oranı,Emissions Rate of Change,0
+DF_ENERJISIZ_DTH,TR,1.0,Enerji Hariç Dış Ticaret Hadleri,Terms of Trade Excluding Energy,0
+DF_ENERJISIZ_IHRACAT_BDE,TR,1.0,Enerji Hariç İhracat Birim Değer Endeksi,Export Unit Value Index Excluding Energy,0
+DF_ENERJISIZ_IME,TR,1.0,Enerji Hariç İhracat Miktar Endeksi,Export Volume Index Excluding Energy,0
+DF_ENERJISIZ_ITHALAT_BDE,TR,1.0,Enerji Hariç İthalat Birim Değer Endeksi,Import Unit Value Index Excluding Energy,0
+DF_ENERJISIZ_ITHALAT_ME,TR,1.0,Enerji Hariç İthalat Miktar Endeksi,Import Volume Index Excluding Energy,0
+DF_ERP_CRM_SCM,TR,1.0,"Ekonomik faaliyete ve büyüklük grubuna göre kurumsal kaynak planlaması (ERP), müşteri ilişkileri yönetimi (CRM), tedarik zinciri yönetimi (SCM) ve iş zekası (BI) yazılımı kullanan girişimlerin oranı (%)","Enterprises using enterprise resource planning (ERP), customer relationship management (CRM), supply chain management (SCM) and business intelligence (BI) software by economic activitiy and size group (%)",0
+DF_ERP_CRM_V1,TR,1.0,"Ekonomik faaliyete ve büyüklük grubuna göre kurumsal kaynak planlaması (ERP), müşteri ilişkileri yönetimi (CRM) ve iş zekası (BI) yazılımı kullanan girişimlerin oranı (Nace Rev 2 .1)(%)","Enterprises using enterprise resource planning (ERP), customer relationship management (CRM) and business intelligence (BI) software by economic activitiy and size group (Nace Rev 2 .1)(%)",0
+DF_EVLENME_1617_ORAN,TR,1.0,İllere Göre 16-17 Yaş Grubu Evlilik Oranı,Proportion of 16-17 Age Group Marriage by Provinces,0
+DF_EVLENME_AKRABA_EVLILIK,TR,1.0,İllere Göre Evlenme Sayısı ile Akraba Evliliği Sayısı ve Oranı,"Number of Marriages, Number of Marriages Between First Cousins and Proportion of Them by Provinces",0
+DF_EVLENME_DOGUMULKE,TR,1.0,Erkeğin ve Kadının Doğum Ülkesine Göre Evlenmeler,Marriages by Country of Birth of Male and Female,0
+DF_EVLENME_EGT_YAS_GR,TR,1.0,Yaş Grubu ve Eğitim Durumuna Göre Evlenmeler,Marriages by Age Group and Educational Attainment,0
+DF_EVLENME_ERKKAD_UYRUK,TR,1.0,Erkeğin ve Kadının Uyruğuna Göre Evlenmeler,Marriages by Citizenship of Male and Female,0
+DF_EVLENME_ERKKAD_YASFARK,TR,1.0,İl ve Eşlerin Yaş Farkına Göre Evlilikler,Marriages by Province and Age Difference of Spouses,0
+DF_EVLENME_ERKKAD_YASGR,TR,1.0,Karşılıklı Yaş Grubuna Göre Evlenenler,Spouses by Age Group,0
+DF_EVLENME_ERK_KAD_EGT,TR,1.0,Erkeğin ve Kadının Eğitim Durumuna Göre Evlilikler,Marriages by Educational Attainment of Male and Female,0
+DF_EVLENME_ILK_YASGR,TR,1.0,İl ve Yaş Grubuna Göre İlk Evlilikler,First Marriages by Province and Age Group,0
+DF_EVLENME_ILK_YAS_GR_EGT,TR,1.0,Yaş Grubu ve Eğitim Durumuna Göre İlk Evlilikler,First Marriages by Age Group and Educational Attainment,0
+DF_EVLENME_IL_AY,TR,1.0,İl ve Aya göre Evlenmeler,Marriages by Province and Month,0
+DF_EVLENME_IL_ILCE,TR,1.0,İl ve İlçe Evlenme Sayısı,Number of Marriages by Province and District,0
+DF_EVLENME_KARSILIKLI_YASGR_IL,TR,1.0,İl Düzeyinde Karşılıklı Yaş Grubuna Göre Evlenenler,"Spouses by Age Group, by Provinces",0
+DF_EVLENME_ORT_EVL_YAS,TR,1.0,İllere Göre Ortalama Evlenme Yaşı,Mean Age at Marriage by Provinces,0
+DF_EVLENME_ORT_ILK_EVL_YAS,TR,1.0,İllere Göre Ortalama İlk Evlenme Yaşı,Mean Age at First Marriage by Provinces,0
+DF_EVLENME_YASGR_ESMEDENI_IL,TR,1.0,"İl, Yaş Grubu ve Evlendiği Kişinin Önceki Medeni Durumuna Göre Evlenenler","Spouses by Province, Age Group and Previous Marital Status of Spouse",0
+DF_EVLENME_YAS_GR_CINS,TR,1.0,"İl, Yaş Grubu ve Cinsiyete Göre Evlilikler","Marriages by Province, Age Group and Sex",0
+DF_EVLENME_YAS_GR_ESMEDENI,TR,1.0,Yaş Grubu ve Evlendiği Kişinin Önceki Medeni Durumuna Göre Evlenenler,Spouses by Age Group and Previous Marital Status of Spouse,0
+DF_E_OLUM_IL_CINS_AY_C,TR,1.0,"İl, Cinsiyet ve Aya Göre Ölümler, 2001-2008","Deaths by Province, Sex and Month, 2001-2008",0
+DF_E_OLUM_IL_CINS_YASGR_C,TR,1.0,"İl, Cinsiyet ve Yaş Grubuna Göre Ölümler, 2001-2008","Deaths by Province, Sex and Age Group, 2001-2008",0
+DF_E_OLUM_IL_GUNLUK_C,TR,1.0,"İl ve Cinsiyete Göre Günlük Bebek Ölümleri, 2001-2008","Daily Infant Deaths by Province and Sex, 2001-2008",0
+DF_E_OLUM_YASGR_CINS_MEDENI_C,TR,1.0,"Yaş Grubu, Cinsiyet ve Yasal Medeni Duruma Göre Ölümler, 2001-2008","Deaths by Age Group, Sex and Legal Marital Status, 2001-2008",0
+DF_E_OLUM_YAS_CINS_C,TR,1.0,"Yaş ve Cinsiyete Göre Ölümler, 2001-2008","Deaths by Age and Sex, 2001-2008",0
+DF_E_YOYAS,TR,1.0,Cinsiyet ve yaş grubuna göre yükseköğretim mezun dağılımı (25+ yaş),Distribution of tertiary education graduates according to sex and age group (25+ aged),0
+DF_FINANSAL_ISTIHDAM_ODEME,TR,1.0,Finansal Hizmet Faaliyetlerinde (sigorta ve emeklilik fonları hariç) İstihdam ve Ödemeler,Employment and Payments in Financial Services Activities (Excluding İnsurance and Pension Funds),1
+DF_FINANSAL_YATIRIM_ARAC_REEL_GETIRI,TR,1.0,Finansal yatırım araçlarının yıllara göre dönemsel reel getiri oranları (%),The rates of profits created by means of financial invesment (%),0
+DF_GBGGCI_T1,TR,1.0,Geliş nedeni ve cinsiyete  göre güvenlik birimine gelen veya getirilen çocukların karıştığı olay sayısı,"The number of  incidents involving juveniles who received into security unit, by reason for reception and sex",0
+DF_GBGGCI_T2_V,TR,1.0,"Geliş nedeni, yaş grubu ve cinsiyete göre güvenlik birimine gelen veya getirilen çocukların karıştığı olay sayısı","Number of incidents of juveniles who received into security unit, by reception reason, age gorup and sex",0
+DF_GBGGCI_T3,TR,1.0,İsnat edilen suç türü ve cinsiyete göre güvenlik birimine gelen veya getirilen çocukların karıştığı olay sayısı,The number of incidents involving juveniles received into security unit by type of offence being charged and age group,0
+DF_GBGGCI_T4,TR,1.0,Mağduriyet türü ve cinsiyete göre güvenlik birimine gelen veya getirilen çocukların karıştığı olay sayısı,The number of incidents involving juveniles received into security unit by type of victimization and sex,0
+DF_GELIR_TABLOSU_NACEREV2,TR,1.0,Ekonomik Faaliyetlere ve Yıllara göre Firmaların Gelir Tablosu (NACE Rev.2) (2009-2022),Income Statement of Companies by Economic Activity and Year (NACE Rev.2) (2009-2022),0
+DF_GELIR_TABLOSU_NACEREV21,TR,1.0,Ekonomik Faaliyetlere ve Yıllara Göre Firmaların Gelir Tablosu (NACE Rev.2.1),Income Statement of Companies by Economic Activity and Year (NACE Rev.2.1),0
+DF_GENC_NUFUS_OKURYAZARLIK_ORAN,TR,1.0,Cinsiyete göre genç nüfus okuryazarlık oranı,Youth literacy rate of persons by sex,0
+DF_GENEL_DEVLET_ACIK_FAZLA_BORC_V2,TR,1.0,Devletin Açık/Fazla ve Borç Düzeyleri,Deficit/Surplus and Debt Levels of General Government,0
+DF_GENEL_DEVLET_ANA_BILESEN_V3,TR,1.0,Genel Devlet Ana Bileşenleri,Main Aggregates of General Government,0
+DF_GENEL_DEVLET_VERGI_SOSYAL_KATKI_V2,TR,1.0,Genel Devlet Vergi ve Sosyal Katkı Gelirleri,Tax and Social Contribution Receipts of General Government,0
+DF_GIRISIM_BANKA_ISTIHDAM_GOSTERGE,TR,1.0,Girişim büyüklük grubuna göre bankalarda istihdam ve temel göstergeler,Employment and basic indicators in banks by size of enterprise's groups,1
+DF_GIRISIM_FAKTORING_ISTIHDAM_GOSTERGE,TR,1.0,"Girişim büyüklük grubuna göre faktoring şirketleri, varlık yönetim şirketleri, menkul kıymet, gayrimenkul ve girişim sermayesi yatırım ortaklıklarında istihdam ve temel göstergeler","Employment and basic indicators in factoring companies, asset management companies, securities investment associations, real estate investment associations and venture capital trusts by size of enterprise's group",1
+DF_GIRISIM_FINANS_BANKA_ISTIHDAM_GOSTERGE,TR,1.0,Girişim büyüklük grubuna göre özel finans kurumları / katılım bankalarında istihdam ve temel göstergeler,Employment and basic indicators in special finance houses / participation banks by size of enterprise's groups,1
+DF_GIRISIM_FINANS_ISTIHDAM_GOSTERGE,TR,1.0,Girişim büyüklük grubuna göre finansal kiralama şirketlerinde istihdam ve temel göstergeler,Employment and basic indicators in financial leasing companies by size of enterprise's group,1
+DF_GIRISIM_KREDI_ISTIHDAM_GOSTERGE,TR,1.0,Girişim büyüklük grubuna göre kredi kuruluşlarında istihdam ve temel göstergeler,Employment and basic indicators in credit institutions by size of enterprise's groups,1
+DF_GIRISIM_MENKUL_ISTIHDAM_GOSTERGE,TR,1.0,"Girişim büyüklük grubuna göre menkul değerler, vadeli işlemler aracılık şirketleri ve döviz bürolarında istihdam ve temel göstergeler","Employment and basic indicators in mutual funds, futures brokerage firms and foreign exchange offices by size of enterprise's group",1
+DF_GIRISIM_SIGORTA_ISTIHDAM_GOSTERGE,TR,1.0,Girişim Büyüklük Grubuna Göre Sigorta Şirketlerinde İstihdam ve Temel Göstergeler,Employment and Basic Indicators in Insurance Companies by Enterprise Size Group,1
+DF_GOC_ULKE_DAGILIM,TR,1.0,Yükseköğretim mezunlarının göç ettikleri ülkelere göre dağılımı,Distribution of higher education graduates by country of emigration,0
+DF_GUVEN_ENDEKS_FAALIYET_ARTTIRMA_SDMX,TR,1.0,"Sektörlere göre mevcut kaynaklarında bir değişiklik yapmadan, talep artışı karşısında girişimlerin faaliyetlerini arttırabilme durumları (%)",Possible rates on the enterprises' status of activities to increase in the case of increased demand without any change in their current resources by sectors (%),0
+DF_GUVEN_ENDEKS_FAALIYET_KISITLAMA_SDMX,TR,1.0,Sektörlere göre faaliyetleri kısıtlayan temel faktörler (%),Main factors limiting activities by sectors (%),0
+DF_GUVEN_ENDEKS_SEKTOREL_EGILIM_SDMX,TR,1.0,"Hizmet, İnşaat ve Perakende Ticaret Sektörleri Eğilimine İlişkin Endeksler ve Aylık Değişim Oranları","Indices Concerning the Tendency and Monthly Changes by Services, Retail Trade and Construction Sectors",0
+DF_HAVA_EMISYON_HESAP,TR,1.0,Ekonomik Faaliyetlere Göre Hava Emisyon Hesapları,Air Emission Accounts by Economic Activity,0
+DF_HH_ENERJI,TR,1.0,Enerji Kaynaklarının Kullanım Alanlarına Göre Nihai Tüketimi (Terajul),Final energy consumption of energy sources by end-uses,0
+DF_HH_ORJNAL_BRM_V1,TR,1.0,Enerji Kaynaklarının Kullanım Alanlarına Göre Nihai Tüketimi (Orijinal birimler),Final energy consumption of energy sources by end-uses in original units,0
+DF_HIZMET_URETIM_ENDEKS_C,TR,1.0,Hizmet Üretim Endeksi ve Değişim Oranları [2021=100],Services Production Index and Percentage Change [2021=100],0
+DF_HIZMET_URETIM_ENDEKS_O,TR,1.0,Hizmet Üretim Endeksi ve Değişim Oranları [2021=100]-Revizyon Geçmişi,Services Production Index and Percentage Change [2021=100]-Revision History,0
+DF_HUFE_EDO_V1,TR,1.0,Hizmet Üretici Fiyat Endeksi ve Değişim Oranları [2017=100],Services producer price index and rate of change [2017=100],0
+DF_ICGOC_T01,TR,1.0,Göç etme nedeni ve bitirilen eğitim durumuna göre iller arası göç eden nüfus,Size of population migrated across provinces by reason and attained education level,0
+DF_IHRACAT_BIRIM_DEGER_V1,TR,1.0,İhracat Birim Değer Endeksi,Export unit value index,0
+DF_IHRACAT_MIKTAR_ENDEKS_V1,TR,1.0,İhracat Miktar Endeksi,Export volume index,0
+DF_INSAAT_URETIM_ENDEKS_C,TR,1.0,İnşaat Üretim Endeksi ve Değişim Oranları [2021=100],Index and Change Rates of Production in Construction [2021=100],0
+DF_INSAAT_URETIM_ENDEKS_V1_O,TR,1.0,İnşaat Üretim Endeksi [2021=100]-Revizyon Geçmişi,Construction Production Index [2021=100]-Revision History,0
+DF_INTERNET_ERISIM,TR,1.0,Ekonomik faaliyet ve büyüklük grubuna göre bilgisayar kullanan ve internet erişimine sahip olan girişimlerin oranı (%),The proportion of enterprises which use computer and have ınternet access by economic activity and size group (%),0
+DF_INTERNET_ERISIM_SAHIP,TR,1.0,"Ekonomik faaliyete, büyüklük grubuna ve genişbant bağlantı türüne göre internet erişimine sahip girişimlerin oranı (%)","Proportion of enterprises with internet access by economic activity, size group and type of broadband connection (%)",0
+DF_INTERNET_ERISIM_SAHIP_V1,TR,1.0,"Ekonomik faaliyete, büyüklük grubuna ve genişbant bağlantı türüne göre internet erişimine sahip girişimlerin oranı (Nace Rev 2 .1)(%)","Proportion of enterprises with internet access by economic activity, size group and type of broadband connection (Nace Rev 2 .1)(%)",0
+DF_INTERNET_ERISIM_V1,TR,1.0,Ekonomik faaliyet ve büyüklük grubuna göre internet erişimine sahip olan girişimlerin oranı (Nace Rev 2 .1)(%),The proportion of enterprises which  have ınternet access by economic activity and size group (Nace Rev 2 .1)(%),0
+DF_INTIHAR_EGITIM_CINS_C,TR,1.0,Eğitim Durumu ve Cinsiyete Göre İntiharlar,Suicides by Educational Level and Sex,0
+DF_INTIHAR_IL_CINS_C,TR,1.0,İl ve Cinsiyete Göre İntiharlar,Suicides by Province and Sex,0
+DF_INTIHAR_IL_IKAMET_CINS_C,TR,1.0,İkamet İli ve Cinsiyete Göre İntiharlar,Suicides by Province of Residence and Sex,0
+DF_INTIHAR_IL_NEDEN_C,TR,1.0,İl ve Nedene Göre İntiharlar,Suicides by Province and Cause,0
+DF_INTIHAR_IL_SEKIL_C,TR,1.0,İl ve Şekline Göre İntiharlar,Suicides by Province and Method,0
+DF_INTIHAR_IL_YASGR_C,TR,1.0,İl ve Yaş Grubuna Göre İntiharlar,Suicides by Province and Age Group,0
+DF_INTIHAR_IS_KIH_C,TR,1.0,İntihar Sayısı ve Kaba İntihar Hızı,Number of Suicides and Crude Suicide Rate,0
+DF_INTIHAR_KIH_IL_C,TR,1.0,İllere Göre Kaba İntihar Hızı,Crude Suicide Rate by Provinces,0
+DF_INTIHAR_MEDENI_CINS_C,TR,1.0,Yasal Medeni Durum ve Cinsiyete Göre İntiharlar,Suicides by Legal Marital Status and Sex,0
+DF_INTIHAR_NEDEN_CINS_C,TR,1.0,Neden ve Cinsiyete Göre İntiharlar,Suicides by Cause and Sex,0
+DF_INTIHAR_SEKIL_CINS_C,TR,1.0,Şekline ve Cinsiyete Göre İntiharlar,Suicides by Method and Sex,0
+DF_INTIHAR_YASGR_CINS_C,TR,1.0,Yaş Grubu ve Cinsiyete Göre İntiharlar,Suicides by Age Group and Sex,0
+DF_INTIHAR_YOIH_CINS_C,TR,1.0,Cinsiyete Göre Yaşa Özel İntihar Hızı,Age Specific Suicide Rate by Sex,0
+DF_ISGUCU_AYLIK_FIIL_CALISMA_SURE_C,TR,1.0,İstihdam Edilenlerin Fiili Çalışma Süreleri,Actual Working Hours of Employed,1
+DF_ISGUCU_AYLIK_FIIL_CALISMA_SURE_O,TR,1.0,İstihdam Edilenlerin Fiili Çalışma Süreleri-Revizyon Geçmişi,Actual Working Hours of Employed-Revision History,1
+DF_ISGUCU_AYLIK_TAMAMLAYICI_GOSTERGE_C,TR,1.0,İşgücüne İlişkin Tamamlayıcı Göstergeleri,Supplementary Indicators for Labour Force,1
+DF_ISGUCU_AYLIK_TAMAMLAYICI_GOSTERGE_O,TR,1.0,İşgücüne İlişkin Tamamlayıcı Göstergeleri-Revizyon Geçmişi,Supplementary Indicators for Labour Force-Revision History,1
+DF_ISGUCU_AYLIK_TEMEL_ISGUCU_C,TR,1.0,Temel İşgücü Göstergeleri,Main Labour Force Indicators,1
+DF_ISGUCU_AYLIK_TEMEL_ISGUCU_O,TR,1.0,Temel İşgücü Göstergeleri-Revizyon Geçmişi,Main Labour Force Indicators-Revision History,1
+DF_ISGUCU_CEYREK_ARANILAN_MESLEK_ISSIZ_C,TR,1.0,Aranılan Meslek Grubuna Göre İşsizler,Unemployment By Occupational Group,1
+DF_ISGUCU_CEYREK_EGITIM_DURUM_C,TR,1.0,Eğitim Durumuna Göre Temel İşgücü Göstergeleri,Main Labour Force Indicators By Educutional Level,1
+DF_ISGUCU_CEYREK_FIIL_CALISMA_SURE_C,TR,1.0,İstihdam Edilenlerin Fiili Çalışma Süreleri,Actual Working Hours Of Employed,1
+DF_ISGUCU_CEYREK_FIIL_CALISMA_SURE_O,TR,1.0,İstihdam Edilenlerin Fiili Çalışma Süreleri-Revizyon Geçmişi,Actual Working Hours of Employed-Revision History,1
+DF_ISGUCU_CEYREK_IDO_NEDEN_C,TR,1.0,İşgücüne Dahil Olmama Nedenleri,Reasons Of Not Being In Labour Force,1
+DF_ISGUCU_CEYREK_IKFA18_ISTIHDAM_C,TR,1.0,Ekonomik Faaliyete Göre İstihdam Edilenler (Nace Rev. 2),Employment By Economic Activities (Nace Rev. 2),1
+DF_ISGUCU_CEYREK_ISARAMA_KANAL_ISSIZ_C,TR,1.0,İş Aradıkları Kanala Göre İşsizler,Unemployment By Job Search Methods,1
+DF_ISGUCU_CEYREK_ISARAMA_SURE_ISSIZ_C,TR,1.0,İş Arama Sürelerine Göre İşsizler,Unemployed By Duration Of Unemployment,1
+DF_ISGUCU_CEYREK_ISTEKI_DURUM_ISTIHDAM_C,TR,1.0,İstihdam Edilenlerin İşteki Durumu,Employed By Status In Employment,1
+DF_ISGUCU_CEYREK_MESLEK_ISTIHDAM_C,TR,1.0,Meslek Gruplarına Göre İstihdam Edilenler,Employment By Occupation,1
+DF_ISGUCU_CEYREK_NACE_2_1_ISTIHDAM_C,TR,1.0,Ekonomik Faaliyete Göre İstihdam Edilenler (Nace Rev. 2.1),Employment By Economic Activities (Nace Rev. 2.1),1
+DF_ISGUCU_CEYREK_NEET_EGITIM_C,TR,1.0,Ne Eğitimde Ne İstihdamda Olan Genç Nüfusun Bitirdiği Eğitim Düzeyi,Educational Level Of Young People Neither İn Employment Nor İn Education Or Training,1
+DF_ISGUCU_CEYREK_NEET_YAS_GRUP_C,TR,1.0,Yaş Grubuna Göre Ne Eğitimde Ne İstihdamda Olan Genç Nüfus,Young People Neither İn Employment Nor İn Education Or Training By Age Groups,1
+DF_ISGUCU_CEYREK_ONCEKI_SEKTOR_ISSIZ_C,TR,1.0,Daha Önce Çalıştığı Sektöre Göre İşsizler,Unemployment By Sector Of Previously Employed,1
+DF_ISGUCU_CEYREK_SEKTOR_ISTIHDAM_C,TR,1.0,Sektöre Göre İstihdam Edilenler,Employment By Sector,1
+DF_ISGUCU_CEYREK_SEKTOR_ISTIHDAM_O,TR,1.0,Sektöre Göre İstihdam Edilenler-Revizyon Geçmişi,Employment By Sector-Revision History,1
+DF_ISGUCU_CEYREK_SGK_KAYIT_C,TR,1.0,Esas İşinden Dolayı Sosyal Güvenlik Kuruluşuna Kayıtlı Olmayanlar,Persons Who Are Not Registered To Social Security Institution Due To Main Job,0
+DF_ISGUCU_CEYREK_TAMAMLAYICI_GOSTERGE_C,TR,1.0,İşgücüne İlişkin Tamamlayıcı Göstergeler,Supplementary Indicators for Labour Force,1
+DF_ISGUCU_CEYREK_TAMAMLAYICI_GOSTERGE_O,TR,1.0,İşgücüne İlişkin Tamamlayıcı Göstergeleri-Revizyon Geçmişi,Supplementary Indicators for Labour Force-Revision History,1
+DF_ISGUCU_CEYREK_TEMEL_ISGUCU_C,TR,1.0,Temel İşgücü Göstergeleri,Main Labour Force Indicators,1
+DF_ISGUCU_CEYREK_TEMEL_ISGUCU_O,TR,1.0,Temel İşgücü Göstergeleri-Revizyon Geçmişi,Main Labour Force Indicators-Revision History,1
+DF_ISGUCU_GIRDI,TR,1.0,İşgücü girdi endeksleri,Labour input indices,1
+DF_ISGUCU_MALIYET,TR,1.0,İşgücü maliyeti endeksleri,Labour cost indices,1
+DF_ISGUCU_MALIYET_T1,TR,1.0,Ekonomik faaliyete göre haftalık fiili çalışma süresi ve aylık ortalama işgücü maliyeti,Actual weekly working hours and monthly average labour cost by economic activity,1
+DF_ISGUCU_MALIYET_T2,TR,1.0,Ekonomik faaliyete göre aylık ortalama brüt kazanç ve bileşenleri,Monthly average gross earnings and components by economic activity,0
+DF_ISGUCU_MALIYET_T3,TR,1.0,Ekonomik faaliyete göre aylık ortalama işgücü maliyeti ve bileşenleri,Monthly average labour cost and components by economic activity,1
+DF_ISGUCU_MALIYET_T4,TR,1.0,Ekonomik faaliyete göre aylık ortalama sosyal güvenlik ödemeleri ve bileşenleri,Monthly average social security payments and components by economic activity,0
+DF_ISGUCU_MALIYET_TB1,TR,1.0,Toplu iş sözleşmesi kapsamında olma ve girişimin büyüklük grubuna göre haftalık fiili çalışma süresi ve aylık ortalama işgücü maliyeti,Actual weekly working hours and monthly average labour cost by status of being covered by collective agreement and size class of enterprise,1
+DF_ISGUCU_MALIYET_TB2,TR,1.0,Toplu iş sözleşmesi kapsamında olma ve girişimin büyüklük grubuna göre aylık ortalama brüt kazanç ve bileşenleri,Monthly average gross earnings and components  by status of being covered by collective agreement and size class of enterprise,0
+DF_ISGUCU_MALIYET_TB3,TR,1.0,Toplu iş sözleşmesi kapsamında olma ve girişimin büyüklük grubuna göre aylık ortalama işgücü maliyeti ve bileşenleri,Monthly average labour cost and components by status of being covered by collective agreement and size class of enterprise,1
+DF_ITHALAT_BIRIM_DEGER_ENDEKSI_V1,TR,1.0,İthalat Birim Değer Endeksi,Import unit value index,0
+DF_ITHALAT_MIKTAR_ENDEKS_V1,TR,1.0,İthalat Miktar Endeksi,Import volume index,0
+DF_KABA_BOSANMA_HIZI,TR,1.0,İllere Göre Kaba Boşanma Hızı (‰),Crude Divorce Rate by Provinces (‰),0
+DF_KABA_EVLENME_HIZI,TR,1.0,İllere Göre Kaba Evlenme Hızı (‰),Crude Marriage Rate by Provinces,0
+DF_KAMU_ILETISIM,TR,1.0,Ekonomik faaliyet ve büyüklük grubuna göre kamu ile iletişimde internet kullanan girişimlerin oranı (%),Enterprises using internet for interaction with public authorities by economic activity and size group (%),0
+DF_KAZANC_BILGI_SISTEMI,TR,1.0,Ortalama Aylık Brüt Kazanç (TL),Average Monthly Gross Earnings (TRY),0
+DF_KH,TR,1.0,Kültür harcamaları,Cultural expenditures,0
+DF_KISI_BASI_SERA_GAZ_EMISYON,TR,1.1,Kişi Başı Sera Gazı Emisyonu,Per Capita GHG Emissions,0
+DF_KREDI_ISTIHDAM_ODEME,TR,1.0,Kredi Kuruluşlarında İstihdam ve Ödemeler,Employment and Payments in Credit Institutions,1
+DF_KREDI_SERMAYE_SATIS,TR,1.0,Kredi Kuruluşlarında Sabit Sermaye Yatırımları ve Satışları,Fixed Capital Investments and Sales In Credit Institutions,0
+DF_KUMES_HAYVANCILIK_KULUCKAHANE,TR,1.0,Kuluçkahane Gelişim Makinelerinin Toplam Kurulu Kapasitesi,Total Installed Capacity of Incubators,0
+DF_KUMES_HAYVANCILIK_URUN_V1,TR,1.0,Kümes Hayvancılığı Ürünleri,Poultry products,0
+DF_KURUMSAL_SEKTOR_HESAPLARI_CARI_FIYATLARLA_V2,TR,1.0,"Kurumsal Sektör Hesapları, Cari Fiyatlarla","Institutional Sector Accounts, Current Prices",0
+DF_LM_B_IIB_SURE,TR,1.0,Lisans mezunlarının bölümlere göre ilk iş bulma süresi,Duration for finding the first job of bachelor's degree graduates by programmes,0
+DF_LM_EOA_IIB_SURE,TR,1.0,Lisans mezunlarının eğitim ve öğretim alanlarına göre ilk iş bulma süresi,Duration for finding the first job of bachelor's degree graduates by fields of education and training,0
+DF_LM_KIO,TR,1.0,Lisans mezunlarının eğitim ve öğretim alanlarına göre kayıtlı istihdam oranı,Registered employment rate of bachelor's degree graduates by fields of education and training,1
+DF_LM_KIO_BOLUM,TR,1.0,Lisans mezunlarının bölümlere göre kayıtlı istihdam oranı,Registered employment rate of bachelor's degree by programmes,1
+DF_LSNS_MEZ_BOL_AOK,TR,1.0,Lisans mezunlarının bölümlere göre aylık ortalama kazanç grupları,Monthly average earning groups of bachelor's degree graduates by programmes,0
+DF_LSNS_MEZ_EOA_UBCO,TR,1.0,Lisans mezunlarının eğitim ve öğretim alanları ile uyumlu bir meslek grubunda çalışma oran,Rate of bachelor's degree graduates employed in an occupation group aligned with the fields of education and training,1
+DF_MADDE_AKIS_HESAPLARI,TR,1.0,Madde Akış Hesapları,Material Flow Accounts,0
+DF_MALI_ISTIHDAM_GOSTERGE,TR,1.0,Mali sektörlerde istihdam ve temel göstergeler,Employment and Basic Indicators in Financial Sectors,1
+DF_MERKEZI_YONETIM_BUTCESI,TR,1.0,Uluslararası düzeyde koordine edilen Ar-Ge faaliyetlerine ayrılan kamu finansmanı,National public funding to transnationally coordinated R&D,0
+DF_MERKEZ_YONETM_BUTCE_SOSYO_EKONOMK_HEDEF,TR,1.0,Sosyo-ekonomik hedeflere göre merkezi yönetim bütçesinden Ar-Ge faaliyetleri için ayrılan ödenek ve harcamalar (TL),Central government budget appropriations and outlays on R&D by socio-economic objectives (TRY),0
+DF_MEVSIM_TAKVIM_V3,TR,1.0,Mevsim ve Takvim Etkilerinden Arındırılmış Satış Sayıları,Seasonally and Calendar Adjusted Sales,0
+DF_MEZUN_NUFUS_ORAN,TR,1.0,Cinsiyete göre mezun olan nüfusun oranı (25+ yaş),Educational attainment of the population by sex (25+ aged),0
+DF_MOTORLU_KARA_TASIT_DEVRI_YAPILAN_IL_V3,TR,1.0,İllere Göre Devri Yapılan Motorlu Kara Taşıtları Sayısı,The Number of Road Motor Vehicles Handed Over by Province,0
+DF_MOTORLU_KARA_TASIT_DEVRI_YAPILAN_V3,TR,1.0,Aylara Göre Devri Yapılan Motorlu Kara Taşıtları Sayısı,The Number of Road Motor Vehicles Handed Over by Months,0
+DF_MOTORLU_KARA_TASIT_IBBS_YIL_V2,TR,1.0,İBBS 1. Düzeye Göre Taşıt Türleri ve Motorlu Kara Taşıtları Sayısı,Vehicle Types and Number of Road Motor Vehicles by SR Level 1,0
+DF_MOTORLU_KARA_TASIT_ILLER_V3,TR,1.0,İllere Göre Motorlu Kara Taşıtları Sayısı,The Number of Road Motor Vehicles by Province,0
+DF_MOTORLU_KARA_TASIT_KAYDI_SILINEN_IBBS_V1,TR,1.0,İBBS 1. Düzeye Göre Yıl İçinde Kaydı Silinen Motorlu Kara Taşıt Sayısı,Number of Road Motor Vehicles Withdrawn During the Year by SR Level 1,0
+DF_MOTORLU_KARA_TASIT_KAYDI_V1,TR,1.0,Ay ve Yıllara Göre Kaydı Yapılan ve Kaydı Silinen Motorlu Kara Taşıtları Sayısı,The Number of Road Motor Vehicles Registered and Withdrawn by Month and Year,0
+DF_MOTORLU_KARA_TASIT_KAYDI_YAPILAN_IBBS_V2,TR,1.0,İBBS 1. Düzeye Göre Yıl İçinde Kaydı Yapılan Motorlu Kara Taşıt Sayısı,Number of Road Motor Vehicles Registered to the Traffic During the Year by SR Level 1,0
+DF_MOTORLU_KARA_TASIT_KAYDI_YAPILAN_IL_V2,TR,1.0,Trafiğe Kaydı Yapılan Taşıtların İllere Göre Dağılımı,Distribution of Road Motor Vehicles Registered to the Traffic by Provinces,0
+DF_MOTORLU_KARA_TASIT_KULLANIM_AMAC_V2,TR,1.0,Kullanım Amacına Göre Motorlu Kara Taşıt Sayısı,Number of Road Motor Vehicles by Aim of Use,0
+DF_MOTORLU_KARA_TASIT_MARKA_V2,TR,1.0,Trafiğe Kaydı Yapılan Otomobillerin Markalara Göre Dağılımı,Distribution of Cars Registered to the Traffic by Trademarks,0
+DF_MOTORLU_KARA_TASIT_MODEL_YIL_V2,TR,1.0,Model Yıllarına Göre Motorlu Kara Taşıt Sayısı,Number of Road Motor Vehicles by Model Years,0
+DF_MOTORLU_KARA_TASIT_MOTOR_SILINDIR_HACIM_V2,TR,1.0,Trafiğe Kaydı Yapılan Otomobillerin Motor Silindir Hacimlerine Göre Dağılımı,Distribution of Cars Registered to the Traffic by Engine Size,0
+DF_MOTORLU_KARA_TASIT_OTOMOBIL_RENK_V2,TR,1.0,Trafiğe Kaydı Yapılan Otomobillerin Renklerine Göre Dağılımı,Distribution of Cars Registered to the Traffic by Colours,0
+DF_MOTORLU_KARA_TASIT_YAKIT_CINSI_V4,TR,1.0,Trafiğe Kayıtlı Otomobillerin Yakıt Cinsine Göre Dağılımı,Distribution of Cars Registered to the Traffic According to Fuel Type,0
+DF_MOTORLU_KARA_TASIT_YAKIT_TURU_V3,TR,1.0,Kullanılan Yakıt Türüne Göre Motorlu Kara Taşıt Sayısı,Number of Road Motor Vehicles by Kind of Fuel Used,0
+DF_MOTORLU_KARA_TASIT_YIL_ICINDE_DEVRI_YAPILAN_V2,TR,1.0,İBBS 1. Düzeye Göre Yıl İçinde Devri Yapılan Motorlu Kara Taşıt Sayısı,Number of Road Motor Vehicles Handed over the Traffic During the Year by SR Level 1,0
+DF_MOTORLU_KARA_TASIT_YIL_V3,TR,1.0,Yıllara Göre Motorlu Kara Taşıtları Sayısı,The Number of Road Motor Vehicles by Years,0
+DF_MUHTEMEL_EGIITIM_SURE_CINSIYET_EGITIM_SURE,TR,1.0,Cinsiyete ve eğitim seviyesine göre muhtemel eğitim süresi,School life expectancy by sex and level of education,0
+DF_MUHTEMEL_EGITIM_SURE_CINSIYET_ESITSIZLIK_ENDEKS,TR,1.0,"İl, eğitim seviyesi ve muhtemel eğitim süresine göre cinsiyet eşitliği endeksi","Gender parity index by school life expectancy, province and level of education",0
+DF_MUHTEMEL_EGITIM_SURE_ISCED1_3,TR,1.0,"İllere ve cinsiyete göre muhtemel eğitim süresi, ISCED 1-3 (ilkokul - ortaöğretim)","School life expectancy by sex and provinces, ISCED 1-3",0
+DF_MUHTEMEL_EGITIM_SURE_ISCED_0,TR,1.0,"İllere ve cinsiyete göre muhtemel eğitim süresi, ISCED 0 (okul öncesi eğitim)","School life expectancy by sex and provinces, ISCED 0 (pre-primary education)",0
+DF_MUHTEMEL_EGITIM_SURE_ISCED_1_8,TR,1.0,"İllere ve cinsiyete göre muhtemel eğitim süresi, ISCED 1-8 (ilkokul - yükseköğretim)","School life expectancy by sex and provinces, ISCED 1-8 (primary to tertiary)",0
+DF_MUZE_ESER_SAY,TR,1.0,Müzelerdeki Eser Sayısı,Number of works in Museums,0
+DF_MUZE_ORENYER_ZYARETCI,TR,1.0,Müze ve Ören Yeri Ziyaretçi Sayısı,Number of Visitors to the Museums and Ruins,0
+DF_MUZE_SAYISI_V3,TR,1.0,Müze Sayıları,Number of Museums,0
+DF_OKURYAZAR_CINSIYET_NUFUS,TR,1.0,Okuryazarlık ve cinsiyete göre nüfus,Population by literacy and sex,0
+DF_OLUM_90_NEDEN_CINS_C,TR,1.0,Ölüm Nedeni ve Cinsiyete Göre Ölümler,Deaths by Causes of Death and Sex,0
+DF_OLUM_BEBEK_ANNEBABA_EGT_C,TR,1.0,Anne ve Babanın Eğitim Durumuna Göre Bebek Ölümleri,Infant Deaths by Educational Level of Mother and Father,0
+DF_OLUM_BOH_IBBS1_C,TR,1.0,İstatistiki Bölge Birimleri Sınıflaması 1. Düzey ve Cinsiyete Göre Bebek Ölüm Hızı,Infant Mortality Rate by Statistical Regions Level 1 and Sex,0
+DF_OLUM_IL_BOH_C,TR,1.0,İllere Göre Bebek Ölüm Hızı,Infant Mortality Rate by Provinces,0
+DF_OLUM_IL_BYAOH_C,TR,1.0,İllere Göre Beş Yaş Altı Ölüm Hızı,Under Five Mortality Rate by Provinces,0
+DF_OLUM_IL_CINS_AY_C,TR,1.0,"İl, Cinsiyet ve Aya Göre Ölümler","Deaths by Province, Sex and Month",0
+DF_OLUM_IL_CINS_BOS_C,TR,1.0,İl ve Cinsiyete Göre Bebek Ölümleri,Infant Deaths by Province and Sex,0
+DF_OLUM_IL_CINS_YASGR_C,TR,1.0,"İl, Cinsiyet ve Yaş Grubuna Göre Ölümler","Deaths by Province, Sex and Age Group",0
+DF_OLUM_IL_GUNLUK_C,TR,1.0,İl ve Cinsiyete Göre Günlük Bebek Ölümleri,Daily Infant Deaths by Province and Sex,0
+DF_OLUM_IL_ILCE_CINS_C,TR,1.0,"İl, İlçe ve Cinsiyete Göre Ölümler","Deaths by Province, District and Sex",0
+DF_OLUM_IL_KOH_C,TR,1.0,İllere Göre Kaba Ölüm Hızı,Crude Death Rate by Provinces,0
+DF_OLUM_IL_NEDEN_C,TR,1.0,İl ve Seçilmiş Ölüm Nedenlerine Göre Ölümler,Deaths by Province and Selected Causes of Death,0
+DF_OLUM_NEDEN_CINS_YASGR_C,TR,1.0,"Seçilmiş Ölüm Nedeni, Cinsiyet ve Yaş Grubuna Göre Ölümler","Deaths by Selected Causes of Death, Sex and Age Group",0
+DF_OLUM_UYRUK_C,TR,1.0,Uyruğa Göre Ölümler,Deaths by Citizenship,0
+DF_OLUM_YASGR_CINS_MEDENI_C,TR,1.0,"Yaş Grubu, Cinsiyet ve Yasal Medeni Duruma Göre Ölümler","Deaths by Age Group, Sex and Legal Marital Status",0
+DF_OLUM_YASGR_DOGYER_CINS_C,TR,1.0,"Yaş Grubu, Doğduğu Ülke ve Cinsiyete Göre Ölümler","Deaths by Age Group, Country of Birth and Sex",0
+DF_OLUM_YASGR_EGT_C,TR,1.0,"Yaş Grubu, Cinsiyet ve Eğitim Durumuna Göre Ölümler","Deaths by Age Group, Sex and Educational Level",0
+DF_OLUM_YAS_CINS_C,TR,1.0,Yaş ve Cinsiyete Göre Ölümler,Deaths by Age and Sex,0
+DF_OLUM_YOOH_C,TR,1.0,Cinsiyete Göre Yaşa Özel Ölüm Hızı,Age Specific Death Rate by Sex,0
+DF_ONLISANS_MEZ_EOA_KIO,TR,1.0,Ön lisans mezunlarının eğitim ve öğretim alanlarına göre kayıtlı istihdam oranı,Registered employment rate of associate degree graduates by fields of education and training,1
+DF_ONLSNS_MEZ_AOK,TR,1.0,Ön lisans mezunlarının bölümlere göre aylık ortalama kazanç grupları,Monthly average earning groups of associate degree graduates by programmes,0
+DF_ONLSNS_MEZ_BOL_IIB_SURE,TR,1.0,Ön lisans mezunlarının bölümlere göre ilk iş bulma süresi,Duration for finding the first job of associate degree graduates by programmes,0
+DF_ONLSNS_MEZ_EOA_IIB_SURE,TR,1.0,Ön lisans mezunlarının eğitim ve öğretim alanlarına göre ilk iş bulma süresi,Duration for finding the first job of associate degree graduates by fields of education and training,0
+DF_ONLSNS_MEZ_EOA_UBMGCO,TR,1.0,Ön lisans mezunlarının eğitim ve öğretim alanları ile uyumlu bir meslek grubunda çalışma oranı,It includes data about rate of associate degree graduates employed in an occupation group aligned with the fields of education and training,1
+DF_ONL_MZN_BOL_KIO,TR,1.0,Ön lisans mezunlarının bölümlere göre kayıtlı istihdam oranı,Registered employment rate of associate degree graduates by programmes,1
+DF_ORGANIK_SUT,TR,1.0,Organik Süt ve Süt Ürünleri - Yıllık,Organic Milk and Dairy Products- Annual,0
+DF_ORTALAMA_EGITIM_SURE,TR,1.0,Ortalama eğitim süresi,Mean years of schooling,0
+DF_PRIM_BUYUKLUK_ISTIHDAM_GOSTERGE,TR,1.0,Prim Büyüklük Grubuna Göre Sigorta Şirketlerinde İstihdam ve Temel Göstergeler,Employment and Payments in Financial Services Activities (Excluding İnsurance and Pension Funds),1
+DF_PRODCOM_ANASANAYI_GRUP_SATIS_PAY_C,TR,1.0,Ana Sanayi Gruplarına Göre Üretimden Yapılan Satışların Payı (%),This is the share of sales from production by technology level.,0
+DF_PRODCOM_GIRISIM_SATIS_DEGER_SANAYI_BOLUM_PAY_C,TR,1.0,Girişimlerin Ürettikleri Ürünlerden Yapılan Satış Değerine Göre Sanayi Bölümleri Payı (%),This is the share of industrial divisions in the sold production manufactured by enterprises.,0
+DF_PRODCOM_SANAYI_URUN_GIRISIM_C,TR,1.0,Sanayi Ürünleri Girişim Sayısı,Number Of Enterprises By İndustrial Products,0
+DF_PRODCOM_SANAYI_URUN_SATIS_DEGERI_C,TR,1.0,Sanayi Ürünleri Satış Değeri,Industrial Products Value Of Sales,0
+DF_PRODCOM_SANAYI_URUN_SATIS_MIKTAR_C,TR,1.0,Sanayi Ürünleri Satış Miktarı,Industrial Products Volume Of Sales (Sold Volume),0
+DF_PRODCOM_SANAYI_URUN_URETIM_MIKTAR_C,TR,1.0,Sanayi Ürünleri Üretim Miktarı,Industrial Products Volume Of Production,0
+DF_PRODCOM_SECILMIS_SANAYI_URUN_C,TR,1.0,Seçilmiş Sanayi Ürünlerinin Üretimi,Production of Selected Industrial Products,0
+DF_PRODCOM_TEKNOLOJI_SATIS_PAY_C,TR,1.0,Teknoloji Düzeyine Göre Üretimden Yapılan Satışların Payı (%),Share Of Sales From Production By Technology Level (%),0
+DF_PRODCOM_TOPLAM_SATIS_DEGER_C,TR,1.0,Sanayi Ürünlerinin Üretimden Yapılan Satış Değerleri,Sales Values of Industrial Products from Production,0
+DF_RESMI_ILAN_KONTENJAN,TR,1.0,Resmi ilan ve reklam yayımlayan süreli yayınların yayın ve kontenjan yerlerine göre dağılımı,Distribution of periodical publishing official announcements and advertisements by publication and quotas,0
+DF_RES_ILAN_GAZ_INT_EGITIM_CINSYET,TR,1.0,Resmi ilan yayımlayan gazetelerde ve internet haber sitelerinde çalışanların eğitim durumuna ve cinsiyete göre sayısı,Number of employees in newspapers and internet news websites publishing official announcements by their educational level and gender,1
+DF_RES_ILAN_GAZ_INT_HAB_KADRO_CINSIYET,TR,1.0,Resmi ilan yayımlayan gazetelerde ve internet haber sitelerinde çalışanların kadro unvanına ve cinsiyete göre sayısı,Number of employees of newspapers and internet news websites publishing official announcements by the title of the staff and gender,1
+DF_RES_ILAN_REKLAM_BEDEL_TUR,TR,1.0,Resmi ilan ve reklam bedellerinin türlerine göre dağılımı,Distribution of official announcement and advertising fees by type,0
+DF_SANAYI_ENERJI_YILLIK_NIHAI_TUKETIM_ORJ_V1,TR,1.0,Sanayi sektöründe kullanılan enerji kaynaklarının yıllık toplam nihai enerji tüketim miktarları (orijinal birimler),The total annual final energy consumption amounts of energy sources used in the industrial sector (original units),0
+DF_SANAYI_ENERJI_YILLIK_NIHAI_TUKETIM_TJ,TR,1.0,Sanayi sektöründe kullanılan enerji kaynaklarının yıllık toplam nihai enerji tüketim miktarları (Terajul),The total annual final energy consumption amounts of energy sources used in the industrial sector (TJ),0
+DF_SANAYI_URETIM_ENDEKS_ALT_C,TR,1.0,Sanayi Üretim Endeksi [2021=100] (Alt Endeksler),Industrial Production Index [2021=100] (Sub Indices),0
+DF_SANAYI_URETIM_ENDEKS_ANA_C,TR,1.0,Sanayi Üretim Endeksi [2021=100] (Ana Endeksler),Industrial Production Index [2021=100] (Main Indices),0
+DF_SANAYI_URETIM_ENDEKS_ANA_O,TR,1.0,Sanayi Üretim Endeksi [2021=100]-Revizyon Geçmişi (Ana Endeksler),Industrial Production Index [2021=100]-Revision History ( Main Indices),0
+DF_SANAYI_URETIM_ENDEKS_ETKI_C,TR,1.0,Sanayi Üretim Endeksi Etki [2021=100],Industrial Production Index Impact [2021=100],0
+DF_SANAYI_URETIM_ENDEKS_ETKI_O,TR,1.0,Sanayi Üretim Endeksi Etki [2021=100]-Revizyon Geçmişi,l Production Index Impact [2021=100]-Revision History,0
+DF_SANAYI_URETIM_ENDEKS_GRUP_O,TR,1.0,Sanayi Üretim Endeksi [2021=100] Revizyon Geçmişi (Grup - Üçlü Endeksleri),Industrial Production Index [2021=100]-Revision History (Group -  3 digit level Indices ),0
+DF_SANAYI_URETIM_ENDEKS_SINIF_O,TR,1.0,Sanayi Üretim Endeksi [2021=100] Revizyon Geçmişi (Sınıf - Dörtlü Endeksleri),Industrial Production Index [2021=100]-Revision History (Class - 4 digit level Indices),0
+DF_SATIS_SEKLI_DURUMU_ILILCE_V3,TR,1.0,Satış Durumuna ve Satış Şekline Göre Satış Sayıları (İl),Sales by State and Type (by provinces),0
+DF_SATIS_SEKLI_SATIS_DURUMU_V3,TR,1.0,Satış Durumuna ve Satış Şekline Göre Satış Sayıları (Türkiye),Sales by State and Type (Türkiye),0
+DF_SEKTOR_BILANCO_KOBI_NACEREV2,TR,1.0,Ekonomik Faaliyetlere ve Yıllara göre Temel Göstergeler(Kobi Büyüklüğü Eklenmiş) (NACE Rev.2) (2009-2022),Basic Indicators by Economic Activity and Year (Including SME Size) (NACE Rev.2) (2009-2022),0
+DF_SEKTOR_BILANCO_KOBI_NACEREV21,TR,1.0,Ekonomik Faaliyetlere ve Yıllara göre Temel Göstergeler(Kobi Büyüklüğü Eklenmiş) (NACE Rev.2.1),Basic Indicators by Economic Activity and Year (NACE Rev.2.1),0
+DF_SEKTOR_BILANCO_TEMEL_NACEREV21,TR,1.0,Ekonomik Faaliyetlere Göre Temel Göstergeler (NACE Rev.2.1),Basic Indicators By Economic Activity (NACE Rev.2.1),0
+DF_SERA_GAZI_EMISYONLARI,TR,1.0,Sera Gazı Emisyonları,Greenhouse Gas Emisssions,0
+DF_SGP_GORE_GSYH_BIREYSEL_TUKETIM_ENDEKSLERI_V3,TR,1.0,Satınalma gücü paritesine göre kişi başına gayrisafi yurt içi hasıla ve fiili bireysel tüketim endeks değerleri,Gross domestic product per capita and actual individual consumption indices based on purchasing power parity by countries,0
+DF_SIGORTA_ISTIHDAM_ODEME,TR,1.0,Sigorta ve Reasürans Şirketlerinde İstihdam ve Ödemeler,Employment and Payments in Insurance and Reinsurance Companies,1
+DF_SURELI_YAY_IC_TUR,TR,1.0,Süreli yayınların içerik türüne göre sayısı,Number of periodical publications by type of content,0
+DF_SUT_URUNLERI_AYLIK_V2,TR,1.0,Süt ve Süt Ürünleri - Temel Ürünler - Aylık,Milk and Dairy Products - Basic Products - Monthly,0
+DF_SUT_URUNLERI_YILLIK_V2,TR,1.0,Süt ve Süt Ürünleri - Ürün Detayları - Yıllık,Milk and Dairy Products - Product Details - Annual,0
+DF_SUT_URUNLER_YILLK_V2_2023,TR,1.0,Süt ve Süt Ürünleri - Ürün Detayları (2023 ve öncesi) - Yıllık,Milk and Dairy Products - Product Details (2023 and earlier) - Annual,0
+DF_SU_ATIKSU_ALICI_ORTAM_BELEDIYE_SEBEKE_V1,TR,1.0,Alıcı Ortamlara Göre Belediye Şebekesinden Deşarj Edilen Atıksu Miktarı,Amount of Wastewater Discharged from Municipal Sewerage by Receiving Bodies,0
+DF_SU_ATIKSU_ALICI_ORTAM_TUR_DESARJ_V1,TR,1.0,Alıcı Ortamına Göre Deşarj Edilen Atıksu Miktarı,Amount of Wastewater Discharged by Receiving Bodies,0
+DF_SU_ATIKSU_ARITMA_TESIS_V1,TR,1.0,Atıksu Arıtma Tesisi İstatistikleri,Wastewater Treatment Plant Statistics,0
+DF_SU_ATIKSU_BELEDIYE_ARITMA_TESIS_V1,TR,1.0,Belediye Atıksu Arıtma Tesisleri (İllere göre),Municipalities Wastewater Treatment Plants (by Provinces),0
+DF_SU_ATIKSU_BELEDIYE_CEKILEN_DAGITILAN_V1,TR,1.0,Belediyeler Tarafından Çekilen Dağıtılan Su ve Deşarj Edilen Atıksu Miktarı (İllere göre),The Amount of Abstracted Distributed Water and Discharged Wastewater by Municipalities (by Provinces),0
+DF_SU_ATIKSU_BELEDIYE_GOSTERGELER_V1,TR,1.0,Belediye Atıksu Göstergeleri,Municipal Wastewater Indicators,0
+DF_SU_ATIKSU_BELEDIYE_GOSTERGE_V1,TR,1.0,Belediye Su Göstergeleri,Municipal Water Indicators,0
+DF_SU_ATIKSU_BELEDIYE_ICMESUYU_SEBEKE_V1,TR,1.0,Belediyelerde İçmesuyu Şebekesi için Çekilen Toplam Su,Water Abstraction for Municipal Water Supply Network,0
+DF_SU_ATIKSU_BELEDIYE_ICME_KULLANMA_TESIS_V1,TR,1.0,Belediye İçme ve Kullanma Suyu Arıtma Tesisleri (İllere göre),Municipalities Drinking Water Treatment Plants (by Provinces),0
+DF_SU_ATIKSU_DOGAL_KAYNAK_CEKILEN_MIKTAR_V1,TR,1.0,Doğal Kaynaklardan Çekilen Su Miktarı,Amount of Water Abstracted from Natural Resources,0
+DF_SU_ATIKSU_DOGAL_KAYNAK_SEBEKE_SUYU_MIKTAR_V1,TR,1.0,Doğal Kaynaklardan ve Şebekelerden Temin Edilen Su Miktarı,Amount of Water Supplied from Natural Resources and Water Supply Networks,0
+DF_SU_ATIKSU_DOGRUDAN_ALICI_ORTAM_DESARJ_V1,TR,1.0,Doğrudan Alıcı Ortamlara Deşarj Edilen Atıksu Miktarı,Amount of wastewater Discharged to Receiving Bodies,0
+DF_SU_ATIKSU_ENDUSTRIYEL_SEKTOR_KOY_MIKTAR_V1,TR,1.0,Endüstriyel Sektörlerde ve Köylerde Oluşan Atıksu Miktarı,Wastewater Generated by Industrial Sectors and Villages,0
+DF_SU_ATIKSU_IMALAT_GOSTERGE_V1,TR,1.0,İmalat Sanayi Su Göstergeleri,Manufacturing Industry Water Indicators,0
+DF_SU_ATIKSU_IMALAT_SANAYI_ALT_SEKTOR_V1,TR,1.0,İmalat Sanayi Alt Sektörler Su ve Atıksu İstatistikleri,Water and Wastewater Statistics of Manufacturing Industry Sub-Sectors,0
+DF_SU_ATIKSU_IMALAT_SANAYI_V1,TR,1.0,İmalat Sanayi Atıksu Göstergeleri,Manufacturing Industry Wastewater Indicators,0
+DF_SU_ATIKSU_SEBEKE_TESIS_BELEDIYE_NITELIK_V1,TR,1.0,Şebeke ve Arıtma Tesisi ile Hizmet Verilen Belediye Sayısı ve Nüfusu (İllere göre),Number and Population of Municipalities Served by Network and Treatment Plants (by Provinces),0
+DF_T2,TR,1.0,Kültürel alanlara göre genel devlet kültür harcaması,General government cultural expenditure by cultural domains,0
+DF_T3,TR,1.0,Harcama türlerine göre hanehalklarının kültür harcamaları,Household cultural expenditures by the type of expenditure,0
+DF_T4,TR,1.0,Kültürel sektörlere göre bazı temel göstergeler,Some basic indicators by cultural sectors,0
+DF_T5,TR,1.0,Kültürel malların dış ticareti,Foreign trade in cultural goods,0
+DF_T6,TR,1.0,Kültürel hizmetlerin dış ticareti,Foreign trade in cultural services,0
+DF_T7_CINSIYET_V1,TR,1.0,Cinsiyete göre kültürel istihdam,Cultural employment by sex,1
+DF_T7_EGITIIM,TR,1.0,Eğitim durumuna göre kültürel istihdam,Cultural employment by educational status,1
+DF_T7_YAS,TR,1.0,Yaş grubuna göre göre kültürel istihdam,Cultural employment by age group,1
+DF_T9,TR,1.0,Kültürel faaliyet alanlarına göre kültürel istihdam (15+ yaş),Cultural employment by cultural activities (15+ age),1
+DF_TAKVIM_ETKISINDEN_ARINDIRILMIS_IHRACAT_V2,TR,1.0,Mevsim ve Takvim Etkisinden Arındırılmış İhracat Miktar Endeksi,Export volume index (Seasonally and calendar adjusted),0
+DF_TAKVIM_ETKISINDEN_ARINDIRILMIS_ITHALAT_V2,TR,1.0,Mevsim ve Takvim Etkisinden Arındırılmış İthalat Miktar Endeksi,Import volume index (Seasonally and calendar adjusted),0
+DF_TAMAMLAMA_ORAN,TR,1.0,Eğitim seviyesi ve cinsiyete göre tamamlama oranı,Completion rate by education level and sex,0
+DF_TAMAMLANAN_BOLUM_BGO,TR,1.0,Tamamladıkları bölüme göre yükseköğretim mezunlarının beyin göçü oranı,Brain drain rate of higher education graduates by programme,0
+DF_TARIMSAL_GIRDI_FIYAT_ENDEKSI_DEGISIM_V2,TR,1.0,Tarımsal Girdi Fiyat Endeksi ve Değişim Oranları [2020=100],Agricultural Input Price Index Numbers and Rate of Changes [2020=100],0
+DF_TARIMSAL_ISLETME_ISGUCU_FAALIYETE_GORE_V2,TR,1.0,Seçilmiş faaliyet türlerine göre mevsimlik işçilere ödenen ortalama günlük ücretler,Average daily wages of seasonal agricultural workers by selected activities,1
+DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2,TR,1.0,İllere göre işçilere ödenen ortalama ücretler,Average wages paid to workers by provinces,1
+DF_TARIMSAL_ISLETME_ISGUCU_ORTALAMA_UCRET_V2,TR,1.0,Tarım işçilerinin ortalama günlük ve aylık ücretleri,Average daily and monthly wages of agricultural workers,1
+DF_TARIM_BICERDOVER_YAS_GRUP,TR,1.0,Biçerdöver Sayısı (Yaş Grubuna Göre),Number of Combine Harvesters (By Age Group),0
+DF_TARIM_MAK_TRAKTOR,TR,1.0,Traktör Sayısı (Beygir Gücüne Göre),Number of Tractors (By Horsepower),0
+DF_TARIM_URUNLERI_GRUP_MADDE_ENDEKS_TAORBA_V2,TR,1.0,Tarım ÜFE [2020=100] Grup ve Madde Endeksleri (TAORBA-2008_2),Agriculture-PPI [2020=100] Group and Item Indices (TAORBA-2008_2),0
+DF_TARIM_URUNLERI_UFE_DEGISIM_V1,TR,1.0,Tarım Ürünleri Üretici Fiyat Endeksi ve Değişim Oranları [2020=100],Producer Price Index of Agricultural Products and Rates of Change [2020=100],0
+DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,TR,1.0,Tarım Ürünleri Üretici Fiyat Endeksi [2020=100] Madde Fiyatları (TL),Producer Price Index of Agricultural Products [2020=100] Item Prices (TL),0
+DF_TARKRE_BIL_BUY,TR,1.0,"Bilanço büyüklük grubuna göre tüketici finansman ve tasarruf finansman şirketleri, ikrazatçılar ve tarım kredi kooperatiflerinde istihdam ve temel göstergeler","Employment and basic indicators in consumer financing and saving financing companies, lenders and agricultural credit cooperatives by size of balance sheet's group",1
+DF_TARKRE_GIR_BUY,TR,1.0,"Girişim büyüklük grubuna göre tüketici finansman ve tasarruf finansman şirketleri, ikrazatçılar ve tarım kredi kooperatiflerinde istihdam ve temel göstergeler","Employment and basic indicators in consumer financing and saving financing companies, lenders and agricultural credit cooperatives by size of enterprise's group",1
+DF_TARMSAL_ALET,TR,1.1,Tarımsal Alet ve Makine Sayısı,Number of Agricultural Tools and Machinery,0
+DF_TASIT_KILOMETRE_OTOMOBIL_YAKIT_TUR_V1,TR,1.0,Otomobiller Tarafından Katedilen Mesafenin Yakıt Cinslerine Göre Dağılımı,Distribution of Distance Travelled by Passenger Cars,0
+DF_TASIT_KILOMETRE_TASIT_CINS_V2,TR,1.0,Taşıt Cinsine Göre Taşıt-kilometre İstatistikleri,Vehicle-kilometer Statistics by Vehicle Type,0
+DF_TASIT_KILOMETRE_TOPLAM_YAKIT_TURU_V2,TR,1.0,Toplam Taşıt-kilometrenin Yakıt Türlerine göre Dağılımı,Distribution of Total Vehicle-Kilometer by Fuel Type,0
+DF_TASIT_KILOMETRE_YAS_GRUP_V2,TR,1.0,Taşıt Cinsi ve Yaş Gruplarına Göre Taşıt-kilometre,Vehicle-kilometer by Vehicle Type and Age Group,0
+DF_TASIT_KILOMETRE_YIL_V2,TR,1.0,Yıllara Göre Taşıt-kilometre İstatistikleri,Vehicle-kilometer Statistics by Years,0
+DF_TEKIL_ZIY_SAY_SAYFA_GOR_SAY,TR,1.0,Resmi ilan yayımlayan internet haber sitelerinin tekil ziyaretçi sayıları ile sayfa görüntülenme sayıları,Internet news websites publishing official announcements and the number of unique visitors and page views,0
+DF_TEKNOGIR_ORT_PROF_V1,TR,1.0,"Eğitim alanı, yaş ve cinsiyete göre teknogirişim ortaklarının profili","Startups’ shareholders classified by field of education, age and sex",0
+DF_TEKNO_BUYUKLUK_FIKMULK_V1,TR,1.0,Teknogirişimlerin büyüklük grubuna göre fikri mülkiyet dağılımı,Distribution of intellectual property of startups by size group,0
+DF_TEKNO_EKOFAAL_V1,TR,1.0,Ekonomik faaliyetlerin istatistiki sınıflamasına göre teknogirişim sayısı,Number of startup by economic activity (NACE Rev.2),0
+DF_TEKNO_FINANSKAYNAK_V1,TR,1.0,Teknogirişimlerin en önemli finans kaynakları,The most important financing sources for startups,0
+DF_TEKNO_IBBS_V1,TR,1.0,İstatistiki Bölge Birimleri Sınıflaması 2.Düzey'e göre teknogirişim sayısı,Number of startup by Statistical Regions Level 2,0
+DF_TEKNO_IMAL_PERSAY_V1,TR,1.0,İmalat sanayinde öğrenim durumu ve teknoloji düzeyine göre teknogirişimlerin personel sayısı,Number of startups personnel in manufacturing industry by qualification and technology level,0
+DF_TEKNO_INSAN_KAYNAGI_SAYISI,TR,1.0,"Öğrenim durumu, yaş ve cinsiyete göre insan kaynağı","Human resources classified by qualification, age and sex",0
+DF_TEKNO_UGIHR_V1,TR,1.0,Teknogirişimlerin ülke gruplarına göre ihracatı,Exports of startups by country group,0
+DF_TEKNO_UZMPER_V1,TR,1.0,Uzmanlık sahibi personel alan veya almayı deneyen ve alım sürecinde güçlükle karşılaşan teknogirişimler,Startups that recruit or trying to recruit specialized personnel and having difficulties to fill vacancies,0
+DF_TEKNO_WEBMOBILSAT_V1,TR,1.0,Ekonomik faaliyete ve ülke gruplarına göre web sitesi ya da mobil uygulamalar üzerinden mal/hizmet satışı yapan teknogirişimlerin oranı,Proportion of startups that had web sales of goods or services via websites or apps by economic activity and country group,0
+DF_TEMEL_DOGUM_OLUM_C,TR,1.0,Temel Doğurganlık ve Ölümlülük Göstergeleri,Basic Fertility and Mortality Indicators,0
+DF_TEMEL_OLUMLULUK_C,TR,1.0,Temel Ölümlülük Göstergeleri,Basic Mortality Indicators,0
+DF_TICARET_SATIS_HACIM_ENDEKS_C,TR,1.0,Ticaret Satış Hacim Endeksi [2021=100],Trade Sales Volume Index [2021=100],0
+DF_TICARET_SATIS_HACIM_ENDEKS_O,TR,1.0,Ticaret Satış Hacim Endeksi [2021=100]-Revizyon Geçmişi,Trade Sales Volume Index [2021=100]-Revision History,0
+DF_TRAFIK_KAZA_GUN_ISIGI_OLU_YARALI_V1,TR,1.0,"Gün Işığı Durumuna Göre Ölümlü ve Yaralanmalı Trafik Kaza, Ölü ve Yaralı Sayısı","Number of Accidents Involving Death or Injury, Persons Killed and Injured by Daylight Condition",0
+DF_TRAFIK_KAZA_HAFTANIN_GUNLERI_OLU_YARALI_V1,TR,1.0,"Haftanın Günlerine Göre Ölümlü Yaralanmalı Trafik Kaza, Ölü ve Yaralı Sayısı","Number of Road Traffic Accidents Involving Death or Injury, Persons Killed and Injured by Days of the Week",0
+DF_TRAFIK_KAZA_INCINEBILIR_YOL_KULLANICI_PAY_V1,TR,1.0,"Kazadan Etkilenen İncinilebilir Yol Kullanıcılarının Ölü, Yaralı Sayısı ve Toplam Ölüm ve Yaralanmaların İçindeki Payı","Number of Vulnerable Road Users (1) Killed, Injured and Share in Total Killed and Injured Persons",0
+DF_TRAFIK_KAZA_KAYITLI_ARAC_OLU_YARALI_V1,TR,1.0,"Trafiğe Kayıtlı Araç, Kaza, Ölü ve Yaralı Sayısı","Number of Vehicles Registered, Accident, Persons Killed and Injured",0
+DF_TRAFIK_KAZA_NUFUS_TASIT_BASINA_OLU_YARALI_V1,TR,1.0,"Trafik Kazalarında Nüfus, Taşıt ve Milyar Taşıt-km Başına Düşen Ölü ve Yaralı Sayısı","Number of Persons Killed and Injured in Road Traffic Accidents per Population, Vehicle and Billion Vehicle-km",0
+DF_TRAFIK_KAZA_OLUMLU_YARALANMALI_KAZAZEDE_V1,TR,1.0,Ölümlü Yaralanmalı Trafik Kazasından Etkilenen Kazazedeler,Number of Victims of Traffic Accidents Involving Death or Injury,0
+DF_TRAFIK_KAZA_OLUMLU_YARALANMALI_KAZA_KUSUR_V1,TR,1.0,Ölümlü Yaralanmalı Kazaya Neden Olan Kusurlar,Faults Causing Road Traffic Accidents Involving Death or Injury,0
+DF_TRAFIK_KAZA_OLUMLU_YARALANMALI_KAZA_SURUCU_V2,TR,1.0,"Taşıt Cinslerine Göre Ölümlü Yaralanmalı Kazaya Karışan Taşıt, Ölen ve Yaralanan Sürücü Sayısı","Number of Vehicles Involved in Accidents with Death or Injury, Drivers Killed and Injured by Vehicle Type",0
+DF_TRAFIK_KAZA_OLUMLU_YARALANMALI_KUSUR_V1,TR,1.0,Ölümlü Yaralanmalı Trafik Kazasına Neden Olan Kusur Sayısı,Number of Faults Causing Traffic Accidents Involving Death or Injury,0
+DF_TRAFIK_KAZA_OLUM_YARALANMA_KAZA_OLU_YARALI_V1,TR,1.0,"Aylara Göre Ölümlü Yaralanmalı Kaza, Ölü ve Yaralı Sayısı","Number of Road Traffic Accidents Involving Death or Injury, Persons Killed and Injured by Months",0
+DF_TRAFIK_KAZA_OLUSUM_SONUC_V1,TR,1.0,Oluşumlarına Göre Ölümlü Yaralanmalı Trafik Kazası ve Sonucu,Number of Traffic Accidents Involving Death or Injury and Results by Formation of the Accidents,0
+DF_TRAFIK_KAZA_OLU_YARALI_V2,TR,1.0,"İllere Göre Trafik Kaza, Ölü ve Yaralı Sayısı","Number of Traffic Accidents, Persons Killed and Injured by Province",0
+DF_TRAFIK_KAZA_TASIT_SAYI_TRAFIK_KAZA_V1,TR,1.0,Taşıt Sayısına Göre Ölümlü Yaralanmalı Trafik Kazası ve Sonucu,Number of Road Traffic Accidents Involving Death or Injury and Results by Number of Vehicle Involved,0
+DF_TRAFIK_KAZA_YAS_GRUBU_OLEN_YARALANAN_V1,TR,1.0,Yaş Grubu ve Cinsiyete Göre Trafik Kazasında Ölen ve Yaralananlar,Persons Killed and Injured in Road Traffic Accidents by Age Groups and Gender,0
+DF_TRAFIK_KAZA_YERLESIM_YER_OLUMLU_YARALANMALI_V1,TR,1.0,"Yerleşim Yeri Durumuna Göre Ölümlü Yaralanmalı Trafik Kazası, Ölü ve Yaralı Sayısı","Number of Traffic Accidents Involving Death or Injury, Persons Killed and Injured According to Settlement",0
+DF_TUFE_SDMX_2003,TR,1.0,Tüketici fiyat endeksi ve değişim oranları  [2003=100],Index numbers and rate of changes in the consumer price index,0
+DF_TUFE_SDMX_TT01,TR,1.0,Ana harcama gruplarına göre tüketici fiyat endeksi (TÜFE) ve değişim oranları,Consumer price index (CPI) and rates of change by main expenditure groups,0
+DF_TUFE_SDMX_TT02,TR,1.0,COICOP 2018 alt sınıflarına göre TÜFE aylık ve yıllık değişim oranları,Consumer price index (CPI) monthly and annual rates of change according to the Classification of Individual Consumption by Purpose (COICOP 2018) by subclasses,0
+DF_TUFE_SDMX_TT03,TR,1.0,TÜFE ana harcama gruplarının yıllık ve aylık değişim oranları ve genel endeks değişimine katkıları,Consumer Price Index (CPI) annual and monthly rates of change by main expenditure groups and their contribution to the overall index change,0
+DF_TUFE_SDMX_TT04,TR,1.0,Tüketici fiyat endeksi (TÜFE) mal ve hizmet sepeti ve ağırlıklar,Basket of goods and services and weights of consumer price index (CPI),0
+DF_TUFE_SDMX_TT05,TR,1.0,Mevsim etkisinden arındırılmış TÜFE göstergeleri,Seasonal adjusted CPI indicators,0
+DF_TUFE_SDMX_TT06,TR,1.0,Özel Kapsamlı TÜFE Göstergeleri,Indicators for the CPIs having specified coverages,0
+DF_TUFE_SDMX_TT07,TR,1.0,Tüketici fiyat endeksi seçilmiş maddelere ait ortalama fiyatlar,Consumer price index average prices of selected items,0
+DF_TUFE_SDMX_TT08,TR,1.0,Ana grup ağırlıkları,Weights by main expenditure groups,0
+DF_TUFE_SDMX_TT09,TR,1.0,Harcama gruplarına göre endeks sonuçları,Consumer price index by expenditure groups,0
+DF_TUFE_SDMX_TT10,TR,1.0,Tüketici fiyat endeksi ve değişim oranları,Index numbers and rate of changes in the consumer price index,0
+DF_TUKETICI_EGILIM_SDMX,TR,1.0,Tüketici eğilimine ilişkin endeksler ve aylık değişim oranları,Indices concerning the consumer tendency and monthly changes,0
+DF_TURKIYE_OECD_KARSILASTIRMALI_SGP_GOSTERGE_V3,TR,1.0,"OECD Ülkelerine Yönelik Karşılaştırmalar Çerçevesinde, Türkiye'de Satınalma Gücü Paritesi Göstergeleri",Purchasing Power Parity Indicators in Türkiye within the Framework of the Comparisons for OECD Countries,0
+DF_TU_T1,TR,1.0,İç turizm tüketimi,Internal tourism consumption,0
+DF_TU_T2,TR,1.0,Toplam yurt içi arz ve iç turizm tüketimi,Domestic supply and internal tourism consumption,0
+DF_TU_T3,TR,1.0,Turizm sektörlerinde doğrudan turizm istihdamı,Tourism direct employment in the tourism industries,1
+DF_TU_T4,TR,1.0,Gayrisafi katma değer ve doğrudan turizmin katma değeri,Gross value added and tourism direct gross value added,0
+DF_UCRETLI_CALISAN_ISTATISTIKLERI_C,TR,1.0,Ücretli Çalışan İstatistikleri,Paid Employee Statistics,1
+DF_UCRETLI_CALISAN_ISTATISTIKLERI_O,TR,1.0,Ücretli Çalışan İstatistikleri-Revizyon Geçmişi,Paid Employee Statistics-Revision History,1
+DF_UFE_INSAAT_V1,TR,1.0,İnşaat Maliyet Endeksi ve Değişim Oranları [2015=100],Construction Cost Index and Rate of Change [2015=100],0
+DF_UFE_SANAYI_V2,TR,1.0,Toplam Üretici Fiyat Endeksi (Yİ-ÜFE + YD-ÜFE) ve Değişim Oranları [2010=100],Total Producer Price Index (DPPI + FPPI) and Change Rates [2010=100],0
+DF_UFE_V6,TR,1.0,Yurt İçi Üretici Fiyat Endeksi - Bölümlerin ağırlıkları ve endeks değişimine etkileri,Domestic Producer Price Index - Weights of the components and their impact on index changes,0
+DF_UGOC_T1,TR,1.0,İllere ve vatandaşlığa göre Türkiye'ye gelen ve Türkiye'den giden göç,Immigrants and emigrants by citizenship and provinces,0
+DF_UGOC_T2,TR,1.0,Vatandaşlık ülkesine göre Türkiye'ye gelen ve Türkiye'den giden göç,Immigrants and emigrants by country of citizenship,0
+DF_UGOC_T3,TR,1.0,Yaş grubu ve cinsiyete göre Türkiye'ye gelen ve Türkiye'den giden göç,Immigrants and emigrants by age group and sex,0
+DF_UGOC_T4,TR,1.0,"Türkiye'de ikamet etmeye başladığı yıla, cinsiyete ve yaş grubuna göre yabancı uyruklu nüfus","Foreign population by sex, age group and the first year of residence in Türkiye",0
+DF_UGOC_T5,TR,1.0,"Türkiye'de ikamet etmeye başladığı yıla, cinsiyete ve vatandaşlık ülkesine göre yabancı uyruklu nüfus","Foreign population by sex, country of citizenship and the first year of residence in Türkiye",0
+DF_UGOC_T6,TR,1.0,İllere ve cinsiyete göre Türkiye'ye gelen ve Türkiye'den giden göç,Immigrants and emigrants by sex and provinces,0
+DF_UGOC_T8,TR,1.0,"İllere Göre Yurt Dışından Gelen Göç, 2000","Immigration by provinces, 2000",0
+DF_UHTI_COGRAFI_C,TR,1.0,Ülke Gruplarına göre Uluslararası Hizmet Ticareti,International Trade in Services by Geographical Breakdowns,0
+DF_UHTI_EKONOMIK_C,TR,1.0,Ekonomik Gruplara göre Uluslararası Hizmet Ticareti,International Trade in Services by Economic Groups,0
+DF_UHTI_HIZMET_COGRAFI_C,TR,1.0,Hizmet Türlerine ve Coğrafi Kırılımlara göre Uluslararası Hizmet Ticareti,International Trade in Services by Type of Services and Geographical Breakdowns,0
+DF_UHTI_HIZMET_EKONOMIK_C,TR,1.0,Hizmet Türlerine ve Ekonomik Gruplara göre Uluslararası Hizmet Ticareti,International Trade in Services by Type of Services and Economic Groups,0
+DF_UHTI_HIZMET_TURU_C,TR,1.0,Hizmet Türlerine göre Uluslararası Hizmet Ticareti,International Trade in Services by Type of Services,0
+DF_UH_BH_COE,TR,1.0,Bölgesel düzeyde işgücüne yapılan ödemeler,Regional compensation of employees,1
+DF_UH_BH_KATKI,TR,1.0,Bölgelerin Türkiye GSYH büyümesine katkısı (zincirlenmiş hacim endeksine göre) (%),Contribution of regions to the GDP percentage change of Türkiye (with chain linked volume index) (%),0
+DF_UH_BH_KB_ENDEKS,TR,1.0,Kişi başına bölgesel gayrisafi yurt içi hasıla endeksi (cari fiyatlarla) [TR=100],Regional gross domestic product per capita index (at current prices) [TR=100],0
+DF_UH_BH_KISI_BASI,TR,1.0,Kişi başına bölgesel gayrisafi yurt içi hasıla,Regional gross domestic product per capita,0
+DF_UH_BH_PAY_BOLGESEL,TR,1.0,Sektörlere göre bölgesel paylar (%),Share of the regions by sectors (%),0
+DF_UH_BH_PAY_SEKTOREL,TR,1.0,Sektörlerin gayrisafi yurt içi hasıla içindeki payı (%),Sectoral share of gross domestic product (%),0
+DF_ULKELER_FIILI_BIREYSEL_TUKETIM_ENDEKS_V2,TR,1.0,Ülkeler itibarıyla fiili bireysel tüketime ilişkin fiyat düzeyi endeksleri,Price level indices for actual individual consumption by countries,0
+DF_ULKELER_FIYAT_DUZEYI_ENDEKSLERI,TR,1.0,Ülkeler İtibarıyla Fiyat Düzeyi Endeksleri,Price Level Indices by Countries,0
+DF_ULKELER_KISI_BASINA_HACIM_ENDEKSLERI,TR,1.0,Ülkeler İtibarıyla Kişi Başına Hacim Endeksleri,Per Capita Volume Indices by Countries,0
+DF_ULKELER_KISI_BASINA_REEL_GSYH_SGP,TR,1.0,Ülkeler İtibarıyla Kişi Başına Reel GSYH Değerleri,Per Capita Real GDP by Countries,0
+DF_ULKELER_SGP_DEGERLERI,TR,1.0,Ülkeler İtibarıyla Satınalma Gücü Paritesi Değerleri,Purchasing Power Parity by Countries,0
+DF_ULUSAL_EGITIM_ISTATISTIK_BED_NUFUS,TR,1.0,Bitirilen eğitim durumuna ve cinsiyete göre nüfus,Population by attained education level and sex,0
+DF_UNIVERSITE_TUR_BURS_DURUM,TR,1.0,Üniversite türü ve burs durumuna göre beyin göçü oranı,Brain drain rate by university type and scholarship status,0
+DF_UYRUKLARA_GORE_ILILCE_V3,TR,1.0,Ülke Uyruklarına Göre Yabancılara Yapılan Satış Sayıları (İl/İlçe),Sales to Foreigners by Nationalities (by provinces and districts),0
+DF_UYRUKLARA_GORE_SATISLAR_V3,TR,1.0,Ülke Uyruklarına Göre Yabancılara Yapılan Satış Sayıları (Türkiye),Sales to Foreigners by Nationalities (Türkiye),0
+DF_WEB_SITE_SAHIP_GIRISIM_ORAN,TR,1.0,Ekonomik faaliyet ve büyüklük grubuna göre web sitesi sahibi girişimlerin oranı,Proportion of enterprises having website by economic activity and size group,0
+DF_WEB_SITE_SAHIP_GIRISIM_ORAN_V1,TR,1.0,Ekonomik faaliyet ve büyüklük grubuna göre web sitesi sahibi girişimlerin oranı (Nace Rev 2 .1)(%),Proportion of enterprises having website by economic activity and size group,0
+DF_YABANCILARA_SATILAR_ILILCE_V3,TR,1.0,Yabancılara Yapılan Satış Sayıları (İl/İlçe),Sales to Foreigners (by provinces and districts),0
+DF_YABANCILARA_SATIS_V3,TR,1.0,Yabancılara Yapılan Satış Sayıları (Türkiye),Sales to Foreigners (Türkiye),0
+DF_YAPISAL_EFGTG,TR,1.0,Ekonomik Faaliyetlere Göre Temel Göstergeler,Basic Indicators by Economic Activity,0
+DF_YAPISAL_EFGTG_BUYUKLUK,TR,1.0,Ekonomik Faaliyet ve Büyüklük Grubuna Göre Temel Göstergeler,Basic Indicators by Size Class and Economic Activity,0
+DF_YAPISAL_EFGTG_BUYUKLUK_NACEREV21,TR,1.0,Ekonomik Faaliyet ve Büyüklük Grubuna Göre Temel Göstergeler (NACE Rev.2.1),Basic Indicators by Size Class and Economic Activity (NACE Rev.2.1),0
+DF_YAPISAL_EFGTG_IMALAT_TEKNO,TR,1.0,İmalat Sanayinde Teknoloji Düzeyine Göre Temel Göstergeler,Basic Indicators in Manufacturing Industry by Technology Level,0
+DF_YAPISAL_EFGTG_IMALAT_TEKNO_NACEREV21,TR,1.0,İmalat Sanayinde Teknoloji Düzeyine Göre Temel Göstergeler (NACE Rev.2.1),Basic Indicators in Manufacturing Industry by Technology Level (NACE Rev.2.1),0
+DF_YAPISAL_EFGTG_NACEREV21,TR,1.0,Ekonomik Faaliyetlere Göre Temel Göstergeler (NACE Rev.2.1),Basic Indicators by Economic Activity (NACE Rev.2.1),0
+DF_YAPISAL_MMIGSYH,TR,1.0,Yıllara Göre Maddi Mallara İlişkin Gayri Safi Yatırım Harcama Türleri,Types of Gross Investment Expenditures on Tangible Assets by Years,0
+DF_YAYIN_TUR_TIRAJ,TR,1.0,Resmi ilan yayımlayan gazetelerin yayın türlerine göre sayısı ve yıllık yurt içi tiraj sayısı,Number and annual domestic circulation of newspapers publishing official advertisements by type of publication,0
+DF_YDUFE_EDO_V1,TR,1.0,Yurt Dışı Üretici Fiyat Endeksi ve Değişim Oranları [2010=100],Non-Domestic Producer Price Index and Rate of Change [2010=100],0
+DF_YIL_SURELI_YAYINN_SAYI,TR,1.0,Resmi ilan ve reklam alan süreli yayınların yıllara göre sayısı,Numbers of periodicals receiving official announcements and advertisements by years,0
+DF_YIUFE_EDO_V1,TR,1.0,Yurt İçi Üretici Fiyat Endeksi ve Değişim Oranları [2003=100],Domestic Producer Price Index and Rate of Change [2003=100],0
+DF_YO_MEZUN_BEYIN_GOCU_ORAN,TR,1.0,İllere ve cinsiyete göre yükseköğretim mezunlarının beyin göçü oranı,Brain drain rate of higher education graduates by provinces and sex,0
+DF_YO_OGRENIM_DIL,TR,1.0,Yükseköğretim öğrenim diline göre beyin göçü oranı,Brain drain rate by language of higher education instruction,0
+DF_YUKSEKOGRETIM_MEZUN_ORAN,TR,1.0,Cinsiyete göre 25-34 yaş grubu nüfusta yükseköğretim mezun oranı,Educational attainment (tertiary) of the population aged 25-34 by sex,0
+DF_YURT_ICI_TIRAJ,TR,1.0,Resmi ilan yayımlayan gazetelerin yayımlanma sıklığına göre sayısı ve yıllık yurtiçi tiraj sayısı,Number of newspapers publishing official announcements by frequency of publication and annual domestic circulation,0
+DF_ZAMAN_KULLANIM_AILE_BAKIM_FAAL,TR,1.0,Zamanın hanehalkı ve aile bakım faaliyetlerinde cinsiyete ve çalışma durumuna göre dağılımı,Time distribution in household and family care by sex and employment status,1
+DF_ZK_FAALCALISMA_SURE,TR,1.0,"Faaliyet türüne, cinsiyete ve çalışma durumuna göre kişi başına ortalama faaliyet süresi","Average activity time per person by type of activity, sex and employment status",1
+DF_ZK_FAALEGITIM,TR,1.0,"Faaliyet türüne, cinsiyete ve eğitim durumuna göre kişi başına ortalama faaliyet süresi","Average activity time per person by type of activity, sex and educational status",0
+DF_ZK_FAALIYETSURE,TR,1.0,Faaliyet türü ve cinsiyete göre kişi başına ortalama faaliyet süresi,Average activity time per person by type of activity and sex,0
+DF_ZK_FAAL_CINS_MED,TR,1.0,"Faaliyet türüne, cinsiyete ve medeni duruma göre kişi başına ortalama faaliyet süresi","Average activity time per person by type of activity, sex and marital status",0
+DF_ZK_FAAL_CINS_YAS_SURE,TR,1.0,"Faaliyet türüne, cinsiyete ve yaş gruplarına göre kişi başına ortalama faaliyet süresi","Average activity time per person by type of activity, sex and age group",0
+DF_ZK_FAAL_GELIR,TR,1.0,Faaliyet türü ve hanehalkının aylık gelir grubuna göre kişi başına ortalama faaliyet süresi,Average activity time per person by type of activity and monthly household income group,0
+DF_ZK_GUNLUKISYOGUN,TR,1.0,Günlük işlerin yoğun olma durumunun cinsiyete göre dağılımı,The distribution of intensity status of daily works by sex,0
+DF_ZK_SONDORTHAFTA_EGLENCEKULTUR,TR,1.0,Son dört hafta içinde yapılan veya katılım sağlanan eğlence ve kültür faaliyetlerinin cinsiyete göre dağılımı,The distribution of entertainment and cultural activities done or participated during the last four weeks by sex,1
+DF_ZK_SONDORT_SPORFAAL,TR,1.0,Son dört hafta içinde düzenli olarak yapılan sportif faaliyetlerin cinsiyete göre dağılımı,The distribution of sports activities done regularly during the last four weeks by sex,0
+DF_ZK_SOSYASAM_FAALIYET,TR,1.0,"Sosyal yaşam, eğlence, spor, hobi, oyun ve kitle iletişim araçlarına ayrılan faaliyetlerde zamanın cinsiyete ve çalışma durumuna göre dağılımı","Time distribution in social life, entertainment, sports, hobbies and mass media by sex and employment status",1
+DF_ZK_YASLIBAKIM,TR,1.0,Yaşlı bakımı ve sıklığının cinsiyete göre dağılımı,The distribution of eldercare and frequency by sex,0
+DF_ZK_ZAMANYETERLIOLMAYAN,TR,1.0,Hafta içi zamanı yeterli olmayanlar ve en çok zaman geçirmek istedikleri faaliyetlerin cinsiyete göre dağılımı,The distribution of persons who do not have enough time on weekdays and activities which they want to spend time mostly by sex,0
+UH_BH_GSYH_CARI,TR,1.0,Bölgesel gayrisafi yurt içi hasıla (cari fiyatlarla),Regional gross domestic product (at current prices),0
+UH_BH_GSYH_HACIM,TR,1.0,Bölgesel gayrisafi yurt içi hasıla (zincirlenmiş hacim endeksine göre),Regional gross domestic product (with chain linked volume index),0
