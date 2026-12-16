@@ -18,6 +18,10 @@ Kullanım:
 Gerekenler: pip install requests openpyxl pypdf
 """
 import argparse, csv, json, os, re, sys, time
+try:
+    sys.stdout.reconfigure(line_buffering=True)  # GitHub Actions logunda satırlar anında görünsün
+except Exception:
+    pass
 from datetime import date
 from pathlib import Path
 
@@ -814,13 +818,13 @@ def _uyap_getir(oturum, gun):
     import requests
     url = UYAP_RAPOR.format(g=gun.day, a=gun.month, y=gun.year)
     try:
-        r = oturum.get(url, timeout=40)
+        r = oturum.get(url, timeout=20)
     except requests.exceptions.SSLError:
         yol = bddk_eksik_ara_sertifika("istatistikler.uyap.gov.tr")  # doğrulama açık kalır
         if not yol:
             raise
         oturum.verify = yol
-        r = oturum.get(url, timeout=40)
+        r = oturum.get(url, timeout=20)
     if r.status_code != 200:
         return None
     for kod in ("utf-8", "cp1254"):
@@ -870,7 +874,11 @@ def uyap_icra_modulu(args):
     oturum = requests.Session()
     oturum.headers["User-Agent"] = "makro-panel (kamu verisi okuma)"
     veri, hata, y, m = {}, [], by, bm
+    bitis, ust_uste = time.time() + 300, 0  # en fazla 5 dakika, üst üste 3 ay başarısızsa dur
     while (y, m) <= (bugun.year, bugun.month):
+        if time.time() > bitis or ust_uste >= 3:
+            hata.append("UYAP: süre/hata sınırı, kalan aylar atlandı (önbellekteki aylar kullanıldı)")
+            break
         anahtar = f"{y}-{m:02d}"
         ay_sonu = date(y, m, calendar.monthrange(y, m)[1])
         if ay_sonu >= bugun:  # ay henüz bitmedi
@@ -891,6 +899,7 @@ def uyap_icra_modulu(args):
                     veri[anahtar] = sonuc
                     break
                 time.sleep(0.5)
+            ust_uste = 0 if sonuc else ust_uste + 1
             if not sonuc:
                 hata.append(f"{anahtar}: rapor okunamadı")
             time.sleep(0.5)
@@ -956,25 +965,28 @@ def _tuik_token(oturum, anahtar):
     return r.json()["access_token"]
 
 
-def _tuik_al(oturum, anahtar, yol, params=None, accept=None, deneme=3, zaman=300):
+def _tuik_al(oturum, anahtar, yol, params=None, accept=None, deneme=2, zaman=90, bitis=None):
     """Yetkili GET. 401'de yeni token alır, zaman aşımı ve 5xx'te bekleyip tekrar dener. Yanıtı ya da None döndürür."""
     import requests
     token = _tuik_token(oturum, anahtar)
     for i in range(deneme):
+        kalan = (bitis - time.time()) if bitis else zaman
+        if kalan < 10:  # genel süre bitti
+            return None
         baslik = {"Authorization": f"Bearer {token}"}
         if accept:
             baslik["Accept"] = accept
         try:
-            r = oturum.get(TUIK_TABAN + yol, params=params, headers=baslik, timeout=(30, zaman))
+            r = oturum.get(TUIK_TABAN + yol, params=params, headers=baslik, timeout=(20, min(zaman, kalan)))
         except requests.exceptions.RequestException as ex:
             print(f"  TÜİK {yol[:45]}: {type(ex).__name__} (deneme {i + 1})")
-            time.sleep(5 * (i + 1))
+            time.sleep(3)
             continue
         if r.status_code == 401:
             token = _tuik_token(oturum, anahtar)
             continue
         if r.status_code in (429, 500, 502, 503, 504):
-            time.sleep(10 * (i + 1))
+            time.sleep(5)
             continue
         return r if r.status_code == 200 else None
     return None
@@ -1014,18 +1026,29 @@ def _tuik_donem(d):
     return None, None
 
 
-def _tuik_birim(etiketler):
+def _tuik_birim(etiketler, varsayilan=""):
+    bilinen = {"%": "%", "Bin Kişi": "Bin kişi", "Bin": "Bin", "Bin TL": "Bin TL", "Milyon TL": "Milyon TL"}
     for e in reversed(etiketler):
         m = re.search(r"\(([^)]*)\)\s*$", e)
-        if m:
-            b = m.group(1).strip()
-            return {"%": "%", "Bin Kişi": "Bin kişi", "Bin": "Bin"}.get(b, b)
+        if m and m.group(1).strip() in bilinen:
+            return bilinen[m.group(1).strip()]
         if "saat" in e.lower():
             return "Saat"
-    return ""
+    return varsayilan
 
 
-def tuik_seriler_olustur(satirlar, boyut_etiket, akis_ad, grup, kisa, sinir=150):
+# Akış başına ayarlar: filtre(kod demeti) -> bool ve etiketten birim çıkmazsa varsayılan birim
+TUIK_AYAR = {
+    "DF_ISGUCU_CEYREK_SGK_KAYIT_C": dict(birim="Bin kişi"),
+    "DF_ISGUCU_CEYREK_SEKTOR_ISTIHDAM_C": dict(birim="%"),
+    "DF_UCRETLI_CALISAN_ISTATISTIKLERI_C": dict(
+        birim="Kişi",
+        # yalnızca ana sektör düzeyi (tek harfli bölümler, sanayi ve iş ekonomisi toplamları) ve mevsimsel arındırılmış seri
+        filtre=lambda k: len(k) == 3 and bool(re.fullmatch(r"[A-Za-z]|[Bb]-[Ee]|[Bb]-[Nn]", k[1])) and k[2].lower() == "y"),
+}
+
+
+def tuik_seriler_olustur(satirlar, boyut_etiket, akis_ad, grup, kisa, sinir=150, filtre=None, birim=""):
     """SDMX-CSV satırlarından seriler üretir. Değeri değişen boyutlar serinin adını ve kimliğini oluşturur."""
     if not satirlar:
         return []
@@ -1041,16 +1064,17 @@ def tuik_seriler_olustur(satirlar, boyut_etiket, akis_ad, grup, kisa, sinir=150)
         if d:
             gruplar.setdefault(tuple(s[c] for c in degisen), dict(f=f, p={}))["p"][d] = v
     sonuc = []
-    for anahtar in sorted(gruplar)[:sinir]:
+    anahtarlar = [a for a in sorted(gruplar) if filtre is None or filtre(a)]
+    for anahtar in anahtarlar[:sinir]:
         g = gruplar[anahtar]
         et = [boyut_etiket.get(c, {}).get(k) or k for c, k in zip(degisen, anahtar)]
         et = [e.replace("Mevsim ve takvim etkilerinden arındırılmış", "MA") for e in et]
         ad = akis_ad + (" - " + " · ".join(et) if et else "")
         kimlik = "tuik-" + kisa + "-" + re.sub(r"[^A-Za-z0-9]+", "-", "-".join(anahtar)).strip("-").lower()
-        sonuc.append(dict(id=kimlik, g=grup, n=ad, u=_tuik_birim(et), f=g["f"], src="TÜİK SDMX (Hanehalkı İşgücü Araştırması ve ilgili kayıtlar)",
+        sonuc.append(dict(id=kimlik, g=grup, n=ad, u=_tuik_birim(et, birim), f=g["f"], src="TÜİK SDMX (Hanehalkı İşgücü Araştırması ve ilgili kayıtlar)",
                           p=sorted([k, v] for k, v in g["p"].items())))
-    if len(gruplar) > sinir:
-        print(f"  uyarı: {len(gruplar)} seriden ilk {sinir} tanesi alındı")
+    if len(anahtarlar) > sinir:
+        print(f"  uyarı: {len(anahtarlar)} seriden ilk {sinir} tanesi alındı")
     return sonuc
 
 
@@ -1065,6 +1089,7 @@ def tuik_modulu(args):
     onbellek = json.loads(TUIK_ONBELLEK.read_text(encoding="utf-8")) if TUIK_ONBELLEK.exists() else {}
     oturum = requests.Session()
     baslangic, tum, hata = time.time(), [], []
+    bitis = baslangic + 420  # modülün tamamı en fazla 7 dakika
     katalog = {}
     try:
         for s in csv.DictReader(open("data/tuik_katalog.csv", encoding="utf-8")):
@@ -1072,7 +1097,7 @@ def tuik_modulu(args):
     except OSError:
         pass
     for akis, grup, bas in TUIK_AKISLAR:
-        if time.time() - baslangic > 1500:  # toplam bütçe 25 dk
+        if time.time() > bitis - 20:
             hata.append(f"{akis}: süre doldu")
             continue
         kisa = akis.replace("DF_", "").lower()
@@ -1080,19 +1105,19 @@ def tuik_modulu(args):
         k = onbellek.get(akis, {})
         try:
             etiket = k.get("etiket", {})
-            r = _tuik_al(oturum, anahtar, f"dataflow/TR/{akis}/latest", params={"references": "descendants"}, zaman=240)
+            r = _tuik_al(oturum, anahtar, f"dataflow/TR/{akis}/latest", params={"references": "descendants"}, zaman=60, bitis=bitis)
             if r is not None:
                 boyut, kodlar = _tuik_yapi(r.content)
                 etiket = {b: kodlar.get(l, {}) for b, l in boyut.items() if l}
             r = _tuik_al(oturum, anahtar, f"data/{akis}/all", params={"startPeriod": bas},
-                         accept="application/vnd.sdmx.data+csv;version=2.0", zaman=300)
+                         accept="application/vnd.sdmx.data+csv;version=2.0", zaman=120, bitis=bitis)
             if r is None and bas[:4] < "2020":  # büyük çekim zaman aşımına uğradıysa daha kısa dönemle dene
                 r = _tuik_al(oturum, anahtar, f"data/{akis}/all", params={"startPeriod": "2022" + bas[4:]},
-                             accept="application/vnd.sdmx.data+csv;version=2.0", zaman=300)
+                             accept="application/vnd.sdmx.data+csv;version=2.0", zaman=120, bitis=bitis)
             if r is None:
                 raise RuntimeError("veri alınamadı")
             satirlar = list(csv.DictReader(io.StringIO(r.content.decode("utf-8", errors="replace"))))
-            seri = tuik_seriler_olustur(satirlar, etiket, ad, grup, kisa)
+            seri = tuik_seriler_olustur(satirlar, etiket, ad, grup, kisa, **TUIK_AYAR.get(akis, {}))
             if not seri:
                 raise RuntimeError("seri çıkmadı")
             onbellek[akis] = dict(etiket=etiket, seriler=seri)
