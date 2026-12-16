@@ -679,69 +679,130 @@ def manuel_modulu(args):
 ULKELER = {"TUR": "Türkiye", "DEU": "Almanya", "USA": "ABD", "CHN": "Çin", "BRA": "Brezilya", "IND": "Hindistan",
            "POL": "Polonya", "MEX": "Meksika", "ZAF": "Güney Afrika", "IDN": "Endonezya", "HUN": "Macaristan",
            "ROU": "Romanya", "KOR": "Güney Kore"}
-# (kaynak, kod, konu adı, birim)
+# (kod, konu adı, birim) — Dünya Bankası WDI, yıllık
 ULKE_GOSTERGE = [
-    ("WB", "NY.GDP.MKTP.KD.ZG", "Büyüme (GSYH, reel yıllık değişim)", "%"),
-    ("WB", "FP.CPI.TOTL.ZG", "Enflasyon (TÜFE, yıllık ortalama)", "%"),
-    ("WB", "SL.UEM.TOTL.ZS", "İşsizlik oranı (ILO tahmini)", "%"),
-    ("WB", "SL.TLF.CACT.ZS", "İşgücüne katılma oranı (15+, ILO tahmini)", "%"),
-    ("WB", "NY.GDP.PCAP.CD", "Kişi başı GSYH (cari $)", "$"),
-    ("WB", "BN.CAB.XOKA.GD.ZS", "Cari işlemler dengesi (% GSYH)", "%"),
-    ("WB", "NE.TRD.GNFS.ZS", "Dış ticaret hacmi (% GSYH)", "%"),
-    ("WB", "FI.RES.TOTL.CD", "Toplam rezervler, altın hariç (cari $)", "$"),
-    ("IMF", "GGXWDG_NGDP", "Genel hükümet brüt borcu (% GSYH)", "%"),
-    ("IMF", "GGXCNL_NGDP", "Genel hükümet net borç verme/alma (% GSYH)", "%"),
-    ("IMF", "NGDP_RPCH", "Büyüme tahmini (IMF WEO)", "%"),
-    ("IMF", "PCPIPCH", "Enflasyon tahmini (IMF WEO, yıllık ortalama)", "%"),
+    ("NY.GDP.MKTP.KD.ZG", "Büyüme (GSYH, reel yıllık değişim)", "%"),
+    ("FP.CPI.TOTL.ZG", "Enflasyon (TÜFE, yıllık ortalama)", "%"),
+    ("SL.UEM.TOTL.ZS", "İşsizlik oranı (ILO tahmini)", "%"),
+    ("SL.TLF.CACT.ZS", "İşgücüne katılma oranı (15+, ILO tahmini)", "%"),
+    ("NY.GDP.PCAP.CD", "Kişi başı GSYH (cari $)", "$"),
+    ("BN.CAB.XOKA.GD.ZS", "Cari işlemler dengesi (% GSYH)", "%"),
+    ("NE.TRD.GNFS.ZS", "Dış ticaret hacmi (% GSYH)", "%"),
+    ("FI.RES.TOTL.CD", "Toplam rezervler, altın hariç (cari $)", "$"),
+    ("GC.DOD.TOTL.GD.ZS", "Merkezi yönetim borcu (% GSYH)", "%"),
+    ("GC.NLD.TOTL.GD.ZS", "Merkezi yönetim net borç verme/alma (% GSYH)", "%"),
 ]
 
 
+IMF_DIR = Path("imf")
+IMF_GOSTERGE = {
+    "NGDP_RPCH": ("Büyüme, IMF WEO (tahminli)", "%"),
+    "PCPIPCH": ("Enflasyon, yıllık ortalama, IMF WEO (tahminli)", "%"),
+    "LUR": ("İşsizlik oranı, IMF WEO (tahminli)", "%"),
+    "GGXWDG_NGDP": ("Genel hükümet brüt borcu, % GSYH, IMF WEO (tahminli)", "%"),
+    "GGXCNL_NGDP": ("Genel hükümet net borç verme/alma, % GSYH, IMF WEO (tahminli)", "%"),
+    "BCA_NGDPD": ("Cari işlemler dengesi, % GSYH, IMF WEO (tahminli)", "%"),
+}
+AYLAR_TR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+
+
+def imf_weo_modulu():
+    """imf/ klasöründeki en yeni IMF WEO CSV'sini (data.imf.org'dan indirilen tam veri tabanı ya da süzülmüş hali) okur.
+    IMF yılda iki kez (Nisan, Ekim) yayımlar; yeni dosyayı klasöre yüklemek yeterlidir."""
+    dosyalar = sorted(IMF_DIR.glob("*.csv"), key=lambda p: p.stat().st_mtime) if IMF_DIR.exists() else []
+    if not dosyalar:
+        print("IMF WEO: imf/ klasöründe CSV yok, atlandı")
+        return []
+    yol = dosyalar[-1]
+    seri = {}
+    with open(yol, encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            parca = (row.get("SERIES_CODE") or "").split(".")
+            if len(parca) < 2 or parca[0] not in ULKELER or parca[1] not in IMF_GOSTERGE:
+                continue
+            iso, ind = parca[0], parca[1]
+            konu, birim = IMF_GOSTERGE[ind]
+            yayin = (row.get("PUBLICATION_DATE") or "")[:7]
+            try:
+                etiket = f"{AYLAR_TR[int(yayin[5:7]) - 1]} {yayin[:4]}"
+            except Exception:
+                etiket = "son sürüm"
+            gercek = (row.get("LATEST_ACTUAL_ANNUAL_DATA") or "").strip()
+            src = f"IMF WEO {etiket}" + (f" (son gerçekleşen yıl {gercek}, sonrası tahmin)" if gercek else " (son yıllar tahmin)")
+            p = []
+            for y in range(1990, 2032):
+                v = (row.get(str(y)) or "").strip()
+                if v:
+                    try:
+                        p.append([str(y), round(float(v), 3)])
+                    except ValueError:
+                        pass
+            if p:
+                sid = f"imf-{ind}-{iso}"
+                seri[sid] = dict(id=sid, g=f"Uluslararası › {konu}", n=f"{ULKELER[iso]} · {konu}", u=birim,
+                                 f="Yıllık", src=src, p=p)
+    print(f"IMF WEO: {yol.name} dosyasından {len(seri)} seri")
+    return list(seri.values())
+
+
+def _json_al(oturum, url, params=None, deneme=3, zaman=40):
+    """Geçici hatalarda (zaman aşımı, 429, 5xx) bekleyip yeniden dener; 400/403/404 gibi kalıcı hatada bırakır."""
+    import requests
+    son = None
+    for i in range(deneme):
+        try:
+            r = oturum.get(url, params=params, timeout=zaman)
+            if r.status_code in (429, 500, 502, 503, 504):
+                son = requests.exceptions.HTTPError(f"{r.status_code} geçici hata")
+            else:
+                r.raise_for_status()
+                return r.json()
+        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as e:
+            son = e
+        if i < deneme - 1:
+            time.sleep(4 * 3 ** i)
+    raise son
+
+
 def uluslararasi_modulu(args=None):
-    """Dünya Bankası (WDI) ve IMF DataMapper'dan, anahtarsız herkese açık API'lerle yıllık kıyas serileri çeker."""
+    """Dünya Bankası WDI'dan (anahtarsız, herkese açık API) yıllık ülke kıyas serileri çeker."""
     import requests
     s = requests.Session()
-    s.headers["User-Agent"] = "Mozilla/5.0 makro-panel"
-    seri, hata = {}, []
+    s.headers["User-Agent"] = "makro-panel (kamu verisi okuma)"
+    seri, hata, art_arda = {}, [], 0
     kodlar = ";".join(ULKELER)
-    for kaynak, kod, konu, birim in ULKE_GOSTERGE:
+    for kod, konu, birim in ULKE_GOSTERGE:
+        if art_arda >= 3:  # Dünya Bankası yanıt vermiyor görünüyor, boşuna beklemeyelim
+            hata.append(f"{kod}: atlandı (art arda 3 gösterge yanıt vermedi)")
+            continue
         g = f"Uluslararası › {konu}"
         try:
-            if kaynak == "WB":
-                r = s.get(f"https://api.worldbank.org/v2/country/{kodlar}/indicator/{kod}",
-                          params={"format": "json", "per_page": 20000, "date": "2000:2026"}, timeout=90)
-                r.raise_for_status()
-                veri = r.json()
-                satirlar = veri[1] if isinstance(veri, list) and len(veri) > 1 and veri[1] else []
-                for x in satirlar:
-                    if x.get("value") is None:
-                        continue
-                    iso = x["countryiso3code"] or ""
-                    if iso not in ULKELER:
-                        continue
-                    sid = f"wb-{kod}-{iso}"
-                    e = seri.setdefault(sid, dict(id=sid, g=g, n=f"{ULKELER[iso]} · {konu}", u=birim, f="Yıllık",
-                                                  src="Dünya Bankası WDI", p={}))
-                    e["p"][str(x["date"])] = round(float(x["value"]), 3)
-            else:
-                yol = "/".join(ULKELER)
-                r = s.get(f"https://www.imf.org/external/datamapper/api/v1/{kod}/{yol}", timeout=90)
-                r.raise_for_status()
-                for iso, yillar in (r.json().get("values", {}).get(kod, {}) or {}).items():
-                    if iso not in ULKELER:
-                        continue
-                    sid = f"imf-{kod}-{iso}"
-                    e = seri.setdefault(sid, dict(id=sid, g=g, n=f"{ULKELER[iso]} · {konu}", u=birim, f="Yıllık",
-                                                  src="IMF WEO (son yıllar tahmin)", p={}))
-                    for y, v in yillar.items():
-                        if v is not None and "2000" <= y <= "2031":
-                            e["p"][y] = round(float(v), 3)
+            veri = _json_al(s, f"https://api.worldbank.org/v2/country/{kodlar}/indicator/{kod}",
+                            params={"format": "json", "per_page": 1000, "date": "2000:2026"})
+            satirlar = veri[1] if isinstance(veri, list) and len(veri) > 1 and veri[1] else []
+            for x in satirlar:
+                if x.get("value") is None:
+                    continue
+                iso = x.get("countryiso3code") or ""
+                if iso not in ULKELER:
+                    continue
+                sid = f"wb-{kod}-{iso}"
+                e = seri.setdefault(sid, dict(id=sid, g=g, n=f"{ULKELER[iso]} · {konu}", u=birim, f="Yıllık",
+                                              src="Dünya Bankası WDI", p={}))
+                e["p"][str(x["date"])] = round(float(x["value"]), 3)
+            art_arda = 0
         except Exception as ex:
+            art_arda += 1
             hata.append(f"{kod}: {str(ex)[:120]}")
     cikti = []
     for e in seri.values():
         e["p"] = sorted([k, v] for k, v in e["p"].items())
         if e["p"]:
             cikti.append(e)
+    try:
+        cikti += imf_weo_modulu()
+    except Exception as ex:
+        print("IMF WEO dosyası okunamadı:", ex)
     print(f"Uluslararası: {len(ULKE_GOSTERGE)} gösterge x {len(ULKELER)} ülke, {len(cikti)} seri, {len(hata)} hata")
     for h in hata:
         print("  hata:", h)
