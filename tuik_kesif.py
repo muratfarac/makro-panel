@@ -54,6 +54,11 @@ def main():
     print(f"TÜİK katalog: {len(akislar)} veri akışı, {len(ilgili)} tanesi işgücü ile ilgili görünüyor.")
     for a in ilgili[:40]:
         print("  ", a["id"], "|", a["ad_tr"][:90])
+    try:
+        import tuik_ornek
+        tuik_ornek.main(tok)
+    except Exception as ex:
+        print("Örnek özeti yazılamadı:", type(ex).__name__)
 
 
 if __name__ == "__main__":
