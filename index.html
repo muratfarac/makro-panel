@@ -104,7 +104,7 @@ const find=(g,pre,f)=>{const s=S.find(x=>(!g||x.g===g)&&x.n.startsWith(pre)&&(!f
 const VIEWS=[
  {k:'ozet',t:'Özet'},
  {k:'enf',t:'Enflasyon',g:['Enflasyon ve Fiyat'],d:[find(0,'Tüketici Fiyat Endeksi (TÜFE) yıllık'),find(0,'Yurtiçi üretici'),find(0,'Gıda ve alkolsüz')]},
- {k:'isg',t:'İşgücü ve işsizlik',g:['İşgücü ve işsizlik'],d:[find(0,'İşsizlik oranı',  'Aylık'),find(0,'Genç işsizlik oranı','Aylık')]},
+ {k:'isg',t:'İşgücü ve işsizlik',g:['İşgücü ve işsizlik'],d:[find(0,'İşsizlik oranı',  'Aylık'),find(0,'Genç işsizlik oranı','Aylık'),find(0,'İşgücüne İlişkin Tamamlayıcı Göstergeleri - Atıl İşgücü Oranı (%) · MA · Toplam')]},
  {k:'dis',t:'Dış ekonomi',g:['Dış Ticaret','Ödemeler Dengesi','Merkez Bankası Rezervleri','Kamu Borcu ve Dış Borç Göstergeleri'],d:[find(0,'İhracat (Aylık)'),find(0,'İthalat (Aylık)')]},
  {k:'buy',t:'Büyüme ve güven',g:['Milli Gelir','Sanayi ve Üretim','Talep ve Güven'],d:[find(0,'Tüketici Güven'),find(0,'Reel Kesim Güven Endeksi · MA'),find(0,'Ekonomik Güven')]},
  {k:'but',t:'Bütçe',g:['Merkezi Yönetim Bütçesi'],d:[find(0,'Gelirler'),find(0,'Harcamalar')]},

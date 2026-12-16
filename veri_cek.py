@@ -932,6 +932,185 @@ def uyap_icra_modulu(args):
     return cikti
 
 
+# ---------------------------------------------------------------- TÜİK SDMX (işgücü, kayıt dışı istihdam, ücretli çalışan)
+TUIK_TOKEN_URL = "https://giris.tuik.gov.tr/realms/web/protocol/openid-connect/token"
+TUIK_TABAN = "https://nsiws.tuik.gov.tr/rest/"
+TUIK_ONBELLEK = Path("tuik_onbellek.json")  # akış başına son başarılı seriler + kod etiketleri
+TUIK_AKISLAR = [  # (akış kimliği, grup, başlangıç dönemi)
+    ("DF_ISGUCU_AYLIK_TAMAMLAYICI_GOSTERGE_C", "İşgücü ve işsizlik", "2014-01"),
+    ("DF_ISGUCU_AYLIK_TEMEL_ISGUCU_C", "İşgücü ve işsizlik", "2014-01"),
+    ("DF_ISGUCU_AYLIK_FIIL_CALISMA_SURE_C", "İşgücü ve işsizlik", "2014-01"),
+    ("DF_ISGUCU_CEYREK_SGK_KAYIT_C", "İşgücü ve işsizlik", "2014-Q1"),
+    ("DF_ISGUCU_CEYREK_SEKTOR_ISTIHDAM_C", "İşgücü ve işsizlik", "2014-Q1"),
+    ("DF_UCRETLI_CALISAN_ISTATISTIKLERI_C", "İşgücü ve işsizlik", "2018-01"),
+]
+_TUIK_ATLA = {"STRUCTURE", "STRUCTURE_ID", "ACTION", "TIME_PERIOD", "OBS_VALUE", "UNIT_MEASURE", "OBS_STATUS", "DECIMAL",
+              "TIME_FORMAT", "UNIT_MULT", "CONF_STATUS", "YAYIM_DONEMI", "INDICATOR", "FREQ"}
+_XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
+
+
+def _tuik_token(oturum, anahtar):
+    r = oturum.post(TUIK_TOKEN_URL, data={"grant_type": "password", "client_id": "nsi-ws-consumer", "api_key": anahtar}, timeout=30)
+    if r.status_code != 200:
+        raise RuntimeError(f"TÜİK token alınamadı (HTTP {r.status_code})")
+    return r.json()["access_token"]
+
+
+def _tuik_al(oturum, anahtar, yol, params=None, accept=None, deneme=3, zaman=300):
+    """Yetkili GET. 401'de yeni token alır, zaman aşımı ve 5xx'te bekleyip tekrar dener. Yanıtı ya da None döndürür."""
+    import requests
+    token = _tuik_token(oturum, anahtar)
+    for i in range(deneme):
+        baslik = {"Authorization": f"Bearer {token}"}
+        if accept:
+            baslik["Accept"] = accept
+        try:
+            r = oturum.get(TUIK_TABAN + yol, params=params, headers=baslik, timeout=(30, zaman))
+        except requests.exceptions.RequestException as ex:
+            print(f"  TÜİK {yol[:45]}: {type(ex).__name__} (deneme {i + 1})")
+            time.sleep(5 * (i + 1))
+            continue
+        if r.status_code == 401:
+            token = _tuik_token(oturum, anahtar)
+            continue
+        if r.status_code in (429, 500, 502, 503, 504):
+            time.sleep(10 * (i + 1))
+            continue
+        return r if r.status_code == 200 else None
+    return None
+
+
+def _tuik_yapi(xml_metni):
+    """DSD boyut sırası ve kod listeleri: ({boyut: liste_kimliği}, {liste_kimliği: {kod: Türkçe ad}})."""
+    import xml.etree.ElementTree as ET
+    ad = lambda e: e.tag.split("}")[-1]
+    kok = ET.fromstring(xml_metni)
+    boyut, kodlar = {}, {}
+    for e in kok.iter():
+        if ad(e) == "Dimension" and e.attrib.get("id"):
+            for x in e.iter():
+                if ad(x) == "Enumeration":
+                    for r in x:
+                        boyut[e.attrib["id"]] = r.attrib.get("id")
+        elif ad(e) == "Codelist" and e.attrib.get("id"):
+            sozluk = {}
+            for c in e:
+                if ad(c) == "Code":
+                    isim = {n.attrib.get(_XML_LANG, "?"): (n.text or "").strip() for n in c if ad(n) == "Name"}
+                    sozluk[c.attrib.get("id", "")] = isim.get("tr") or isim.get("en") or ""
+            kodlar[e.attrib["id"]] = sozluk
+    return boyut, kodlar
+
+
+def _tuik_donem(d):
+    m = re.match(r"^(\d{4})-?Q(\d)$", d)
+    if m:
+        return f"{m.group(1)}-Ç{m.group(2)}", "Çeyreklik"
+    m = re.match(r"^(\d{4})-M?(\d{2})$", d)
+    if m:
+        return f"{m.group(1)}-{m.group(2)}", "Aylık"
+    if re.match(r"^\d{4}$", d):
+        return d, "Yıllık"
+    return None, None
+
+
+def _tuik_birim(etiketler):
+    for e in reversed(etiketler):
+        m = re.search(r"\(([^)]*)\)\s*$", e)
+        if m:
+            b = m.group(1).strip()
+            return {"%": "%", "Bin Kişi": "Bin kişi", "Bin": "Bin"}.get(b, b)
+        if "saat" in e.lower():
+            return "Saat"
+    return ""
+
+
+def tuik_seriler_olustur(satirlar, boyut_etiket, akis_ad, grup, kisa, sinir=150):
+    """SDMX-CSV satırlarından seriler üretir. Değeri değişen boyutlar serinin adını ve kimliğini oluşturur."""
+    if not satirlar:
+        return []
+    sutunlar = [c for c in satirlar[0].keys() if c not in _TUIK_ATLA]
+    degisen = [c for c in sutunlar if len({s[c] for s in satirlar}) > 1]
+    gruplar = {}
+    for s in satirlar:
+        d, f = _tuik_donem(s["TIME_PERIOD"])
+        try:
+            v = round(float(s["OBS_VALUE"]), 3)
+        except (ValueError, KeyError):
+            continue
+        if d:
+            gruplar.setdefault(tuple(s[c] for c in degisen), dict(f=f, p={}))["p"][d] = v
+    sonuc = []
+    for anahtar in sorted(gruplar)[:sinir]:
+        g = gruplar[anahtar]
+        et = [boyut_etiket.get(c, {}).get(k) or k for c, k in zip(degisen, anahtar)]
+        et = [e.replace("Mevsim ve takvim etkilerinden arındırılmış", "MA") for e in et]
+        ad = akis_ad + (" - " + " · ".join(et) if et else "")
+        kimlik = "tuik-" + kisa + "-" + re.sub(r"[^A-Za-z0-9]+", "-", "-".join(anahtar)).strip("-").lower()
+        sonuc.append(dict(id=kimlik, g=grup, n=ad, u=_tuik_birim(et), f=g["f"], src="TÜİK SDMX (Hanehalkı İşgücü Araştırması ve ilgili kayıtlar)",
+                          p=sorted([k, v] for k, v in g["p"].items())))
+    if len(gruplar) > sinir:
+        print(f"  uyarı: {len(gruplar)} seriden ilk {sinir} tanesi alındı")
+    return sonuc
+
+
+def tuik_modulu(args):
+    """TÜİK SDMX servisinden işgücü, kayıt dışı istihdam, sektörel istihdam ve ücretli çalışan serileri.
+    Anahtar yalnızca TUIK_SDMX_API_KEY ortam değişkeninden okunur. Bir akış alınamazsa son başarılı kopyası kullanılır."""
+    import csv, io, requests
+    anahtar = os.environ.get("TUIK_SDMX_API_KEY", "").strip()
+    if not anahtar:
+        print("TÜİK: TUIK_SDMX_API_KEY yok, modül atlandı")
+        return []
+    onbellek = json.loads(TUIK_ONBELLEK.read_text(encoding="utf-8")) if TUIK_ONBELLEK.exists() else {}
+    oturum = requests.Session()
+    baslangic, tum, hata = time.time(), [], []
+    katalog = {}
+    try:
+        for s in csv.DictReader(open("data/tuik_katalog.csv", encoding="utf-8")):
+            katalog[s["id"]] = s["ad_tr"]
+    except OSError:
+        pass
+    for akis, grup, bas in TUIK_AKISLAR:
+        if time.time() - baslangic > 1500:  # toplam bütçe 25 dk
+            hata.append(f"{akis}: süre doldu")
+            continue
+        kisa = akis.replace("DF_", "").lower()
+        ad = katalog.get(akis) or akis
+        k = onbellek.get(akis, {})
+        try:
+            etiket = k.get("etiket", {})
+            r = _tuik_al(oturum, anahtar, f"dataflow/TR/{akis}/latest", params={"references": "descendants"}, zaman=240)
+            if r is not None:
+                boyut, kodlar = _tuik_yapi(r.content)
+                etiket = {b: kodlar.get(l, {}) for b, l in boyut.items() if l}
+            r = _tuik_al(oturum, anahtar, f"data/{akis}/all", params={"startPeriod": bas},
+                         accept="application/vnd.sdmx.data+csv;version=2.0", zaman=300)
+            if r is None and bas[:4] < "2020":  # büyük çekim zaman aşımına uğradıysa daha kısa dönemle dene
+                r = _tuik_al(oturum, anahtar, f"data/{akis}/all", params={"startPeriod": "2022" + bas[4:]},
+                             accept="application/vnd.sdmx.data+csv;version=2.0", zaman=300)
+            if r is None:
+                raise RuntimeError("veri alınamadı")
+            satirlar = list(csv.DictReader(io.StringIO(r.content.decode("utf-8", errors="replace"))))
+            seri = tuik_seriler_olustur(satirlar, etiket, ad, grup, kisa)
+            if not seri:
+                raise RuntimeError("seri çıkmadı")
+            onbellek[akis] = dict(etiket=etiket, seriler=seri)
+            tum += seri
+            print(f"  TÜİK {akis}: {len(satirlar)} satır, {len(seri)} seri")
+        except Exception as ex:
+            hata.append(f"{akis}: {str(ex)[:80]}")
+            if k.get("seriler"):
+                tum += k["seriler"]
+                print(f"  TÜİK {akis}: alınamadı, son başarılı kopya kullanıldı ({len(k['seriler'])} seri)")
+    if tum and not args.dene:
+        TUIK_ONBELLEK.write_text(json.dumps(onbellek, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"TÜİK: {len(tum)} seri, {len(hata)} hata")
+    for h in hata:
+        print("  hata:", h)
+    return tum
+
+
 IMF_DIR = Path("imf")
 IMF_GOSTERGE = {
     "NGDP_RPCH": ("Büyüme, IMF WEO (tahminli)", "%"),
@@ -1051,7 +1230,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--katalog", default=KATALOG)
     ap.add_argument("--bddk-baslangic", default="2026-01", help="BDDK verisinin başlangıç ayı (YYYY-AA)")
-    ap.add_argument("--sadece", choices=["evds", "pdf", "bddk", "manuel", "icra"])
+    ap.add_argument("--sadece", choices=["evds", "pdf", "bddk", "manuel", "icra", "tuik"])
     ap.add_argument("--icra-baslangic", default="2024-01", help="UYAP icra verisinin başlangıç ayı (YYYY-AA)")
     ap.add_argument("--dene", action="store_true", help="dosya yazmadan özet göster")
     ap.add_argument("--bddk-tum", action="store_true", help="BDDK'nın tüm aylık (17) ve haftalık (9) sekmelerini data/bddk_tum.json'a yaz")
@@ -1085,11 +1264,14 @@ def main():
         except Exception as ex:
             print("Uluslararası modül atlandı:", ex)
         args.bddk_tum = False  # aşağıdaki ana akış (EVDS, BDDK seçili, PDF, elle) da çalışsın
-    modul = {"evds": evds_modulu, "pdf": pdf_modulu, "bddk": bddk_modulu, "icra": uyap_icra_modulu, "manuel": manuel_modulu}
+    modul = {"evds": evds_modulu, "pdf": pdf_modulu, "bddk": bddk_modulu, "icra": uyap_icra_modulu, "tuik": tuik_modulu, "manuel": manuel_modulu}
     tum = []
     for ad, fn in modul.items():
         if not args.sadece or args.sadece == ad:
-            tum += fn(args)
+            try:
+                tum += fn(args)
+            except Exception as ex:  # bir kaynağın hatası diğerlerini durdurmasın
+                print(f"{ad} modülü atlandı: {type(ex).__name__}: {str(ex)[:120]}")
     if args.dene:
         print(f"\nToplam {len(tum)} seri (dosya yazılmadı)")
         return
