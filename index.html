@@ -126,7 +126,7 @@ const VIEWS=[
  {k:'but',t:'Bütçe',g:['Merkezi Yönetim Bütçesi'],d:[find(0,'Gelirler'),find(0,'Harcamalar')]},
  {k:'par',t:'Para, kredi ve firmalar',g:['Para, Kredi, Borç','Banka ve Finans','Esnaf, Şirket ve İcra İstatistikleri'],d:[find(0,'Mevduatlar'),find(0,'Krediler')]},
  {k:'adl',t:'Adalet (UYAP)',a:1,g:null,d:[find(0,'Ceza Mahkemeleri - Derdest'),find(0,'Hukuk Mahkemeleri - Derdest'),find(0,'İdari Yargı - Derdest')]},
- {k:'dsk',t:'Dış kaynaklar (BIS, OECD)',x:1,g:null,d:[find(0,'Reel efektif'),find(0,'Bileşik öncü'),find(0,'Özel sektör kredi/GSYH oranı')]},
+ {k:'dsk',t:'Dış kaynaklar (BIS, OECD)',x:1,g:null,d:[find(0,'Reel efektif'),find(0,'Bileşik öncü'),find(0,'İş güveni (OECD')]},
  {k:'bddk',t:'BDDK ayrıntı',b:1,g:null,d:[]},
  {k:'ulk',t:'Ülke kıyaslama',u:1,g:null,d:[]},
  {k:'tum',t:'Tüm göstergeler',g:null,d:[find(0,'Tüketici Fiyat Endeksi (TÜFE) yıllık')]}
@@ -237,11 +237,11 @@ function explorer(){
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><label class="chk"><input type="checkbox" id="idx"${st.idx?' checked':''}>Ortak ölçek (=100)</label>
     <div class="seg" id="typ"><button data-t="auto" aria-pressed="${st.type==='auto'}">Otomatik</button><button data-t="line" aria-pressed="${st.type==='line'}">Çizgi</button><button data-t="bar" aria-pressed="${st.type==='bar'}">Sütun</button></div></div></div>
     <div class="chartbox tall"><canvas id="cx"></canvas></div><div class="note" id="cnote"></div>
-    <div class="tools" style="margin-top:12px"><strong style="font-size:13px">Veri tablosu</strong><button class="btn" id="copy">Tabloyu kopyala</button></div><div class="tablewrap" id="tbl"></div></section></div>`;
+    <div class="tools" style="margin-top:12px"><strong style="font-size:13px">Veri tablosu</strong><span style="display:flex;gap:8px"><button class="btn" id="xl">Excel'e aktar</button><button class="btn" id="copy">Tabloyu kopyala</button></span></div><div class="tablewrap" id="tbl"></div></section></div>`;
   q('q').oninput=e=>{st.q=e.target.value;list()};q('grp').onchange=e=>{st.grp=e.target.value;list()};q('freq').onchange=e=>{st.freq=e.target.value;list()};
   q('from').onchange=e=>{st.from=e.target.value;draw()};q('to').onchange=e=>{st.to=e.target.value;draw()};q('idx').onchange=e=>{st.idx=e.target.checked;draw()};
   q('typ').onclick=e=>{const t=e.target.dataset.t;if(!t)return;st.type=t;[...q('typ').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));draw()};
-  q('copy').onclick=copy;list();draw();
+  q('copy').onclick=copy;q('xl').onclick=xlAktar;list();draw();
 }
 const q=id=>document.getElementById(id);
 function list(){
@@ -265,6 +265,29 @@ function draw(){
 function copy(){const t=q('tbl').querySelector('table');if(!t)return;const txt=[...t.rows].map(r=>[...r.cells].map(c=>c.textContent).join('\t')).join('\n');
   const done=()=>{q('copy').textContent='Kopyalandı';setTimeout(()=>q('copy').textContent='Tabloyu kopyala',1500)};
   (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(done).catch(()=>{const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);q('copy').textContent='Seçildi, Ctrl+C ile kopyalayın'})}
+const XLSX_URL='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+function xlYukle(){return window.XLSX?Promise.resolve():new Promise((ok,hata)=>{const s=document.createElement('script');s.src=XLSX_URL;s.onload=ok;s.onerror=()=>hata(new Error('yüklenemedi'));document.head.appendChild(s)})}
+async function xlAktar(){
+  const ser=st.sel.map(i=>S[i]);const b=q('xl');
+  if(!ser.length){q('selnote').textContent='Önce soldan en az bir gösterge seçin.';return}
+  b.disabled=true;b.textContent='Hazırlanıyor…';
+  try{
+    await xlYukle();
+    const labels=[...new Set(ser.flatMap(s=>s.p.map(x=>x[0])))].sort();
+    const a=Math.max(labels.indexOf(q('from').value),0),z=labels.indexOf(q('to').value),L=labels.slice(a,(z<0?labels.length-1:z)+1).reverse();
+    const adlar=ser.map((s,i)=>s.n+(ser.some((t,j)=>j!==i&&t.n===s.n)?' ('+s.src+')':''));
+    const tablo=[['Dönem',...adlar],...L.map(k=>[fmtL(k),...ser.map(s=>s.m.has(k)?s.m.get(k):null)])];
+    const bilgi=[['Gösterge','Birim','Sıklık','Kaynak','Grup','Son dönem'],...ser.map(s=>[s.full,s.u,s.f,s.src,gname(s.g),fmtL(s.last)])];
+    const wb=XLSX.utils.book_new(),w1=XLSX.utils.aoa_to_sheet(tablo),w2=XLSX.utils.aoa_to_sheet(bilgi);
+    w1['!cols']=[{wch:12},...ser.map(()=>({wch:26}))];w2['!cols']=[{wch:60},{wch:16},{wch:11},{wch:34},{wch:28},{wch:11}];
+    XLSX.utils.book_append_sheet(wb,w1,'Tablo');XLSX.utils.book_append_sheet(wb,w2,'Göstergeler');
+    const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+    const blob=new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    const el=document.createElement('a');el.href=URL.createObjectURL(blob);el.download='makro-panel-'+new Date().toISOString().slice(0,10)+'.xlsx';
+    document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(el.href),2000);
+    b.textContent='İndirildi';
+  }catch(e){q('selnote').textContent='Excel dosyası oluşturulamadı. Excel kütüphanesi (cdnjs.cloudflare.com) yüklenemediyse ağ erişimini kontrol edin.';b.textContent='Excel\'e aktar'}
+  setTimeout(()=>{b.disabled=false;b.textContent='Excel\'e aktar'},1800)}
 const LOADED={};
 async function loadX(file,src){if(LOADED[file])return;LOADED[file]=1;try{const B=await (await fetch(file)).json();B.seriler.forEach(o=>{const i=S.length;S.push({id:i,g:o.g,src:o.src||src,full:o.n,u:o.u,f:o.f,p:o.p,m:new Map(o.p),n:o.g.startsWith('Uluslararası ')?o.n.replace(/\s*\([^)]*\)/g,''):(o.n.startsWith(o.g+' ')?o.n.slice(o.g.length+1):o.n),last:o.p[o.p.length-1][0]})})}catch(e){LOADED[file]=0;throw e}}
 const EXTRA={b:['data/bddk_tum.json','BDDK','BDDK serileri yükleniyor…'],u:['data/uluslararasi.json','Dünya Bankası / IMF / Eurostat','Ülke serileri yükleniyor…']};
