@@ -48,7 +48,7 @@ def bis():
     adaylar = [i for i, _ in ids if i in ("WS_EER", "WS_CBPOL", "WS_TC", "WS_SPP", "WS_CPP", "WS_XRU", "WS_CREDIT_GAP", "WS_DSR", "WS_LONG_CPI")]
     for kod in adaylar:
         yaz(f"\n--- BIS {kod}: Türkiye satırları (her serinin son gözlemi) ---")
-        r, hata = al(BIS + f"data/dataflow/BIS/{kod}/1.0/all", params={"format": "csv", "lastNObservations": "1"}, zaman=90)
+        r, hata = al(BIS + f"data/dataflow/BIS/{kod}/1.0/*", params={"format": "csv", "lastNObservations": "1"}, zaman=90)
         if r is None or r.status_code != 200:
             yaz(f"  alınamadı: {hata or r.status_code} {(r.text[:160] if r is not None else '')}")
             continue
@@ -86,15 +86,25 @@ def oecd():
         if anahtar.search(ad):
             secilen.append((d.get("agencyID", ""), d["id"], d.get("version", ""), ad))
             yaz(f"  {d.get('agencyID','')},{d['id']},{d.get('version','')}: {ad}")
-    for ajans, kod, surum, ad in secilen[:12]:
+    HEDEF = ["DF_CLI", "DF_BTS", "DF_HOUSE_PRICES", "DF_RHPI_TARGET", "DF_BOP", "DF_PRICES_C2018_ALL", "DF_QNA_BY_ACTIVITY_EMPDC", "DF_LFS_INDIC"]
+    for ajans, kod, surum, ad in [s for s in secilen if s[1].split("@")[-1] in HEDEF]:
         yaz(f"\n--- OECD {kod}: {ad} (Türkiye, son gözlem) ---")
-        r, hata = al(OECD + f"data/{ajans},{kod},{surum}/TUR..........", params={"lastNObservations": "1", "format": "csvfile"}, zaman=90)
+        boyut = 11
+        for deneme in range(3):
+            anahtar_ = ".".join(["TUR"] + [""] * (boyut - 1)) if kod.startswith("DSD_STES") is False else "TUR" + "." * (boyut - 1)
+            r, hata = al(OECD + f"data/{ajans},{kod},{surum}/{anahtar_}", params={"lastNObservations": "1", "format": "csvfile"}, zaman=90)
+            if r is not None and r.status_code == 403:
+                m = re.search(r"expecting (\d+) got", r.text)
+                if m and int(m.group(1)) != boyut:
+                    boyut = int(m.group(1))
+                    continue
+            break
         if r is None or r.status_code != 200:
             yaz(f"  alınamadı: {hata or r.status_code} {(r.text[:160] if r is not None else '')}")
             continue
         satirlar = r.text.splitlines()
         yaz(f"  {len(satirlar) - 1} satır; başlık: {satirlar[0][:300] if satirlar else ''}")
-        for s in satirlar[1:6]:
+        for s in satirlar[1:40]:
             yaz("  " + s[:300])
 
 
