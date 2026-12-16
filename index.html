@@ -266,12 +266,45 @@ function copy(){const t=q('tbl').querySelector('table');if(!t)return;const txt=[
   const done=()=>{q('copy').textContent='Kopyalandı';setTimeout(()=>q('copy').textContent='Tabloyu kopyala',1500)};
   (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(done).catch(()=>{const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);q('copy').textContent='Seçildi, Ctrl+C ile kopyalayın'})}
 const XLSX_URL='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
-function xlYukle(){return window.XLSX?Promise.resolve():new Promise((ok,hata)=>{const s=document.createElement('script');s.src=XLSX_URL;s.onload=ok;s.onerror=()=>hata(new Error('yüklenemedi'));document.head.appendChild(s)})}
-function xlIndir(wb,ek){
-  const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+const JSZIP_URL='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+const yukleJs=(url,kontrol)=>kontrol()?Promise.resolve():new Promise((ok,hata)=>{const s=document.createElement('script');s.src=url;s.onload=ok;s.onerror=()=>hata(new Error('yüklenemedi'));document.head.appendChild(s)});
+const xlYukle=(zip)=>yukleJs(XLSX_URL,()=>!!window.XLSX).then(()=>zip?yukleJs(JSZIP_URL,()=>!!window.JSZip):0);
+async function xlIndir(wb,ek,grafik){
+  let out=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+  if(grafik)out=await xlGrafikEkle(out,grafik);
   const blob=new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
   const el=document.createElement('a');el.href=URL.createObjectURL(blob);el.download='makro-panel-'+(ek?ek+'-':'')+new Date().toISOString().slice(0,10)+'.xlsx';
   document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(el.href),2000)}
+// Excel'in kendi (düzenlenebilir) grafiğini, 'Grafik' sayfasının verisine bağlı olarak xlsx içine yerleştirir
+function xlChartXml(sp){
+  const L=i=>String.fromCharCode(65+i),N=sp.n+1,x=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const seri=i=>{const c=L(i+1),r=sp.renk[i%6];
+    const bi=sp.bar?`<c:spPr><a:solidFill><a:srgbClr val="${r}"/></a:solidFill></c:spPr><c:invertIfNegative val="0"/>`:`<c:spPr><a:ln w="28575" cap="rnd"><a:solidFill><a:srgbClr val="${r}"/></a:solidFill><a:round/></a:ln></c:spPr><c:marker><c:symbol val="none"/></c:marker>`;
+    return`<c:ser><c:idx val="${i}"/><c:order val="${i}"/><c:tx><c:strRef><c:f>Grafik!$${c}$1</c:f></c:strRef></c:tx>${bi}<c:cat><c:strRef><c:f>Grafik!$A$2:$A$${N}</c:f></c:strRef></c:cat><c:val><c:numRef><c:f>Grafik!$${c}$2:$${c}$${N}</c:f></c:numRef></c:val>${sp.bar?'':'<c:smooth val="0"/>'}</c:ser>`};
+  const grup=(ix,a1,a2)=>sp.bar?`<c:barChart><c:barDir val="col"/><c:grouping val="clustered"/><c:varyColors val="0"/>${ix.map(seri).join('')}<c:gapWidth val="60"/><c:axId val="${a1}"/><c:axId val="${a2}"/></c:barChart>`
+    :`<c:lineChart><c:grouping val="standard"/><c:varyColors val="0"/>${ix.map(seri).join('')}<c:marker val="1"/><c:axId val="${a1}"/><c:axId val="${a2}"/></c:lineChart>`;
+  const bas=t=>t?`<c:title><c:tx><c:rich><a:bodyPr rot="-5400000" vert="horz"/><a:p><a:pPr><a:defRPr sz="900" b="0"/></a:pPr><a:r><a:rPr lang="tr-TR" sz="900" b="0"/><a:t>${x(t)}</a:t></a:r></a:p></c:rich></c:tx><c:overlay val="0"/></c:title>`:'';
+  const atla=Math.max(1,Math.round(sp.n/10));
+  const kat=(id,ca,sil)=>`<c:catAx><c:axId val="${id}"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="${sil}"/><c:axPos val="b"/><c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="low"/><c:crossAx val="${ca}"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/><c:tickLblSkip val="${atla}"/><c:noMultiLvlLbl val="0"/></c:catAx>`;
+  const deg=(id,ca,pos,bsl,grid,cross)=>`<c:valAx><c:axId val="${id}"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="${pos}"/>${grid?'<c:majorGridlines><c:spPr><a:ln w="6350"><a:solidFill><a:srgbClr val="D9D9D9"/></a:solidFill></a:ln></c:spPr></c:majorGridlines>':''}${bas(bsl)}<c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:crossAx val="${ca}"/><c:crosses val="${cross}"/><c:crossBetween val="between"/></c:valAx>`;
+  const sol=sp.ikinci.map((v,i)=>v?-1:i).filter(i=>i>=0),sag=sp.ikinci.map((v,i)=>v?i:-1).filter(i=>i>=0);
+  return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><c:roundedCorners val="0"/><c:chart><c:autoTitleDeleted val="1"/><c:plotArea><c:layout/>${grup(sol,111,112)}${sag.length?grup(sag,113,114):''}${kat(111,112,0)}${deg(112,111,'l',sp.solBaslik,true,'autoZero')}${sag.length?kat(113,114,1)+deg(114,113,'r',sp.sagBaslik,false,'max'):''}</c:plotArea><c:legend><c:legendPos val="b"/><c:overlay val="0"/></c:legend><c:plotVisOnly val="1"/><c:dispBlanksAs val="span"/></c:chart></c:chartSpace>`}
+async function xlGrafikEkle(buf,sp){
+  const z=await JSZip.loadAsync(buf),NS='xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  const yol='xl/worksheets/sheet1.xml';let sh=await z.file(yol).async('string');
+  if(!sh.includes('xmlns:r='))sh=sh.replace('<worksheet ','<worksheet '+NS+' ');
+  sh=sh.replace('</worksheet>','<drawing r:id="rIdGrf"/></worksheet>');z.file(yol,sh);
+  const rYol='xl/worksheets/_rels/sheet1.xml.rels',rel='<Relationship Id="rIdGrf" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing1.xml"/>';
+  const mev=z.file(rYol);
+  z.file(rYol,mev?(await mev.async('string')).replace('</Relationships>',rel+'</Relationships>'):'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+rel+'</Relationships>');
+  const c0=sp.ser+2;
+  z.file('xl/drawings/drawing1.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart"><xdr:twoCellAnchor><xdr:from><xdr:col>'+c0+'</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>0</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:to><xdr:col>'+(c0+14)+'</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>28</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to><xdr:graphicFrame macro=""><xdr:nvGraphicFramePr><xdr:cNvPr id="2" name="Grafik"/><xdr:cNvGraphicFramePr/></xdr:nvGraphicFramePr><xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart r:id="rId1"/></a:graphicData></a:graphic></xdr:graphicFrame><xdr:clientData/></xdr:twoCellAnchor></xdr:wsDr>');
+  z.file('xl/drawings/_rels/drawing1.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart" Target="../charts/chart1.xml"/></Relationships>');
+  z.file('xl/charts/chart1.xml',xlChartXml(sp));
+  let ct=await z.file('[Content_Types].xml').async('string');
+  ct=ct.replace('</Types>','<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/><Override PartName="/xl/charts/chart1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawingml.chart+xml"/></Types>');
+  z.file('[Content_Types].xml',ct);
+  return z.generateAsync({type:'uint8array'})}
 async function xlSekme(){
   const v=VIEWS.find(x=>x.k===st.view),ser=S.filter(s=>inView(v,s));const b=q('xlt');
   if(!ser.length){q('selnote').textContent='Bu sekmede aktarılacak gösterge yok.';return}
@@ -290,7 +323,7 @@ async function xlSekme(){
     }
     const w2=XLSX.utils.aoa_to_sheet(bilgi);w2['!cols']=[{wch:60},{wch:16},{wch:11},{wch:11},{wch:34},{wch:28},{wch:11}];
     XLSX.utils.book_append_sheet(wb,w2,'Göstergeler');
-    xlIndir(wb,v.k);b.textContent='İndirildi';
+    await xlIndir(wb,v.k);b.textContent='İndirildi';
   }catch(e){q('selnote').textContent='Excel dosyası oluşturulamadı. Excel kütüphanesi (cdnjs.cloudflare.com) yüklenemediyse ağ erişimini kontrol edin.';b.textContent='Tüm sekmeyi aktar'}
   setTimeout(()=>{b.disabled=false;b.textContent='Tüm sekmeyi aktar'},1800)}
 async function xlAktar(){
@@ -298,7 +331,7 @@ async function xlAktar(){
   if(!ser.length){q('selnote').textContent='Önce soldan en az bir gösterge seçin.';return}
   b.disabled=true;b.textContent='Hazırlanıyor…';
   try{
-    await xlYukle();
+    let zipOk=true;try{await xlYukle(true)}catch(e){zipOk=false;await xlYukle(false)}
     const labels=[...new Set(ser.flatMap(s=>s.p.map(x=>x[0])))].sort();
     const a=Math.max(labels.indexOf(q('from').value),0),z=labels.indexOf(q('to').value),L=labels.slice(a,(z<0?labels.length-1:z)+1).reverse();
     const adlar=ser.map((s,i)=>s.n+(ser.some((t,j)=>j!==i&&t.n===s.n)?' ('+s.src+')':''));
@@ -306,9 +339,19 @@ async function xlAktar(){
     const bilgi=[['Gösterge','Birim','Sıklık','Kaynak','Grup','Son dönem'],...ser.map(s=>[s.full,s.u,s.f,s.src,gname(s.g),fmtL(s.last)])];
     const wb=XLSX.utils.book_new(),w1=XLSX.utils.aoa_to_sheet(tablo),w2=XLSX.utils.aoa_to_sheet(bilgi);
     w1['!cols']=[{wch:12},...ser.map(()=>({wch:26}))];w2['!cols']=[{wch:60},{wch:16},{wch:11},{wch:34},{wch:28},{wch:11}];
-    XLSX.utils.book_append_sheet(wb,w1,'Tablo');XLSX.utils.book_append_sheet(wb,w2,'Göstergeler');
-    xlIndir(wb,'');
+    // Grafik sayfası: panelde çizilen aralık ve ölçekle, eski dönemden yeniye sıralı veri + Excel grafiği
+    const asc=labels.slice(a,(z<0?labels.length-1:z)+1),birimler=[...new Set(ser.map(s=>s.u))],ort=st.idx||birimler.length>2;
+    const bar=st.type==='bar'||(st.type==='auto'&&ser.every(s=>s.f==='Yıllık'||s.f==='Çeyreklik'));
+    const gv=ser.map(s=>{let base=null;return asc.map(k=>{let v=s.m.get(k);if(v===undefined)return null;if(ort){if(base===null){if(v===0)return null;base=v}v=v/base*100}return v})});
+    const gad=adlar.map(t=>t+(ort?' (başlangıç=100)':''));
+    const wg=XLSX.utils.aoa_to_sheet([['Dönem',...gad],...asc.map((k,r)=>[fmtL(k),...gv.map(c=>c[r])])]);
+    wg['!cols']=[{wch:12},...ser.map(()=>({wch:24}))];
+    const grafik=zipOk?{n:asc.length,ser:ser.length,bar,renk:COL().map(c=>c.replace('#','').toUpperCase()),
+      ikinci:ser.map(s=>!ort&&birimler.length>1&&birimler.indexOf(s.u)===1),solBaslik:ort?'Başlangıç = 100':birimler[0],sagBaslik:birimler[1]||''}:null;
+    XLSX.utils.book_append_sheet(wb,wg,'Grafik');XLSX.utils.book_append_sheet(wb,w1,'Tablo');XLSX.utils.book_append_sheet(wb,w2,'Göstergeler');
+    await xlIndir(wb,'',grafik);
     b.textContent='İndirildi';
+    if(!zipOk)q('selnote').textContent='Grafik eklenemedi (cdnjs.cloudflare.com\'daki Excel bileşeni yüklenemedi), tablo indirildi.';
   }catch(e){q('selnote').textContent='Excel dosyası oluşturulamadı. Excel kütüphanesi (cdnjs.cloudflare.com) yüklenemediyse ağ erişimini kontrol edin.';b.textContent='Seçilileri Excel\'e aktar'}
   setTimeout(()=>{b.disabled=false;b.textContent='Seçilileri Excel\'e aktar'},1800)}
 const LOADED={};
