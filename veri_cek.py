@@ -1136,6 +1136,157 @@ def tuik_modulu(args):
     return tum
 
 
+# ---------------------------------------------------------------- Eurostat (AB ve G20 kıyas serileri, anahtarsız)
+EUROSTAT_TABAN = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
+EUROSTAT_ULKE = {"TR": "Türkiye", "DE": "Almanya", "FR": "Fransa", "IT": "İtalya", "ES": "İspanya", "PL": "Polonya",
+                 "HU": "Macaristan", "RO": "Romanya", "EU27_2020": "AB 27", "EA21": "Avro bölgesi", "US": "ABD", "CN": "Çin",
+                 "IN": "Hindistan", "BR": "Brezilya", "MX": "Meksika", "ZA": "Güney Afrika", "ID": "Endonezya", "KR": "Güney Kore"}
+_AB = ["TR", "DE", "FR", "IT", "ES", "PL", "HU", "RO", "EU27_2020", "EA21"]
+_G20 = ["US", "CN", "IN", "BR", "MX", "ZA", "ID", "KR"]
+_TUM = list(EUROSTAT_ULKE)
+_GUVEN = {"BS-ICI-BAL": ("Sanayi güven göstergesi", "Puan"), "BS-SCI-BAL": ("Hizmet güven göstergesi", "Puan"),
+          "BS-RCI-BAL": ("Perakende güven göstergesi", "Puan"), "BS-CCI-BAL": ("İnşaat güven göstergesi", "Puan"),
+          "BS-CSMCI-BAL": ("Tüketici güven göstergesi", "Puan"), "BS-ESI-I": ("Ekonomik duyarlılık endeksi", "Endeks")}
+# etiket, veri seti, süzgeç, ülkeler, konu, birim, kaynak notu, [ayırıcı boyut ve kod->(konu, birim)]
+EUROSTAT_SERILER = [
+    dict(e="tufe", kod="prc_hicp_minr", f={"unit": ["RCH_A"], "coicop18": ["TOTAL"]}, geo=_AB,
+         konu="Enflasyon (TÜFE) yıllık değişim, aylık, Eurostat", u="%", src="Eurostat HICP (uyumlaştırılmış TÜFE)"),
+    dict(e="tufeg20", kod="prc_ipc_g20", f={"unit": ["RCH_A"]}, geo=_G20,
+         konu="Enflasyon (TÜFE) yıllık değişim, aylık, Eurostat", u="%", src="Eurostat G20 TÜFE (ulusal TÜFE)"),
+    dict(e="issiz", kod="une_rt_m", f={"s_adj": ["SA"], "unit": ["PC_ACT"], "age": ["TOTAL"], "sex": ["T"]}, geo=_TUM,
+         konu="İşsizlik oranı, aylık, MA, Eurostat", u="%", src="Eurostat işgücü anketi"),
+    dict(e="issizg", kod="une_rt_m", f={"s_adj": ["SA"], "unit": ["PC_ACT"], "age": ["Y_LT25"], "sex": ["T"]}, geo=_TUM,
+         konu="Genç işsizlik oranı (25 yaş altı), aylık, MA, Eurostat", u="%", src="Eurostat işgücü anketi"),
+    dict(e="issizk", kod="une_rt_m", f={"s_adj": ["SA"], "unit": ["PC_ACT"], "age": ["TOTAL"], "sex": ["F"]}, geo=_TUM,
+         konu="İşsizlik oranı kadın, aylık, MA, Eurostat", u="%", src="Eurostat işgücü anketi"),
+    dict(e="issize", kod="une_rt_m", f={"s_adj": ["SA"], "unit": ["PC_ACT"], "age": ["TOTAL"], "sex": ["M"]}, geo=_TUM,
+         konu="İşsizlik oranı erkek, aylık, MA, Eurostat", u="%", src="Eurostat işgücü anketi"),
+    dict(e="guven", kod="ei_bssi_m_r2", f={"s_adj": ["SA"]}, geo=_AB, ayir=("indic", _GUVEN),
+         konu="Güven", u="Puan", src="Avrupa Komisyonu iş ve tüketici anketleri (Eurostat)"),
+    dict(e="sanayi", kod="sts_inpr_m", f={"nace_r2": ["B-D"], "s_adj": ["SCA"], "unit": ["I21"]}, geo=_AB,
+         konu="Sanayi üretim endeksi 2021=100, MA, Eurostat", u="Endeks", src="Eurostat kısa dönemli iş istatistikleri"),
+    dict(e="sanayiy", kod="sts_inpr_m", f={"nace_r2": ["B-D"], "s_adj": ["CA"], "unit": ["PCH_SM"]}, geo=_AB,
+         konu="Sanayi üretimi yıllık değişim, takvim etkisinden arındırılmış, Eurostat", u="%", src="Eurostat kısa dönemli iş istatistikleri"),
+    dict(e="sanayia", kod="sts_inpr_m", f={"nace_r2": ["B-D"], "s_adj": ["SCA"], "unit": ["PCH_PRE"]}, geo=_AB,
+         konu="Sanayi üretimi aylık değişim, MA, Eurostat", u="%", src="Eurostat kısa dönemli iş istatistikleri"),
+    dict(e="gsyhc", kod="namq_10_gdp", f={"na_item": ["B1GQ"], "s_adj": ["SCA"], "unit": ["CLV_PCH_PRE"]}, geo=_AB,
+         konu="Büyüme (GSYH) çeyreklik değişim, MA, Eurostat", u="%", src="Eurostat çeyreklik milli hesaplar"),
+    dict(e="gsyhy", kod="namq_10_gdp", f={"na_item": ["B1GQ"], "s_adj": ["SCA"], "unit": ["CLV_PCH_SM"]}, geo=_AB,
+         konu="Büyüme (GSYH) yıllık değişim, MA, Eurostat", u="%", src="Eurostat çeyreklik milli hesaplar"),
+    dict(e="atil", kod="lfsi_sla_q", f={"wstatus": ["SLACK"], "unit": ["PC_ELF"], "age": ["Y15-74"], "s_adj": ["SA"], "sex": ["T"]}, geo=_AB,
+         konu="Atıl işgücü oranı, çeyreklik, MA, Eurostat", u="%", src="Eurostat işgücü anketi"),
+    dict(e="atilk", kod="lfsi_sla_q", f={"wstatus": ["SLACK"], "unit": ["PC_ELF"], "age": ["Y15-74"], "s_adj": ["SA"], "sex": ["F"]}, geo=_AB,
+         konu="Atıl işgücü oranı kadın, çeyreklik, MA, Eurostat", u="%", src="Eurostat işgücü anketi"),
+    dict(e="atile", kod="lfsi_sla_q", f={"wstatus": ["SLACK"], "unit": ["PC_ELF"], "age": ["Y15-74"], "s_adj": ["SA"], "sex": ["M"]}, geo=_AB,
+         konu="Atıl işgücü oranı erkek, çeyreklik, MA, Eurostat", u="%", src="Eurostat işgücü anketi"),
+]
+
+
+def eurostat_gozlemler(js):
+    """JSON-stat 2.0 yanıtından (boyut kodları sözlüğü, dönem, değer) gözlemlerini çıkarır."""
+    ids, boyut = js.get("id", []), js.get("size", [])
+    kodlar = []
+    for i in ids:
+        idx = js["dimension"][i]["category"]["index"]
+        if isinstance(idx, list):
+            idx = {k: n for n, k in enumerate(idx)}
+        kodlar.append(sorted(idx, key=lambda k: idx[k]))
+    adim, say = [], 1
+    for n in reversed(boyut):
+        adim.insert(0, say)
+        say *= n
+    deger = js.get("value", {})
+    if isinstance(deger, list):
+        deger = {str(i): v for i, v in enumerate(deger) if v is not None}
+    for anahtar, v in deger.items():
+        if v is None:
+            continue
+        k, d = int(anahtar), {}
+        for i, a, n, kd in zip(ids, adim, boyut, kodlar):
+            d[i] = kd[(k // a) % n]
+        yield d, d.get("time"), v
+
+
+def eurostat_serileri(spec, js):
+    cikti = {}
+    for d, donem, v in eurostat_gozlemler(js):
+        geo = d.get("geo")
+        if geo not in EUROSTAT_ULKE:
+            continue
+        dn, fr = _tuik_donem(donem or "")
+        if not dn:
+            continue
+        konu, birim, ek = spec["konu"], spec["u"], ""
+        if spec.get("ayir"):
+            kod = d.get(spec["ayir"][0])
+            if kod not in spec["ayir"][1]:
+                continue
+            konu, birim = spec["ayir"][1][kod]
+            konu += ", aylık, MA, Eurostat"
+            ek = "-" + kod.lower()
+        sid = f"eu-{spec['e']}-{geo.lower()}{ek}"
+        e = cikti.setdefault(sid, dict(id=sid, g=f"Uluslararası › {konu}", n=f"{EUROSTAT_ULKE[geo]} · {konu}", u=birim,
+                                       f=fr, src=spec["src"], p={}))
+        e["p"][dn] = round(float(v), 3)
+    sonuc = []
+    for e in cikti.values():
+        e["p"] = sorted([k, x] for k, x in e["p"].items())
+        sonuc.append(e)
+    return sonuc
+
+
+def eurostat_modulu(args=None):
+    """Eurostat'tan AB ülkeleri, Türkiye ve G20 için aylık ve çeyreklik kıyas serileri. Anahtar gerekmez.
+    Bir çağrı başarısız olursa önceki başarılı seriler korunur."""
+    import requests
+    onceki = {}
+    try:
+        for s in json.loads((OUT.parent / "uluslararasi.json").read_text(encoding="utf-8"))["seriler"]:
+            if s["id"].startswith("eu-"):
+                onceki[s["id"]] = s
+    except (OSError, ValueError, KeyError):
+        pass
+    oturum = requests.Session()
+    oturum.headers["User-Agent"] = "makro-panel (kamu verisi okuma)"
+    bitis, tum, hata = time.time() + 480, [], []
+    for spec in EUROSTAT_SERILER:
+        params = [("format", "JSON"), ("lang", "EN"), ("sinceTimePeriod", "2015")]
+        params += [(b, k) for b, kodlar in spec["f"].items() for k in kodlar] + [("geo", g) for g in spec["geo"]]
+        js, son = None, ""
+        for deneme in range(2):
+            kalan = bitis - time.time()
+            if kalan < 10:
+                son = "süre doldu"
+                break
+            try:
+                r = oturum.get(EUROSTAT_TABAN + spec["kod"], params=params, timeout=min(60, kalan))
+                if r.status_code == 200:
+                    js = r.json()
+                    break
+                son = f"HTTP {r.status_code}"
+                if r.status_code < 500:
+                    break
+            except Exception as ex:
+                son = type(ex).__name__
+            time.sleep(3)
+        seri = []
+        if js is not None:
+            try:
+                seri = eurostat_serileri(spec, js)
+            except Exception as ex:
+                son = f"ayrıştırma: {type(ex).__name__}"
+        if seri:
+            tum += seri
+        else:
+            hata.append(f"{spec['e']} ({spec['kod']}): {son or 'seri çıkmadı'}")
+            tum += [s for i, s in onceki.items() if i.startswith(f"eu-{spec['e']}-")]
+    print(f"Eurostat: {len(EUROSTAT_SERILER)} sorgu, {len(tum)} seri, {len(hata)} hata")
+    for h in hata:
+        print("  hata:", h)
+    return tum
+
+
+
 IMF_DIR = Path("imf")
 IMF_GOSTERGE = {
     "NGDP_RPCH": ("Büyüme, IMF WEO (tahminli)", "%"),
@@ -1245,6 +1396,10 @@ def uluslararasi_modulu(args=None):
         cikti += imf_weo_modulu()
     except Exception as ex:
         print("IMF WEO dosyası okunamadı:", ex)
+    try:
+        cikti += eurostat_modulu(args)
+    except Exception as ex:
+        print("Eurostat modülü atlandı:", type(ex).__name__, str(ex)[:100])
     print(f"Uluslararası: {len(ULKE_GOSTERGE)} gösterge x {len(ULKELER)} ülke, {len(cikti)} seri, {len(hata)} hata")
     for h in hata:
         print("  hata:", h)
