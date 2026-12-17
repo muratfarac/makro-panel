@@ -64,7 +64,7 @@ def al(url):
     if kalan < 5:
         return None, "süre doldu"
     try:
-        r = requests.get(url, timeout=min(40, kalan), headers={"User-Agent": "makro-panel-kesif/1.0 (kamu verisi araştırması)"})
+        r = requests.get(url, timeout=min(40, kalan), headers={"User-Agent": "makro-panel-kesif/1.0 (kamu verisi arastirmasi)"})
         return r, ""
     except requests.exceptions.RequestException as ex:
         return None, type(ex).__name__
