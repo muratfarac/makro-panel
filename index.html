@@ -30,7 +30,7 @@ header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-con
 h1{font-size:22px;font-weight:600;margin:0;letter-spacing:-.01em}
 .meta{color:var(--mute);font-size:12.5px}
 .badge{display:inline-block;border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);border-radius:4px;padding:1px 7px;font-size:11.5px;font-weight:500;margin-left:8px;vertical-align:2px}
-nav{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:18px;min-width:0}
+nav{display:flex;flex-wrap:wrap;gap:0 2px;border-bottom:1px solid var(--line);margin-bottom:18px;min-width:0}
 nav button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);font:500 13.5px var(--font);padding:9px 14px;cursor:pointer;white-space:nowrap}
 nav button:hover{color:var(--fg)}
 nav button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
@@ -136,7 +136,9 @@ const KPI0=[
  ['TÜFE, yıllık',find(0,'Tüketici Fiyat Endeksi (TÜFE) yıllık')],['İşsizlik oranı (MA)',find(0,'İşsizlik oranı','Aylık')],
  ['Büyüme, yıllık',find(0,'Büyüme Oranı')],['Cari işlemler dengesi, yıllıklandırılmış',find(0,'Cari işlemler dengesi (Yıllıklandırılmış)')],
  ['Dış ticaret dengesi, yıllıklandırılmış',find(0,'Dış ticaret dengesi (Yıllıklandırılmış)')],['TCMB resmi rezerv varlıkları',find(0,'Resmi rezerv')],
- ['Kapasite kullanım oranı (MA)',find(0,'İmalat sanayi kapasite kullanım oranı · MA')],['Tüketici güven endeksi',find(0,'Tüketici Güven')]];
+ ['Kapasite kullanım oranı (MA)',find(0,'İmalat sanayi kapasite kullanım oranı · MA')],['Tüketici güven endeksi',find(0,'Tüketici Güven')],
+ ['İhracat, aylık',find(0,'İhracat (Aylık)')],['Bütçe dengesi, aylık',find(0,'Bütçe Dengesi')],
+ ['Krediler, haftalık',find(0,'Krediler','Haftalık')],['Kapanan şirket sayısı, aylık',find('Ticaret Bakanlığı › Şirketler (MERSİS)','Kapanan: Toplam')]];
 const kpiKey=id=>S[id].full+'|'+S[id].f;
 const KPI_DEF=KPI0.filter(x=>x[1]!==null).map(x=>({t:x[0],k:kpiKey(x[1])}));
 let kpiList=(()=>{try{const j=JSON.parse(localStorage.getItem('kpi-v1'));if(Array.isArray(j)&&j.every(x=>x&&typeof x.t==='string'&&typeof x.k==='string'))return j}catch(e){}return KPI_DEF.map(x=>({...x}))})();
@@ -182,7 +184,7 @@ function kpiHtml(){
   const idx=new Map(S.map(s=>[kpiKey(s.id),s.id]));
   const cards=kpiList.map((x,i)=>{const id=idx.get(x.k);if(id===undefined)return'';const c=kpiCard([x.t,id]);if(!kpiEdit)return c;
     return`<div class="cardw">${c}<div class="acts">${i>0?`<button data-a="l" data-i="${i}" title="Sola taşı" aria-label="Sola taşı">‹</button>`:''}${i<kpiList.length-1?`<button data-a="r" data-i="${i}" title="Sağa taşı" aria-label="Sağa taşı">›</button>`:''}<button data-a="c" data-i="${i}">Değiştir</button><button data-a="x" data-i="${i}" title="Kaldır" aria-label="Kartı kaldır">✕</button></div></div>`}).join('');
-  return cards+(kpiEdit&&kpiList.length<12?'<button class="card addc" data-a="add">+ Kart ekle</button>':'')}
+  return cards+(kpiEdit&&kpiList.length<24?'<button class="card addc" data-a="add">+ Kart ekle</button>':'')}
 function kpiPicker(){
   const old=document.getElementById('pick');if(old)old.remove();if(kpiPick===null)return;
   const el=document.createElement('div');el.id='pick';el.className='pick';
