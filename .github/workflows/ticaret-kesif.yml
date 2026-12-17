@@ -9,7 +9,7 @@ permissions:
 jobs:
   kesif:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
         with:

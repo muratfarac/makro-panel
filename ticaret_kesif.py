@@ -1,7 +1,7 @@
 """Ticaret Bakanlığı istatistik sayfalarını gezip hangi verinin hangi biçimde (Excel, PDF, tablo, API) sunulduğunu çıkarır.
 Çıktı: data/ticaret_kesif.txt (okunur özet) ve data/ticaret_dosyalar.csv (bulunan tüm veri dosyaları).
 Sadece okur, panel verisine dokunmaz. Tarayıcı taklidi yapmaz; site engellerse bunu raporlar."""
-import csv, re, sys, time
+import csv, json, re, sys, time
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlparse, unquote
 import requests
@@ -17,8 +17,8 @@ BASLANGIC = [
 ]
 DOSYA = re.compile(r"\.(xlsx?|csv|zip|json|xml|pdf|docx?|pptx?)(\?|$)", re.I)
 IPUCU = re.compile(r"powerbi|tableau|/api/|\.json|datatables|highcharts|chart\.js|iframe", re.I)
-BITIS = time.time() + 1800
-MAKS_SAYFA, MAKS_DERINLIK = 600, 5
+BITIS = time.time() + 3300
+MAKS_SAYFA, MAKS_DERINLIK = 900, 6
 HATALAR = []
 CIKTI, DOSYALAR = [], {}
 
@@ -86,26 +86,69 @@ def ilgili(url):
                                 "sirket", "mersis", "oda-ve-borsa", "anket", "ticaret-sicil", "sektorel", "dis-ticaret"))
 
 
+DURUM = "data/ticaret_durum.json"
+SATIR = re.compile(r"^\[(\d)\] (\S+?)(?: \| .*|: .*)$")
+
+
+def durum_yukle():
+    """Önceki çalıştırmadan kalan durumu okur; yoksa eski rapor ve csv'den kurar."""
+    goruldu, sira, hatali = {}, [], []
+    try:
+        d = json.load(open(DURUM, encoding="utf-8"))
+        goruldu = {k: tuple(v) for k, v in d["goruldu"].items()}
+        sira = [tuple(x) for x in d["sira"]]
+        hatali = [tuple(x) for x in d.get("hatali", [])]
+    except (OSError, ValueError, KeyError):
+        try:
+            satirlar = open("data/ticaret_kesif.txt", encoding="utf-8").read().splitlines()
+        except OSError:
+            satirlar = []
+        bolum = ""
+        for l in satirlar:
+            if l.startswith("===") or re.match(r"^\d+ sayfa gezildi", l):
+                bolum = l
+                continue
+            m = SATIR.match(l)
+            if m:
+                dd, k = int(m.group(1)), m.group(2)
+                if "alınamadı (süre doldu)" in l:
+                    hatali.append((k, dd))
+                else:
+                    goruldu[k] = (dd, l)
+            elif "GEZİLMEYEN" in bolum and l.startswith("  http") and " | " not in l and not DOSYA.search(l):
+                hatali.append((l.strip(), 2))
+    try:
+        for r in csv.DictReader(open("data/ticaret_dosyalar.csv", encoding="utf-8")):
+            DOSYALAR[r["url"]] = (r["bağlantı_metni"], r["bulunduğu_sayfa"])
+    except OSError:
+        pass
+    return goruldu, sira, hatali
+
+
 def main():
-    sira = [(urljoin(TABAN, u), 0) for u in BASLANGIC]
-    goruldu, say = set(), 0
-    yaz("=== Ticaret Bakanlığı tarama ===")
+    goruldu, sira, hatali = durum_yukle()
+    if not goruldu and not sira and not hatali:
+        sira = [(urljoin(TABAN, u), 0) for u in BASLANGIC]
+    sira = [(u, d) for u, d in hatali if u not in goruldu] + sira
+    yaz(f"Başlangıç: {len(goruldu)} sayfa daha önce gezilmişti, kuyrukta {len(sira)} sayfa var.")
+    say = 0
+    hatalar = {}
     while sira and say < MAKS_SAYFA and time.time() < BITIS:
         url, d = sira.pop(0)
         k = url.split("#")[0]
-        if k in goruldu:
+        if k in goruldu or k in hatalar:
             continue
-        goruldu.add(k)
         r, hata = al(k)
         say += 1
         if r is None:
-            yaz(f"[{d}] {k}: alınamadı ({hata})")
-            HATALAR.append((k, hata))
+            if hata == "süre doldu":
+                sira.insert(0, (k, d))
+                break
+            hatalar[k] = (d, f"alınamadı ({hata})")
             continue
         tur = r.headers.get("Content-Type", "")
         if r.status_code != 200 or "html" not in tur:
-            HATALAR.append((k, f"HTTP {r.status_code} {tur[:30]}"))
-            yaz(f"[{d}] {k}: HTTP {r.status_code} {tur[:40]}" + (f" {r.text[:100]!r}" if r.status_code != 200 else ""))
+            hatalar[k] = (d, f"HTTP {r.status_code} {tur[:30]}")
             continue
         p = Ayikla()
         p.feed(r.text)
@@ -118,21 +161,23 @@ def main():
                 dosyalar.append(tam)
             elif d < MAKS_DERINLIK and ilgili(tam):
                 sira.append((tam, d + 1))
-        yaz(f"[{d}] {k} | {p.baslik.strip()[:70]} | tablo:{p.tablo} dosya:{len(dosyalar)}" + (f" ipucu:{sorted(p.ipuclari)[:3]}" if p.ipuclari else ""))
-    kalan = []
-    gor = set(goruldu)
+        goruldu[k] = (d, f"[{d}] {k} | {p.baslik.strip()[:70]} | tablo:{p.tablo} dosya:{len(dosyalar)}" + (f" ipucu:{sorted(p.ipuclari)[:3]}" if p.ipuclari else ""))
+    kalan, gor = [], set(goruldu) | set(hatalar)
     for u, d in sira:
         k = u.split("#")[0]
         if k not in gor:
             gor.add(k)
-            kalan.append(k)
-    yaz(f"\n=== ULAŞILAMAYAN SAYFALAR ({len(HATALAR)}) ===")
-    for k, h in HATALAR:
+            kalan.append((k, d))
+    yaz("=== Ticaret Bakanlığı tarama ===")
+    for k, (d, l) in goruldu.items():
+        yaz(l)
+    yaz(f"\n=== ULAŞILAMAYAN SAYFALAR ({len(hatalar)}) ===")
+    for k, (d, h) in hatalar.items():
         yaz(f"  {k} -> {h}")
     yaz(f"\n=== SINIR/SÜRE YÜZÜNDEN GEZİLMEYEN SAYFALAR ({len(kalan)}) ===")
-    for k in kalan[:150]:
+    for k, d in kalan[:200]:
         yaz(f"  {k}")
-    yaz(f"\n{say} sayfa gezildi, {len(DOSYALAR)} dosya bağlantısı bulundu.")
+    yaz(f"\n{len(goruldu)} sayfa gezildi (bu çalıştırmada {say}), {len(DOSYALAR)} dosya bağlantısı bulundu.")
     uz = {}
     for u in DOSYALAR:
         m = DOSYA.search(u)
@@ -146,6 +191,8 @@ def main():
         for u, (m, kaynak) in sorted(DOSYALAR.items()):
             w.writerow([u, m, kaynak])
     open("data/ticaret_kesif.txt", "w", encoding="utf-8").write("\n".join(CIKTI))
+    json.dump({"goruldu": goruldu, "sira": [[k, d] for k, d in kalan], "hatali": [[k, d] for k, (d, h) in hatalar.items() if "süre" in h or "Timeout" in h or "HTTP 5" in h]},
+              open(DURUM, "w", encoding="utf-8"), ensure_ascii=False)
 
 
 main()
