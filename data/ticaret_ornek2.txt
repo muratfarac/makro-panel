@@ -1,0 +1,697 @@
+Tüketici 'Tüm Veriler' klasörleri: ['2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025']
+
+=== EXCEL ===
+6 dosya seçildi
+
+* https://tuketici.ticaret.gov.tr/data/5d3ff68b13b8762a64e9023a/Tüm Veriler-2024/1-REKLAM DOSYA BİLGİ 2024.xlsx
+    sayfa: REKLAM DOSYA SAYI   (11x3)
+       | REKLAM KURULU DOSYA SAYILARI | 
+       | Değer: Adet | 
+       | KATEGORİLER | DOSYA SAYILARI
+       | Reklam Kurulu'nca Karara Bağ | 22299
+       | Reklam Kurulu'na Sevkedilmey | 17652
+       | Tedbiren Durdurma Uygulanan  | 4
+       | Reklam Kurulu Gündemine Alın | 1917
+       | Reklam Kurulu Gündemine Alın | 212
+       | Reklam Kurulu Gündemine Alın | 1705
+
+* https://tuketici.ticaret.gov.tr/data/5d3ff68b13b8762a64e9023a/Tüm Veriler-2024/10-THH KONULARA GÖRE ŞİKAYET VERİ 2024.xlsx
+    sayfa: THH KONU ŞİKAYET (25x3)
+       | TÜKETİCİ HAKEM HEYETLERİNE U | 
+       | ŞİKAYET TÜRÜ | BAŞVURU SAYISI
+       | Abonelik Sözleşmeleri | 30052
+       | Ayıplı Hizmet | 208840
+       | Ayıplı Mal | 303219
+       | Devre Tatil ve Uzun Süreli T | 1468
+       | Finansal Hizmetlere İlişkin  | 10364
+       | Fiyat Etiketi | 1475
+       | Garanti Belgesi | 7347
+
+* https://tuketici.ticaret.gov.tr/data/5d3ff68b13b8762a64e9023a/Tüm Veriler-2024/4-TİCARET İL MÜDÜRLÜKLERİ 6502 DENETİM 2024.xlsx
+    sayfa: GENEL TOPLAM (26x23)
+       | 2024 YILINDA 6502 SAYILI KAN |  |  |  |  |  | 
+       | 6502 sayılı Kanun Madde Hükü | 6502 sayılı Kanun Madde Başl | Denetl. Firma Sayısı  (Adet) | Denetl. Ürün Sayısı   (Adet) | Aykırı Firma Sayısı   (Adet) | Aykırı Ürün Sayısı   (Adet) | Uygul. İdari Para Cezası Mik
+       | 4 | Temel İlkeler | 20 | 101 | 19 | 55 | 30526
+       | 6 | Satıştan Kaçınma | 80 | 153 | 51 | 71 | 120745
+       | 8 ve 13 | Ayııplı Mal - Ayıplı Hizmet | 128 | 620 | 156 | 365 | 320957
+       | 17 | Taksitle Satış Sözleşmeleri | 26 | 43 | 16 | 20 | 32083
+       | 47 | İşyeri Dışında Kurulan Sözle | 40 | 919 | 12 | 14 | 1731146.2
+       | 48 | Mesafeli Sözleşmeler | 428 | 1302 | 279 | 874 | 1292882
+       | 52 | Abonelik Sözleşmeleri | 8 | 15 | 0 | 0 | 0
+
+* https://tuketici.ticaret.gov.tr/data/5d3ff68b13b8762a64e9023a/Tüm Veriler-2024/5-BELGELENDİRME 2024.xlsx
+    sayfa: BELGELENDİRME-SAT SON ONAY BEL (9x19)
+       | TÜKETİCİNİN KORUNMASI VE PİY |  |  |  |  |  | 
+       | Değer: Adet |  |  |  |  |  | 
+       | Dönem | 2008 | 2009 | 2010 | 2011 | 2012 | 2013
+       | **Garanti Belgesi |  |  |  |  |  | 
+       | Satış Sonrası Hizmet Yeterli | 5504 | 4439 | 6452 | 4695 | 5168 | 3923
+       | Kaynak: TB |  |  |  |  |  | 
+       | (*) İstatistiki veriler 01 O |  |  |  |  |  | 
+       | ** 6502 sayılı Yasa gereği 2 |  |  |  |  |  | 
+
+* https://tuketici.ticaret.gov.tr/data/5d3ff68b13b8762a64e9023a/Tüm Veriler-2024/6- ALO 175 CEVAPLANAN ÇAĞRI 2024.xlsx
+    sayfa: CEVAPLANAN ÇAĞRI-KONULAR (21x4)
+       | ALO 175 CEVAPLANAN ÇAĞRILARI |  | 
+       | SEKTÖRLER | ORANSAL DAĞILIMI (%) | 
+       | AYIPLI MAL VE HİZMETLER  | 0.4683216460527755 | 
+       | MESAFELİ SATIŞLAR | 0.1834631870667282 | 
+       | TÜKETİCİ HAKEM HEYETİ BAŞVUR | 0.11731380148249308 | 
+       | ABONELİK SÖZLEŞMELERİ | 0.0770640342056339 | 
+       | HAKSIZ ŞARTLAR | 0.055805542144893826 | 
+       | SATIŞ SONRASI HİZMETLER  | 0.054984009452960586 | 
+       | FİNANSAL HİZMETLER  | 0.014075415634193898 | 
+
+* https://ticaret.gov.tr/data/5be95e0d13b8760de40f6ac2/2019 Yılı PGD Raporu Verileri.xlsx
+    sayfa: GİRDİLER (71x12)
+      KURUM | ÜRÜN KATEGORİSİ | DÖNEM | YIL | PGD FAALİYETLERİ İÇİN   KULL | GÖREVLENDİRİLMİŞ/YETKİLENDİR | FİİLEN DENETİM GERÇEKLEŞTİRİ | DENETMEN BAŞINA DÜŞEN   EĞİT
+      AİLE, ÇALIŞMA VE SOSYAL HİZM |  |  |  |  |  |  | 
+      AİLE, ÇALIŞMA VE SOSYAL HİZM | KİŞİSEL KORUYUCU DONANIMLAR | YILLIK | 2019 | 1480250 | 103 | 49 | 3
+      AİLE, ÇALIŞMA VE SOSYAL HİZM | TOPLAM |  |  | 1480250 | 103 | 49 | 3
+      BİLGİ TEKNOLOJİLERİ VE İLETİ |  |  |  |  |  |  | 
+      BİLGİ TEKNOLOJİLERİ VE İLETİ | TELSİZ VE/VEYA TELEKOMÜNİKAS | YILLIK | 2019 | 683404 | 30 | 30 | 1
+      BİLGİ TEKNOLOJİLERİ VE İLETİ | TOPLAM |  |  | 683404 | 30 | 30 | 1
+      ÇEVRE VE ŞEHİRCİLİK BAKANLIĞ |  |  |  |  |  |  | 
+      ÇEVRE VE ŞEHİRCİLİK BAKANLIĞ | HAZIR BETON DIŞINDAKİ  YAPI  | YILLIK | 2019 | 12789874 | 417 | 328 | 4
+      ÇEVRE VE ŞEHİRCİLİK BAKANLIĞ | HAZIR BETON | YILLIK | 2019 | 12789874 | 417 | 328 | 4
+    sayfa: ŞİKAYETLER (47x14)
+      KURUM | ÜRÜN KATEGORİSİ | DÖNEM | YIL | ALINAN TOPLAM   ŞİKAYET/İHBA | ŞİKAYET/İHBAR ÜZERİNE   DENE | ŞİKAYET/İHBAR ÜZERİNE   DENE | ŞİKAYET/İHBAR ÜZERİNE   DENE
+      AİLE, ÇALIŞMA VE SOSYAL HİZM | KİŞİSEL KORUYUCU DONANIMLAR | YILLIK | 2019 | 7 | 7 | 3 | 0
+      BİLGİ TEKNOLOJİLERİ VE İLETİ | TELSİZ VE/VEYA TELEKOMÜNİKAS | YILLIK | 2019 | 2 | 2 | 0 | 0
+      ÇEVRE VE ŞEHİRCİLİK BAKANLIĞ | HAZIR BETON DIŞINDAKİ  YAPI  | YILLIK | 2019 | 59 | 59 | 23 | 6
+      ÇEVRE VE ŞEHİRCİLİK BAKANLIĞ | HAZIR BETON | YILLIK | 2019 | 11 | 11 | 9 | 0
+      ÇEVRE VE ŞEHİRCİLİK BAKANLIĞ | KATI YAKITLAR | YILLIK | 2019 | 1755 | 9084959 | 6172 | 0
+      SAĞLIK BAKANLIĞI | KOZMETİKLER | YILLIK | 2019 | 690 | 310 | 260 | 0
+      SAĞLIK BAKANLIĞI | SAHTE KOZMETİK ÜRÜNLER | YILLIK | 2019 |  |  |  | 
+      SAĞLIK BAKANLIĞI | TIBBİ CİHAZLAR | YILLIK | 2019 | 492 | 2924 | 170 | 9
+      SAĞLIK BAKANLIĞI | BİYOSİDAL ÜRÜNLER (TİP 1 VE  | YILLIK | 2019 | 67 | 79 | 62 | 12
+    sayfa: İNTERNET SATIŞLARI (47x16)
+      KURUM | ÜRÜN KATEGORİSİ | DÖNEM | YIL | İNTERNET SATIŞLARI/   DENETİ | İNTERNET SATIŞLARI/   DENETL | İNTERNET SATIŞLARI/   UYGUN  | İNTERNET SATIŞLARI/   GÜVENS
+      BİLGİ TEKNOLOJİLERİ VE İLETİ | TELSİZ VE/VEYA TELEKOMÜNİKAS | YILLIK | 2019 | 0 | 0 | 0 | 0
+      SANAYİ VE TEKNOLOJİ BAKANLIĞ | HAZIR AMBALAJLAMA | YILLIK | 2019 | null | null | null | null
+      SANAYİ VE TEKNOLOJİ BAKANLIĞ | PETROL VE LPG ÜRÜNLERİ  | YILLIK | 2019 | null | null | null | null
+      ULAŞTIRMA, DENİZCİLİK VE HAB | GEZİ TEKNELERİ | YILLIK | 2019 | 0 | 0 | 0 | 0
+      SANAYİ VE TEKNOLOJİ BAKANLIĞ | YASAL METROLOJİ | YILLIK | 2019 | null | null | null | null
+      TİCARET BAKANLIĞI (TKPGM) | AYAKKABI | YILLIK | 2019 | 0 | 0 | 0 | 0
+      TİCARET BAKANLIĞI (TKPGM) | ÇOCUK KULLANIM VE BAKIM ÜRÜN | YILLIK | 2019 | 0 | 0 | 0 | 0
+      TİCARET BAKANLIĞI (TKPGM) | DETERJANLAR | YILLIK | 2019 | 0 | 0 | 0 | 0
+      TİCARET BAKANLIĞI (TKPGM) | DİĞER TÜKETİCİ ÜRÜNLERİ | YILLIK | 2019 | 0 | 0 | 0 | 0
+    sayfa: KAZA YARALANMA (47x14)
+      KURUM | ÜRÜN KATEGORİSİ | DÖNEM | YIL | KURULUŞA ULAŞAN   KAZA/YARAL | KAZA/YARALANMA ÜZERİNE   DEN | KAZA/YARALANMA ÜZERİNE   DEN | KAZA/YARALANMA ÜZERİNE   DEN
+      AİLE, ÇALIŞMA VE SOSYAL HİZM | KİŞİSEL KORUYUCU DONANIMLAR | YILLIK | 2019 | 0 | 0 | 0 | 0
+      BİLGİ TEKNOLOJİLERİ VE İLETİ | TELSİZ VE/VEYA TELEKOMÜNİKAS | YILLIK | 2019 | 0 | 0 | 0 | 0
+      ÇEVRE VE ŞEHİRCİLİK BAKANLIĞ | HAZIR BETON DIŞINDAKİ  YAPI  | YILLIK | 2019 |  |  |  | 
+      ÇEVRE VE ŞEHİRCİLİK BAKANLIĞ | HAZIR BETON | YILLIK | 2019 |  |  |  | 
+      ÇEVRE VE ŞEHİRCİLİK BAKANLIĞ | KATI YAKITLAR | YILLIK | 2019 | 0 | 0 | 0 | 0
+      SAĞLIK BAKANLIĞI | KOZMETİKLER | YILLIK | 2019 | 98 | 33 | 9 | 3
+      SAĞLIK BAKANLIĞI | SAHTE KOZMETİK ÜRÜNLER | YILLIK | 2019 |  |  |  | 
+      SAĞLIK BAKANLIĞI | TIBBİ CİHAZLAR | YILLIK | 2019 | null | null | null | null
+      SAĞLIK BAKANLIĞI | BİYOSİDAL ÜRÜNLER (TİP 1 VE  | YILLIK | 2019 | 0 | 0 | 0 | 0
+    sayfa: ÇIKTILAR (71x19)
+      KURUM | ÜRÜN KATEGORİSİ | DÖNEM | YIL | TOPLAM DENETİM SAYISI | DENETLENEN TOPLAM ÜRÜN SAYIS | DENETLENEN İTHAL ÜRÜN SAYISI | UYGUN BULUNAN ÜRÜNLER
+      AİLE, ÇALIŞMA VE SOSYAL HİZM |  |  |  |  |  |  | 
+      AİLE, ÇALIŞMA VE SOSYAL HİZM | KİŞİSEL KORUYUCU DONANIMLAR | YILLIK | 2019 | 845 | 845 | 205 | 682
+      AİLE, ÇALIŞMA VE SOSYAL HİZM | TOPLAM |  |  | 845 | 845 | 205 | 682
+      BİLGİ TEKNOLOJİLERİ VE İLETİ |  |  |  |  |  |  | 
+      BİLGİ TEKNOLOJİLERİ VE İLETİ | TELSİZ VE/VEYA TELEKOMÜNİKAS | YILLIK | 2019 | 3240 | 3240 | 2929 | 2522
+      BİLGİ TEKNOLOJİLERİ VE İLETİ | TOPLAM |  |  | 3240 | 3240 | 2929 | 2522
+      ÇEVRE VE ŞEHİRCİLİK BAKANLIĞ |  |  |  |  |  |  | 
+      ÇEVRE VE ŞEHİRCİLİK BAKANLIĞ | HAZIR BETON DIŞINDAKİ  YAPI  | YILLIK | 2019 | 8238 | 8238 | 503 | 4922
+      ÇEVRE VE ŞEHİRCİLİK BAKANLIĞ | HAZIR BETON | YILLIK | 2019 | 9525 | 6335 | 0 | 5628
+    sayfa: ALINAN ÖNLEMLER (475x9)
+      ÜRÜN KATEGORİSİ | ÜRÜN ADI | MENŞE ÜLKE | ÖNLEME KONU OLAN ÜRÜNÜN ARZ  | ÜRÜNÜN ÖNLEM UYGULANAN MİKTA | RİSK KATEGORİLERİ | ALINAN ÖNLEMİN TİPİ? | ÖNLEM KATEGORİLERİ
+      ELEKTRİKLİ EKİPMANLAR |       ŞARJ CİHAZI (CEP TELEF | ÇİN HALK CUMHUR. | null ADET | null ADET | YANIKLAR YANGIN  | ZORUNLU | PİYASAYA ARZI YASAKLANDI 
+      ELEKTRİKLİ EKİPMANLAR |       ELEKTRİKLİ ŞOFBEN | ÇİN HALK CUMHUR. | null ADET | null ADET | ELEKTRİK ŞOKU YANGIN YANIKLA | ZORUNLU | PİYASAYA ARZI YASAKLANDI 
+      KOZMETİKLER | ISLAK MENDİL | TÜRKİYE | null ADET | null ADET | MİKROBİYOLOJİK  | ZORUNLU | KAMUOYUNA DUYRULDU (GAZETE İ
+      ELEKTRİKLİ EKİPMANLAR |       ARMATÜR (AVİZE,GECE LA | ÇİN HALK CUMHUR. | null ADET | 1 ADET | ELEKTRİK ŞOKU  | ZORUNLU | DİĞER PİYASADAN TOPLATILDI P
+      KOZMETİKLER | DİĞER | TÜRKİYE | null ADET | null ADET | MİKROBİYOLOJİK  | ZORUNLU | PİYASADAN TOPLATILDI PİYASAY
+      KOZMETİKLER | PUDRA | TÜRKİYE | null ADET | null ADET | MİKROBİYOLOJİK  | ZORUNLU | PİYASAYA ARZI YASAKLANDI PİY
+      KOZMETİKLER | DİĞER | TÜRKİYE | null ADET | null ADET | MİKROBİYOLOJİK  | ZORUNLU | PİYASADAN TOPLATILDI PİYASAY
+      KOZMETİKLER | FAR | TÜRKİYE | null ADET | null ADET | MİKROBİYOLOJİK  | ZORUNLU | PİYASADAN TOPLATILDI PİYASAY
+      ELEKTRİKLİ EKİPMANLAR |       ELEKTRİKLİ BATTANİYE | TÜRKİYE | null ADET | 1 ADET | ELEKTRİK ŞOKU YANGIN  | ZORUNLU | DİĞER PİYASADAN TOPLATILDI P
+
+=== PDF ===
+12 dosya seçildi
+
+* https://esnafkoop.ticaret.gov.tr/data/670cc06f13b876dc68d93013/2026/Esnaf ve Sanatkârlar Bülteni 2026 Ekim.pdf
+    4 sayfa
+    -- sayfa 1: 98 satır
+      T.C. TİCARET BAKANLIĞI
+      ESNAF VE SANATKÂRLAR VERİ BÜLTENİ
+      EKİM 2026
+      Ülkemiz genelinde 2.973 esnaf ve sanatkârlar odası,
+      her ilde bir, İstanbul ilinde ise iki adet olmak üzere 82
+      birlik, 13 federasyon ve çatı kuruluş olarak Türkiye
+      Esnaf ve Sanatkârları Konfederasyonu faaliyet
+      göstermektedir. Esnaf ve Sanatkâr Bilgi Sistemi
+      (ESBİS) verilerine göre 2.273.949 esnaf ve sanatkâr
+      ile bu esnaf ve sanatkârlara ait 2.578.539 esnaf
+      işletmesi bulunmaktadır. Ülkemiz genelinde esnaf ve
+      sanatkâr sayısının nüfusumuza oranı %2,66’dır.
+      Esnaf ve sanatkâr siciline kayıtlı olarak faaliyet
+      gösteren kadın esnaf ve sanatkâr sayısı, 440.188
+      (%19,4) iken erkek esnaf ve sanatkâr sayısı ise
+      1.833.761 (%80,6)’tür.
+      Şekil-1. Erkek ve Kadın Esnaf Oranı (Ekim 2026)
+      Şekil-2. Yıllara Göre Esnaf ve Sanatkâr Sayısı (2026
+      Yılı Sütunu Ekim Ayı İtibarıyla Güncel Sayıyı
+      Göstermektedir)
+      Ülkemizde en fazla esnaf ve sanatkâr odası bulunan
+      ilk 5 ilimiz Şekil-3’te gösterilmiş olup en fazla esnaf
+      ve sanatkâr odası bulunan ilimiz İstanbul’dur.
+      Şekil-3. En Fazla Esnaf ve Sanatkâr Odası Bulunan İlk 5 İlimiz
+      (Ekim 2026)
+    -- sayfa 2: 112 satır
+      T.C. TİCARET BAKANLIĞI
+      ESNAF VE SANATKÂRLAR VERİ BÜLTENİ
+      EKİM 2026
+      Son 3 yılın Ekim ayında ülke genelinde esnaf ve
+      sanatkârlarca gerçekleştirilen tescil ve terkin sayıları
+      karşılaştırmalı olarak Şekil-8’de gösterilmiştir.
+      Şekil-8. Karşılaştırmalı Tescil-Terkin Sayıları
+      Türkiye genelinde 2026 yılı Ekim ayı itibariyle esnaf
+      ve sanatkarların en çok faaliyet gösterdiği ilk 5 sektör
+      Tablo-1’de gösterilmiştir.
+      Tablo-1 Esnaf ve Sanatkarların En Çok Faaliyet Gösterdiği İlk
+      5 Sektör (2026 Ekim)
+      Sektör Esnaf ve
+      Sanatkâr Sayısı
+      ULAŞTIRMA HİZMETLERİ 576.551
+      GIDA, TARIM 467.854
+      METAL, OTOMOTİV, MAKİNE 262.601
+      KUAFÖR, BERBER, TEMİZLİK, SPOR,
+      KOZMETİK, SAĞLIK 184.281
+      YAPI SANATLARI 178.061
+      Tablo-2 Mutabakat Komitesi Kararları (MKK) (2025 ve 2026
+      Ekim Ayı İtibariyle)
+      Karar
+      Dönemi
+      Karar
+    -- sayfa 3: 147 satır
+      T.C. TİCARET BAKANLIĞI
+      ESNAF VE SANATKÂRLAR VERİ BÜLTENİ
+      EKİM 2026
+      Şekil-11’de görüldüğü üzere, son bir yıl içerisinde
+      (Kasım 2025 – Ekim 2026) ülkemiz genelinde toplam
+      233.876, 2026 yılında ise Ekim ayı sonu itibariyle
+      187.673 adet kredi kullandırımı yapılmış durumdadır.
+      Şekil-11. Aylık Bazda Kullandırım Adedi
+      Şekil-12’de görüldüğü üzere, son bir yıl içerisinde
+      (Kasım 2025 – Ekim 2026) ülkemiz genelinde toplam
+      203,9; 2026 yılında ise Ekim ayı sonu itibariyle 168,1
+      milyar lira tutarında kredi (%50, %60 ve %100 faiz
+      indirimli) kullandırımı yapılmış durumdadır.
+      Şekil-12. Aylık Bazda Kullanım Tutarları (Milyon TL)
+      Tablo-3 2026’da En Çok Kredi Kullandırılan 5 İl (Ekim ayı sonu
+      itibariyle)
+      İL KULLANDIRIM SAYISI KULLANDIRIM TUTARI (TL)
+      İstanbul  15.616     15.033.425.660
+      Ankara  12.061     11.818.939.384
+      İzmir  12.560     11.232.844.380
+      Antalya  9.556     8.341.543.671
+      Bursa  6.853     6.095.221.966
+      Önceki bültenler için tıklayınız.
+      Şekil-13 Kredi Bakiyesinin Sektörel Dağılımı (Milyon TL)
+      (Ekim ayı sonu itibariyle)
+    anahtar sözcüklü satırlar (ilk 15):
+      s1: (%19,4) iken erkek esnaf ve sanatkâr sayısı ise
+      s1: (ESBİS) verilerine göre 2.273.949 esnaf ve sanatkâr
+      s1: Bunun yanı sıra, en fazla esnaf ve sanatkârın
+      s1: ESNAF VE SANATKÂRLAR VERİ BÜLTENİ
+      s1: Esnaf ve Sanatkârları Konfederasyonu faaliyet
+      s1: Esnaf ve sanatkâr siciline kayıtlı olarak faaliyet
+      s1: Türkiye genelinde esnaf ve sanatkârlar, 11 sektörde,
+      s1: birlik, 13 federasyon ve çatı kuruluş olarak Türkiye
+      s1: en fazla esnaf ve sanatkârın mevcut olduğu ilimiz
+      s1: gösteren kadın esnaf ve sanatkâr sayısı, 440.188
+      s1: göstermektedir. Esnaf ve Sanatkâr Bilgi Sistemi
+      s1: ile bu esnaf ve sanatkârlara ait 2.578.539 esnaf
+      s1: ilk 5 ilimiz Şekil-3’te gösterilmiş olup en fazla esnaf
+      s1: işletmesi bulunmaktadır. Ülkemiz genelinde esnaf ve
+      s1: meslek kolları arasından esnaf ve sanatkârlarca en
+
+* https://esnafkoop.ticaret.gov.tr/data/670cc06f13b876dc68d93013/Esnaf ve Sanatkârlar Bülteni 2026 Ocak.pdf
+    4 sayfa
+    -- sayfa 1: 87 satır
+      T.C. TİCARET BAKANLIĞI
+      ESNAF VE SANATKÂRLAR VERİ BÜLTENİ
+      OCAK 2026
+      Ülkemiz genelinde 2.977 esnaf ve sanatkârlar odası,
+      her ilde bir, İstanbul ilinde ise iki adet olmak üzere 82
+      birlik, 13 federasyon ve çatı kuruluş olarak Türkiye
+      Esnaf ve Sanatkârları Konfederasyonu faaliyet
+      göstermektedir. Esnaf ve Sanatkâr Bilgi Sistemi
+      (ESBİS) verilerine göre 2.256.978 esnaf ve sanatkâr
+      ile bu esnaf ve sanatkârlara ait 2.542.099 esnaf
+      işletmesi bulunmaktadır. Ülkemiz genelinde esnaf ve
+      sanatkâr siciline kayıtlı olarak faaliyet gösteren esnaf
+      ve sanatkâr sayısının nüfusumuza oranı %2,65’dir.
+      Esnaf ve sanatkâr siciline kayıtlı olarak faaliyet
+      gösteren kadın esnaf ve sanatkâr sayısı, 434.573
+      (%19,25) iken erkek esnaf ve sanatkâr sayısı ise
+      1.822.405 (%80,75)’tür.
+      Şekil-1. Erkek ve Kadın Esnaf Oranı (Ocak 2026)
+      Şekil-2. Yıllara Göre Esnaf ve Sanatkâr Sayısı (2026
+      Yılı Sütunu Ocak Ayı İtibarıyla Güncel Sayıyı
+      Göstermektedir)
+      Ülkemizde en fazla esnaf ve sanatkâr odası bulunan
+      ilk 5 ilimiz Şekil-3’te gösterilmiş olup en fazla esnaf
+      ve sanatkâr odası bulunan ilimiz İstanbul’dur.
+      Şekil-3. En Fazla Esnaf ve Sanatkâr Odası Bulunan İlk 5 İlimiz
+    -- sayfa 2: 123 satır
+      T.C. TİCARET BAKANLIĞI
+      ESNAF VE SANATKÂRLAR VERİ BÜLTENİ
+      OCAK 2026
+      Şekil-6. Esnaf ve Sanatkârlarca En Fazla Tescil Yapılan İlk 5
+      Meslek Kolu (Ocak 2026)
+      Şekil-7. Esnaf ve Sanatkârlarca En Fazla Terkin Yapılan İlk 5
+      Meslek Kolu (Ocak 2026)
+      Şekil-8. Karşılaştırmalı Tescil-Terkin Sayıları
+      Tablo-1 Mutabakat Komitesi Kararları (MKK) (2025 Ocak-
+      Aralık ve 2026 Tarihi İtibariyle)
+      Karar
+      Dönemi
+      Karar
+      Sayısı
+      Esnaf ve
+      Sanatkâr Odaları
+      Arasındaki Üye
+      Anlaşmazlıkları
+      Hakkında Alınan
+      MKK Sayısı
+      Esnaf ve Tacir
+      Ayrımı Hakkında
+      Alınan MKK Sayısı Ret
+      Kararı
+      Sayısı
+    -- sayfa 3: 145 satır
+      T.C. TİCARET BAKANLIĞI
+      ESNAF VE SANATKÂRLAR VERİ BÜLTENİ
+      OCAK 2026
+      Şekil-11’de görüldüğü üzere, 2025 yılı Ocak-Aralık
+      dönemi içerisinde ülkemiz genelinde toplam 257.709,
+      2026 yılı Ocak ayı içerisinde ise 16.879 adet kredi
+      kullandırımı yapılmış durumdadır.
+      Şekil-11. Aylık Bazda Kullandırım Adedi
+      Şekil-12’de görüldüğü üzere, 2025 yılı Ocak-Aralık
+      dönemi itibariyle ülkemiz genelinde toplam 175,8;
+      2026 yılı Ocak ayı içerisinde ise 12,6 milyar lira
+      tutarında kredi (%50 ve %100 faiz indirimli)
+      kullandırımı yapılmış durumdadır.
+      Şekil-12. Aylık Bazda Kullanım Tutarları (Milyon TL)
+      Tablo-2 2026’da En Çok Kredi Kullandırılan 5 İl (Ocak ayı sonu
+      itibariyle)
+      İL KULLANDIRIM SAYISI KULLANDIRIM TUTARI (TL)
+      İstanbul  1.337     1.005.230.225
+      Ankara  1.080     858.620.585
+      İzmir  1.128     825.108.949
+      Antalya  794     589.807.489
+      Adana  584     456.089.413
+      Önceki bültenler için tıklayınız.
+      Şekil-13 Kredi Bakiyesinin Sektörel Dağılımı (Milyon TL)
+      (Ocak ayı sonu itibariyle)
+    anahtar sözcüklü satırlar (ilk 15):
+      s1: (%19,25) iken erkek esnaf ve sanatkâr sayısı ise
+      s1: (ESBİS) verilerine göre 2.256.978 esnaf ve sanatkâr
+      s1: Bunun yanı sıra, en fazla esnaf ve sanatkârın
+      s1: ESNAF VE SANATKÂRLAR VERİ BÜLTENİ
+      s1: Esnaf ve Sanatkârları Konfederasyonu faaliyet
+      s1: Esnaf ve sanatkâr siciline kayıtlı olarak faaliyet
+      s1: Türkiye genelinde esnaf ve sanatkârlar, 11 sektörde,
+      s1: bayilik, büfecilik” (194.052 esnaf ve sanatkâr) olup
+      s1: birlik, 13 federasyon ve çatı kuruluş olarak Türkiye
+      s1: en fazla esnaf ve sanatkârın mevcut olduğu ilimiz
+      s1: esnaf ve sanatkâr) ile “lokantacılık” (139.825 esnaf
+      s1: gösteren kadın esnaf ve sanatkâr sayısı, 434.573
+      s1: göstermektedir. Esnaf ve Sanatkâr Bilgi Sistemi
+      s1: ile bu esnaf ve sanatkârlara ait 2.542.099 esnaf
+      s1: ilk 5 ilimiz Şekil-3’te gösterilmiş olup en fazla esnaf
+
+* https://esnafkoop.ticaret.gov.tr/data/670cc06f13b876dc68d93013/2026/Kooperatif Bülteni 2026 Ekim.pdf
+    4 sayfa
+    -- sayfa 1: 71 satır
+      T.C. TİCARET BAKANLIĞI
+      KOOPERATİF VERİ BÜLTENİ
+      EKİM 2026
+      Ülkemizde kooperatifler genellikle faaliyet alanlarına
+      göre sınıflandırılmaktadır. Halen, Bakanlığımız
+      görev alanında 36, Tarım ve Orman Bakanlığı görev
+      alanında 5 ve Çevre, Şehircilik ve İklim Değişikliği
+      Bakanlığı görev alanında 5 olmak üzere toplam 46
+      türde kooperatif bulunmaktadır.
+      Ülkemizde faal ve faal olmayan, 49.491 kooperatif,
+      344 birlik, 14 merkez birliği ve 1 Türkiye Milli
+      Kooperatifler Birliği bulunmaktadır. Mevcut
+      durumda KOOPBİS’e kayıtlı ortak sayısı 4.879.217
+      ’dür.
+      Bakanlığımız görev alanındaki faal ve faal olmayan
+      kooperatiflerin toplam verilerine bakıldığında;
+      Tablo-1. Kooperatif Verileri (Ticaret Bakanlığı)
+      Kooperatif sayısı 11.660
+      Kooperatif Birlik sayısı 94
+      Kooperatif Merkez Birlik sayısı 3
+      Kooperatif Milli Birlik sayısı 1
+      Birliklere ortak kooperatif sayısı 1.849
+      Kooperatif ortak sayısı 1.924.181
+      Bakanlığımız görev alanındaki sadece faal olan
+      kooperatiflerin verilerine bakıldığında;
+    -- sayfa 2: 124 satır
+      T.C. TİCARET BAKANLIĞI
+      KOOPERATİF VERİ BÜLTENİ
+      EKİM 2026
+      kefaletiyle Türkiye Halk Bankasından Hazine
+      sübvansiyonlu kredi kullanabilmektedir. Hazine
+      sübvansiyonlu esnaf kredileri; %50 veya %60 faiz
+      sübvansiyonlu krediler ve sıfır faizli krediler olmak
+      üzere üçe ayrılmaktadır.
+      Son bir yıl içerisinde (Kasım 2025 – Ekim 2026)
+      ülkemiz genelinde toplam 233.876, 2026 yılında ise
+      Ekim ayı sonu itibariyle 187.673 adet kredi
+      kullandırımı yapılmış durumdadır. Söz konusu
+      kredilerin aylık bazda kullandırım adetleri Şekil-2’de
+      gösterilmektedir.
+      Şekil-2. Aylık Bazda Kullandırım Adetleri
+      Şekil-3’te görüldüğü üzere, son bir yıl içerisinde
+      (Kasım 2025 – Ekim 2026) ülkemiz genelinde toplam
+      203,9; 2026 yılında ise Ekim ayı sonu itibariyle 168,1
+      milyar lira tutarında kredi (%50, %60 ve %100 faiz
+      indirimli) kullandırımı yapılmış durumdadır.
+      Şekil-3. Aylık Bazda Kullandırım Tutarları (Milyon TL)
+      Bakanlığımızca, kooperatif ve üst kuruluşlarının
+      üretim ve istihdama katkısı olacak yatırım
+      projelerinin desteklenmesi, faaliyetlerinde etkinlik ve
+      verimliliğin sağlanması, teknoloji ve yeni üretim
+    -- sayfa 3: 108 satır
+      T.C. TİCARET BAKANLIĞI
+      KOOPERATİF VERİ BÜLTENİ
+      EKİM 2026
+      ihracatın toplam tutarı 61.171.751 $ iken bu tutar
+      2025 yılı sonunda 96.203.441 $’a ulaşmıştır. (Dış
+      ticarete ilişkin veriler Bakanlığımız Ticaret
+      Araştırmaları ve Risk Değerlendirme Genel
+      Müdürlüğünden alınmıştır).
+      Kooperatifler tarafından gerçekleştirilen ihracat-
+      ithalat tutarının yıllara göre değişimi Şekil-4’te ve
+      yıllara göre ihracat-ithalat yapan kooperatif sayısı
+      Şekil-5’te gösterilmektedir.
+      Şekil-4.  Yıllara Göre Kooperatiflerce Gerçekleştirilen İhracat
+      ve İthalat Tutarı (milyon $) (2019-2025)
+      Şekil-5. Yıllara Göre İhracat-İthalat Yapan Kooperatif Sayısı
+      (2019-2025)
+      Önceki bültenler için tıklayınız.
+      2026 yılında, Ekim ayı sonu itibariyle kooperatiflerce
+      gerçekleştirilen ihracatın toplam tutarı 92.923.986 $
+      olmuştur. Son 6 ay itibarıyla kooperatiflerce yapılan
+      ihracat tutarları Şekil-6’da ihracat yapan kooperatif
+      sayıları ise Şekil-7’de gösterilmektedir.
+      (Kooperatiflerce yapılan ihracata ilişkin veri;
+      birlikler ve iştirakler dâhil edilerek alınmıştır).
+      Şekil-6. Aylara Göre Kooperatiflerce Gerçekleştirilen İhracat
+    anahtar sözcüklü satırlar (ilk 15):
+      s1: (18), işletme kooperatifi (3) , Karayolu Yolcu Taşıma
+      s1: (TESKOMB) olup amacı “Esnaf ve sanatkârlara
+      s1: 24 kooperatif kurulmuştur.
+      s1: Ay Kooperatif Türü Sayı
+      s1: Birliklere ortak kooperatif sayısı 1.849
+      s1: Ekim ayında kurulan 24 kooperatif içinde en çok
+      s1: Esnaf ve sanatkârlar, ortağı oldukları Esnaf ve
+      s1: Faal Kooperatif Kayıtlı Ortak
+      s1: Faal Kooperatif Sayısı: 9.771
+      s1: KOOPERATİF VERİ BÜLTENİ
+      s1: Kefalet Kooperatifleri Birlikleri Merkez Birliği
+      s1: Kooperatif Birlik sayısı 94
+      s1: Kooperatif Merkez Birlik sayısı 3
+      s1: Kooperatif Milli Birlik sayısı 1
+      s1: Kooperatif Sayısı 1.780
+
+* https://ticaret.gov.tr/data/5d76399213b8768ba06eaf49/Akaryakıt Yakalamaları.pdf
+    1 sayfa
+    -- sayfa 1: 48 satır
+      Rapor Tarihi:02.12.2026
+      Kg Değer (TL) Kg Değer (TL) Kg Değer (TL)
+      MOTORİN                               345.919                             14.930.738                               1.338.367      
+      LİKİT PETROL GAZI
+      MADENİ YAĞ                                 24.660                               3.449.202                                  324.456
+      BASE OIL                                          -                                               -                               
+      WHITE SPRITE                                 42.240                                  920.160
+      AKARYAKIT HARİCİ PETROL TÜREVİ ÜRÜNLER                                    9.217                                  902.734
+      BENZİN                                         81                                       3.589                                     
+      FUEL OIL                            2.399.228                             64.308.708                               2.210.030      
+      JP-8
+      BENZEN                                          -                                               -                                 
+      HEXANE
+      DENİZCİLİK YAKITI                               284.673                             21.600.905                                  11
+      TOPLAM                            3.039.119                          101.746.675                               3.725.374          
+      Kaynak: GTB
+      T.C.
+      GÜMRÜK ve TİCARET BAKANLIĞI
+      AKARYAKIT YAKALAMALARI (Kg/Değer)
+      ÜRÜN CİNSİ
+      2024 20262025
+      58.895.915
+      16.874.998
+      -
+      -
+
+* https://ticaret.gov.tr/data/5d76399213b8768ba06eaf49/Yıllara Göre Ticari Eşya ve Uyuşturucu Yakalamaları.pdf
+    1 sayfa
+    -- sayfa 1: 62 satır
+      Değer: TL Rapor Tarihi:02.12.2026
+      Eşya Grupları 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025 2026
+      Ticari Eşya Toplamı       2.396.876.233             1.644.035.929          1.713.708.859          1.815.775.895          2.653.642
+      Araç          177.113.552                503.147.910              298.861.741             329.709.660             281.772.240     
+      Elektrik-Elektronik             62.017.076                  65.938.720              134.316.998                93.970.200         
+      Akaryakıt          281.048.074                182.050.130              178.965.538             405.876.976                11.725.1
+      Uyuşturucu          236.110.652                892.512.877          1.320.771.681          1.062.167.205          1.749.939.216   
+      Gıda          207.508.230                169.862.398              148.168.843                81.323.372             233.450.869   
+      Tekstil          686.774.951                  85.402.567              149.060.588             178.506.269             369.355.681 
+      Çeşitli Eşya          454.692.414                340.262.476              317.184.362             416.377.590             769.854.
+      Değerli Maden             38.499.540                  17.662.626                37.932.587                42.757.814              
+      Tütün Alkol          113.055.453                141.601.271              168.135.159             289.164.541             478.205.2
+      Sahte Evrak                  162.018                        844.897                        20.375                       26.508    
+      Tıbbi             43.663.534                  69.503.750                55.571.303             110.143.832                64.741.2
+      Makine Aksamı Ve Yedek Parça          306.742.283                  38.030.109              162.100.371                70.467.742  
+      Zirai               3.222.304                     7.453.112                10.717.788                31.581.805                40.
+      Silah Mühimmat               1.020.844                     2.388.280                  3.365.897                     897.054       
+      Döviz             15.633.661                  16.775.571                46.794.210                49.061.668                82.313
+      Kimyevi Madde               5.650.860                     3.098.956                  2.474.435                  3.820.666         
+      Tarihi Eser                    71.440                          13.156                        38.664                       90.201  
+      Rejim İhlali                             -                                   -                                  -                 
+      TOPLAM       2.632.986.885            2.536.548.806          3.034.480.540          3.165.943.101          4.403.582.056         7
+      Kaynak: GTB
+      T.C.
+      GÜMRÜK ve TİCARET BAKANLIĞI
+
+* https://ticaret.gov.tr/data/61efa03313b876476cc9f9b0/Gumruk Kapilarina Gore Yolcu Sayilari..pdf
+    okunamadı (PdfStreamError: Stream has ended unexpectedly)
+
+* https://ticaret.gov.tr/data/62138a6a13b87612080b4e46/ANTREPO SAYILARI.pdf
+    1 sayfa
+    -- sayfa 1: 51 satır
+      Değer: Adet Rapor Tarihi:15.10.2026 Rapor Tarihi: 15.10.2026
+      2018 2019 2020 2021 2022 2023 2024 2025 2026 Özellikli Eşya Türü Antrepo Sayısı
+      A TİPİ 578 606 601 598 613 655 703 735 757 Gıda 299
+      B TİPİ 1 2 1 1 1 1 1 1 1 Akaryakıt 67
+      F TİPİ 2 1 1 Yanıcı, parlayıcı 112
+      581 609 603 599 614 656 704 736 758 Tekstil 206
+      C TİPİ 367 364 348 332 349 370 379 378 389 Soğuk Hava 97
+      C TİPİ(GSM)** 250 287 280 272 289 293 290 306 316 Kimyevi 232
+      D TİPİ 0 0 0 Kaynak: Antrepo - GDY Takip Programı A
+      E TİPİ 3 3 1 1 1 1 1 3 3 * Veriler 2026 yılı Eylül ayı sonu itibarıyladır.
+      620 654 629 605 639 664 670 687 708
+      1.201 1.263 1.232 1.204 1.253 1.320 1.374 1.423 1.466
+      Kaynak: Antrepo - GDY Takip Programı
+      Kaynak: Antrepo - GDY Takip Programı
+      * Veriler 2026 yılı Eylül ayı sonu itibarıyladır.
+      **Gümrüksüz Satış Mağazaları
+      Değer: Adet Rapor Tarihi: 15.09.2026
+      Bölge Adı A Tipi B Tipi C Tipi GSM** D Tipi E Tipi F Tipi Antrepo Toplam Akaryakıt Tank Sayısı Akaryakıt Hacim
+      Batı Akdeniz 12 7 62 81 4 19 111014,179
+      Batı Marmara 28 14 2 44 8 106 973110,848
+      Doğu Akdeniz 66 18 3 87 8 81 917262,002
+      Doğu Anadolu 3 5 8
+      Doğu Karadeniz 6 2 8 3 19 91757,000
+      Doğu Marmara 158 117 2 277 13 124 162274,410
+      Ege 71 38 16 125 6 43 1747327,975
+    anahtar sözcüklü satırlar (ilk 15):
+      s1: *** Toplama dahil 51 adet A tipi, 9 adet C tipi antrepo çıkış izinli statüde ya da kapanma sürecindedir.
+
+* https://ticaret.gov.tr/data/5d774a4813b876bdfcd7c330/Sektörel Ticaret Verileri.pdf
+    1 sayfa
+    -- sayfa 1: 9 satır
+      Rapor Tarihi:30.06.2026
+      Taşınmaz Ticareti İkinci El Motorlu Kara Taşıtı Ticareti Kuyum Ticareti
+      (Emlak İşletmesi) (İkinci El Oto Galeri İşletmesi) (Kuyum İşletmesi)
+      Yetki Belgesi Sayısı 81.660 85.517 15.303
+      T.C.
+      TİCARET BAKANLIĞI
+      Sektörel Ticaret Verileri
+      Kaynak: Taşınmaz Ticareti Bilgi Sistemi (TTBS), İkinci El Motorlu Kara Taşıtı Ticareti Bilgi Sistemi (İETTS) ve Kuyum Ticareti Bil
+      Sistemi (KTBS) (Veriler 3 aylık olarak güncellenmektedir.)
+
+* https://ticaret.gov.tr/data/6214a18c13b876b4f0182f30/MERSİS Verileri.pdf
+    1 sayfa
+    -- sayfa 1: 54 satır
+      Ticari İşletme Türü Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık
+      Anonim Şirket 216.020 216.877 217.658 218.234 218.297 219.455 220.237 221.014 221.790 222.613 223.411 223.915
+      Limited Şirket 1.322.670 1.329.498 1.335.350 1.339.952 1.345.380 1.349.723 1.356.058 1.362.739 1.369.537 1.376.669 1.383.027 1.388
+      Kollektif Şirket 11.101 11.099 11.092 11.088 11.083 11.077 11.072 11.070 11.069 11.063 11.059 11.047
+      Komandit Şirket 1.992 1.991 1.991 1.991 1.991 1.991 1.992 1.992 1.990 1.990 1.989 1.988
+      Kooperatif 49.319 49.461 49.575 49.653 49.778 49.840 49.889 49.931 49.985 50.032 50.078 49.864
+      Ticari İşletme 607.755 604.464 604.171 604.128 604.295 604.135 604.328 604.679 605.084 605.191 605.323 604.697
+      Şube 298.774 300.299 302.098 303.603 305.424 306.525 307.936 309.233 310.609 311.909 313.201 314.818
+      Donatma İştiraki 0 0 0 0 0 0 0 0 0 0 0 0
+      TOPLAM 2.507.631 2.513.689 2.521.935 2.528.649 2.536.248 2.542.746 2.551.512 2.560.658 2.570.064 2.579.467 2.588.088 2.594.461
+      Kaynak: Merkezi Sicil Kayıt Sistemi (MERSİS) (Veriler 3 aylık güncellenmektedir.)
+      Kurulan Kapanan Kurulan Kapanan Kurulan Kapanan Kurulan Kapanan Kurulan Kapanan Kurulan Kapanan Kurulan Kapanan Kurulan Kapanan Ku
+      Anonim Şirket 1.155 268 1.003 248 970 308 795 296 910 359 836 371 1.105 441 1.039 348 1.029 346 1.143 441 1.029 336 1.458 1.187 12
+      Limited Şirket 9.937 1.497 8.181 1.467 7.437 1.622 6.829 2.300 7.909 2.575 6.503 2.183 8.737 2.458 8.205 1.536 8.728 1.981 9.409 2
+      Kollektif Şirket 2 5 1 4 0 6 2 6 0 6 0 4 0 5 1 2 1 4 1 5 1 5 2 14 11 66
+      Komandit Şirket 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 2
+      Kooperatif 168 68 181 50 183 71 128 58 191 74 135 84 158 111 123 83 134 86 141 100 140 99 167 384 1.849 1.268
+      Ticari İşletme 1.781 2.978 1.520 3.788 1.366 1.236 1.185 1.056 1.438 1.158 1.156 1.264 1.708 1.422 1.423 976 1.558 1.086 1.709 1.5
+      Şube 3.575 1.449 2.901 1.369 3.000 1.195 2.577 1.067 3.072 1.247 2.369 1.270 3.105 1.691 2.666 1.365 2.817 1.442 2.909 1.607 2.727
+      Donatma İştiraki 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+      TOPLAM 16.618 6.265 13.787 6.926 12.956 4.438 11.516 4.783 13.520 5.419 10.999 5.176 14.813 6.128 13.457 4.310 14.267 4.947 15.312
+      Kaynak: Merkezi Sicil Kayıt Sistemi (MERSİS) (Veriler 3 aylık güncellenmektedir.)
+      Ticari İşletme Türü Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık
+      Anonim Şirket 224.765 225.529 226.241 226.809 227.396 227.867
+      Limited Şirket 1.397.041 1.404.310 1.410.328 1.417.644 1.422.816 1.428.820
+    anahtar sözcüklü satırlar (ilk 15):
+      s1: Anonim Şirket 1.155 268 1.003 248 970 308 795 296 910 359 836 371 1.105 441 1.039 348 1.029 346 1.143 441 1.02
+      s1: Anonim Şirket 216.020 216.877 217.658 218.234 218.297 219.455 220.237 221.014 221.790 222.613 223.411 223.915
+      s1: Anonim Şirket 224.765 225.529 226.241 226.809 227.396 227.867
+      s1: Anonim Şirket 995 251 915 242 890 290 1.024 542 769 263 1.033 699 5.626 2.287
+      s1: KURULAN-KAPANAN TİCARİ İŞLETMELER 2025 (Aylık Veriler - MERSİS)
+      s1: KURULAN-KAPANAN TİCARİ İŞLETMELER 2026 (Aylık Veriler - MERSİS)
+      s1: Kollektif Şirket 0 1 0 2 0 5 1 1 0 1 1 4 2 14
+      s1: Kollektif Şirket 11.047 11.044 11.038 11.039 11.037 11.034
+      s1: Kollektif Şirket 11.101 11.099 11.092 11.088 11.083 11.077 11.072 11.070 11.069 11.063 11.059 11.047
+      s1: Kollektif Şirket 2 5 1 4 0 6 2 6 0 6 0 4 0 5 1 2 1 4 1 5 1 5 2 14 11 66
+      s1: Komandit Şirket 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 2
+      s1: Komandit Şirket 0 0 0 0 0 1 0 1 0 0 0 0 0 2
+      s1: Komandit Şirket 1.988 1.989 1.988 1.988 1.988 1.988
+      s1: Komandit Şirket 1.992 1.991 1.991 1.991 1.991 1.991 1.992 1.992 1.990 1.990 1.989 1.988
+      s1: Kooperatif 117 56 148 44 119 47 123 75 101 59 205 89 813 370
+
+* https://ticaret.gov.tr/data/6214a18c13b876b4f0182f30/Elektronik Genel Kurul Verileri.pdf
+    1 sayfa
+    -- sayfa 1: 16 satır
+      Rapor Tarihi: 31.12.2025
+      2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025
+      Toplam genel kurul sayısı 358 334 452 478 446 442 475 480 531  579 659 667
+      Ortalama genel kurul süresi 47 dk. 45 dk. 42 dk. 39 dk. 39 dk. 43 dk. 40 dk. 38 dk. 35 dk.  42 dk. 38 dk. 39 dk.
+      Toplam elektronik katılımcı 16.141 18.493 20.831 20.758 21.797 18.727 17.579 15.883 12.888  18.736 20.285 22.528
+      Toplam fiziki katılımcı 5.196 4.603 5.666 6.157 5.353 4.221 3.444 3.580 5.661  6.839 6.867 7.453
+      EGKS üzerinden katılanların uyruğu 49 48 49 52 50 54 49 48 38  38 39 40
+      En fazla elektronik katılım 798 882 892 914 979 808 785 879 645  665 813 754
+      Aynı gün en fazla genel kurul sayısı 33 30 25 28 27 31 19 27 33  27 21 24
+      Oylamaların sonuçlanma süresi 12 sn. 12 sn. 13 sn. 13 sn. 10 sn. 12 sn. 20 sn. 21 sn. 22 sn.  23 sn. 33 sn. 24 sn.
+      Gönderilen görüş sayısı 214 223 201 187 160 269 541 434 495  699 598 499
+      Gönderilen muhalefet beyanı 211 199 356 712 416 405 1130 558 206  324 330 566
+      Kaynak: Elektronik Genel Kurul Sistemi (Veriler yıllık olarak güncellenmektedir.)
+      T.C.
+      TİCARET BAKANLIĞI
+      ELEKTRONİK GENEL KURUL  İSTATİSTİKLERİ (YILLIK)
+
+* https://ticaret.gov.tr/data/6214a43513b876b4f0182f46/Lisanslı Depoculuk Verileri.pdf
+    1 sayfa
+    -- sayfa 1: 21 satır
+      Kaynak: Lisanslı Depoculuk Dairesi Verileri (Veriler 3 aylık güncellenmektedir.)
+      T.C.
+      TİCARET BAKANLIĞI
+      LİSANSLI DEPOCULUĞA İLİŞKİN TEMEL İSTATİSTİKİ VERİLER
+      Lisans Verilen Lisanslı Depo İşletmesi 272
+      Lisans Kapasitesi (Aktif)  14.6 Milyon TON
+      Kuruluş İzni Verilen Lisanslı Depo İşletmesi 446
+      Yetkili Sınıflandırıcı laboratuvarlar  33
+      Referans Yetkili Sınıflandırıcı 5
+      Faaliyete geçen 272 lisanslı depo işletmesine ait Adana, Adıyaman, Afyon, Ağrı, Aksaray, Amasya, Ankara, Aydın, Balıkesir,
+      Batman, Bitlis, Bursa, Çanakkale, Çorum, Diyarbakır, Denizli, Edirne, Elazığ, Erzurum, Eskişehir, Gaziantep, Giresun, Hatay, Iğdır
+      İstanbul, İzmir, Kahramanmaraş, Karaman, Kayseri, Kırıkkale, Kırklareli, Kırşehir, Konya, Kütahya, Malatya, Manisa, Mardin,
+      Mersin, Muş, Nevşehir, Niğde, Osmaniye, Sakarya, Samsun, Siirt, Sivas, Şanlıurfa, Şırnak, Tekirdağ, Tunceli, Uşak, Van ve Yozgat
+      olmak üzere 53 il ve 145  ilçede yer alan toplam 369 adet depoda lisanslı depoculuk faaliyetleri yürütülmektedir.
+      Gelinen aşamada lisanslı depo kapasitesi hububat alanında 14.609.812 tona, pamuk alanında 25.000 tona, zeytin alanında 13.500
+      tona, fındık alanında 10.000 tona, kuru kayısı alanında 1.000 tona, süt ürünleri alanında 4.000, Antep Fıstığı alanında 4.000 tona
+      toplamda ise 14.667.312 tona ulaşmıştır. Kuruluş izni almış olan 446 şirketin tamamının lisans alması durumunda ulaşılması
+      öngörülen toplam kapasite ise 25.237.202 tondur.
+      LİSANSLI DEPOCULUK VERİLERİ
+      Değer: Adet
+      Rapor Tarihi: 30.06.2026
+    anahtar sözcüklü satırlar (ilk 15):
+      s1: Kuruluş İzni Verilen Lisanslı Depo İşletmesi 446
+      s1: toplamda ise 14.667.312 tona ulaşmıştır. Kuruluş izni almış olan 446 şirketin tamamının lisans alması durumund
+
+* https://ticaret.gov.tr/data/6214a5cd13b876b4f0182f58/Taşınır Rehin Sicil Sistemi (TARES) Verileri.pdf
+    1 sayfa
+    -- sayfa 1: 22 satır
+      İşlem Türü 2018 2019 2020 2021 2022 2023 2024 2025
+      1 Tescil Edilen Rehin Sözleşmesi 8.085 9.936 12.581 15.088 14.743 15.768 12.560 12.264
+      2 Terkin Edilen Rehin Sözleşmesi 1.266 2.243 3.311 4.544 5.702 6.414 7.059 8.261
+      3 Diğer İşlemler (Değişiklik, düzeltme vb.) 60 63 31 27 32 9 11 16
+      Toplam 9.411 12.242 15.923 19.659 20.477 22.191 19.630 20.541
+      İşlem Başvuru Türü 2018 2019 2020 2021 2022 2023 2024 2025
+      1 Elektronik/Online Başvuru 6.620 7.405 8.818 11.317 9.003 8.594 8.360 7.916
+      2 Yazılı Başvuru 2.791 4.831 7.105 8.342 11.474 13.593 11.270 12.625
+      3 E-imzalı Başvuru 0 6 0 0 0 4 0 0
+      Toplam 9.411 12.242 15.923 19.659 20.477 22.191 19.630 20.541
+      Rehnedilen Taşınır Varlık Verileri
+      2018 2019 2020 2021 2022 2023 2024 2025
+      Toplam Sayı 393.865 224.732 332.349 637.174 298.320 287.690 355.247 199.833
+      * Kaynak : 20/10/2016 tarihli ve 6750 sayılı Ticari işlemlerde Taşınır Rehni Kanunu uyarınca tutulan Rehinli Taşınır Sicili verile
+      ** Rehnedilen Taşınır Varlık Türleri : Makine, Teçhizat, Araç, Ekipman vb.,  Hayvan, Alacaklar, Stoklar, Ticari Plaka ve Ticari Ha
+      Patent, Endüstriyel Tasarım, Entegre Devre Topografyaları, Yeni Bitki Çeşitleri Üzerindeki Islahçı Haklar), Ticari İşletme, Tarıms
+      Adı - Ticaret Unvanı, Lisans ve Ruhsatlar, Çok Yıllık Ürün Veren Ağaçlar, Sarf Malzemesi, Esnaf İşletmesi, Kiracılık Hakkı, Kira G
+      Rapor Tarihi: 31.12.2025
+      T.C.
+      TİCARET BAKANLIĞI
+      REHİNLİ TAŞINIR SİCİLİ VERİLERİ
+      Rehinli Taşınır İşlem ve Başvuru Türü Verileri
+    anahtar sözcüklü satırlar (ilk 15):
+      s1: Adı - Ticaret Unvanı, Lisans ve Ruhsatlar, Çok Yıllık Ürün Veren Ağaçlar, Sarf Malzemesi, Esnaf İşletmesi, Kir
+
+=== SAYFA İÇİ TABLOLAR ===
+
+* SAYFA https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri/ic-ticaret-ve-tuketici-istatistikleri/sirket-bilgileri
+    1 tablo
+    -- tablo 1: 2 satır
+      Elektronik Genel Kurul İstatis
+      MERSİS Verileri
+
+* SAYFA https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri/ic-ticaret-ve-tuketici-istatistikleri/oda-ve-borsa-sayilari
+    1 tablo
+    -- tablo 1: 1 satır
+      Oda ve Borsa Sayıları
+
+* SAYFA https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri/ic-ticaret-ve-tuketici-istatistikleri/rehinli-tasinir-sicili-verileri
+    1 tablo
+    -- tablo 1: 1 satır
+      Taşınır Rehin Sicil Sistemi (T
+
+* SAYFA https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri/ic-ticaret-ve-tuketici-istatistikleri/lisansli-depoculuk-verileri
+    1 tablo
+    -- tablo 1: 1 satır
+      Lisanslı Depoculuk Verileri
+
+* SAYFA https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri/ic-ticaret-ve-tuketici-istatistikleri/sektorel-ticaret-verileri
+    1 tablo
+    -- tablo 1: 1 satır
+      Sektörel Ticaret Verileri
+
+* SAYFA https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri/gumruk-istatistikleri/Kaçakçılıkla-Mücadele-Verileri
+    1 tablo
+    -- tablo 1: 8 satır
+      Akaryakıt Yakalamaları
+      Eşya Gruplarına Göre Yakalamal
+      Kaçak Göçmen Yakalamaları
+      Türlerine Göre Uyuşturucu Madd
+      Yıllara Göre En Fazla Yakalama
+      Yıllara Göre Sigara Yakalamala
+      Yıllara Göre Tütün Yakalamalar
+      Yıllara Göre Ticari Eşya ve Uy
+
+* SAYFA https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri/kasim-ayi-gecici-dis-ticaret-esnaf-ve-sirket-verileri
+    1 tablo
+    -- tablo 1: 2 satır
+      Kasım Ayı Geçici Dış Ticaret, 
+      Bilindiği üzere, Resmi Dış Tic
