@@ -2,7 +2,7 @@ name: Veriyi güncelle
 
 on:
   schedule:
-    - cron: "0 3 * * *"
+    - cron: "15 7 * * *"  # 10:15 Türkiye saati (UTC+3)
   workflow_dispatch:
 
 permissions:
@@ -14,6 +14,8 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -31,4 +33,18 @@ jobs:
           git config user.name "veri-botu"
           git config user.email "veri-botu@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || (git commit -m "Veri güncellemesi $(date +%F)" && git push)
+          if git diff --cached --quiet; then
+            echo "Değişiklik yok."
+            exit 0
+          fi
+          git commit -m "Veri güncellemesi $(date +%F)"
+          # Çalışma sürerken repoya başka biri bir şey gönderdiyse bot düşmesin: güncelle ve yeniden dene
+          for deneme in 1 2 3; do
+            if git pull --rebase -X theirs origin main && git push; then
+              exit 0
+            fi
+            echo "Gönderim başarısız (deneme $deneme), tekrar denenecek."
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          exit 1
