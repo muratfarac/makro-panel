@@ -1625,65 +1625,66 @@ def _tb_anket(oturum, onceki):
 
 
 # ---- 3) MERSİS: şirket sayısı, kurulan, kapanan (PDF, çeyreklik güncelleme)
+def _tb_akis_gecerli(v):
+    """Kurulan/kapanan satırı: çiftler (kurulan, kapanan) ve sonda iki yıllık toplam. Toplamlar tutmalı."""
+    L = len(v)
+    return L >= 4 and L % 2 == 0 and sum(v[0:L - 2:2]) == v[-2] and sum(v[1:L - 2:2]) == v[-1]
+
+
 def _tb_mersis_ayristir(metin):
-    """-> {(mod, yıl): {tür: [sayılar]}}; mod 'stok' veya 'akis'. Tutarlılık kontrolünden geçemeyen blok atılır."""
+    """-> {(mod, yıl): {tür: ...}}; mod 'stok' (aylık sayılar) veya 'akis' (kurulan, kapanan listeleri).
+    Satırlar başlığa bakmadan sınıflanır: toplamı tutan çift sayılı satırlar akış, ötekiler stoktur."""
     import unicodedata
     metin = unicodedata.normalize("NFC", metin)
-    bloklar, yil_son, basliklar = [], None, []
+    basliklar, tablolar, cur = [], [], None
     for s in (x.strip() for x in metin.splitlines()):
-        if re.match(r"^Ticari İşletme Türü\s+Ocak", s):
-            bloklar.append(dict(mod="stok", yil=yil_son, satir={}))
-        elif re.match(r"^Kurulan\s+Kapanan", s):
-            if bloklar and bloklar[-1]["mod"] == "stok" and not bloklar[-1]["satir"]:
-                bloklar.pop()  # akış tablolarının ay başlığı satırı
-            bloklar.append(dict(mod="akis", yil=yil_son, satir={}))
-        elif re.match(r"^[A-ZÇĞİÖŞÜ][A-ZÇĞİÖŞÜ\-' ]{6,}.*\b20\d\d\b", s):
-            yil_son = int(re.search(r"\b(20\d\d)\b", s).group(1))
-            basliklar.append(yil_son)
-        else:
-            for tur in _TB_TUR:
-                if s.startswith(tur + " ") and bloklar:
-                    sayilar = re.findall(r"-?\d[\d.]*", s[len(tur):])
-                    bloklar[-1]["satir"][tur] = [int(x.replace(".", "")) for x in sayilar]
-                    break
-    stok = [b for b in bloklar if b["mod"] == "stok"]
-    akis = [b for b in bloklar if b["mod"] == "akis"]
-    yillar = sorted(set(basliklar))
-    print(f"  MERSİS: {len(stok)} stok bloğu, {len(akis)} akış bloğu, başlıklardaki yıllar {yillar}")
-    if stok and len(stok) == len(akis) == len(yillar):
-        stok.sort(key=lambda b: (b["satir"].get("TOPLAM") or [0])[0])
-        for b, y in zip(stok, yillar):
-            b["yil"] = y
-        for b, y in zip(akis, yillar):
-            b["yil"] = y
-    cikti = {}
-    for b in bloklar:
-        if not b["yil"] or not b["satir"]:
+        if re.match(r"^[A-ZÇĞİÖŞÜ][A-ZÇĞİÖŞÜ\-' ]{6,}.*\b20\d\d\b", s):
+            basliklar.append(int(re.search(r"\b(20\d\d)\b", s).group(1)))
             continue
-        sat = b["satir"]
-        if b["mod"] == "stok":
-            tur = [t for t in _TB_TUR if t != "TOPLAM" and t in sat]
-            n = min(len(sat[t]) for t in tur) if tur else 0
-            if "TOPLAM" not in sat or not n:
-                continue
-            if any(abs(sum(sat[t][i] for t in tur) - sat["TOPLAM"][i]) > 2 for i in range(n)):
-                print(f"  MERSİS {b['yil']} şirket sayısı bloğu toplamla tutmuyor, atlandı")
-                continue
-            cikti[("stok", b["yil"])] = {t: v[:12] for t, v in sat.items()}
+        for tur in _TB_TUR:
+            if s.startswith(tur + " ") and re.match(r"^-?\d", s[len(tur):].strip()):
+                sayilar = [int(x.replace(".", "")) for x in re.findall(r"-?\d[\d.]*", s[len(tur):])]
+                if cur is None or tur in cur:
+                    cur = {}
+                    tablolar.append(cur)
+                cur[tur] = sayilar
+                break
+    stok, akis = [], []
+    for t in tablolar:
+        if "TOPLAM" not in t:
+            continue
+        if _tb_akis_gecerli(t["TOPLAM"]):
+            veri = {k: v for k, v in t.items() if _tb_akis_gecerli(v)}
+            akis.append({k: (v[0:len(v) - 2:2], v[1:len(v) - 2:2]) for k, v in veri.items()})
         else:
-            veri = {}
-            for t, v in sat.items():
-                L = len(v)
-                if L < 4 or L % 2:
-                    continue
-                m = (L - 2) // 2
-                kur, kap = v[0:2 * m:2], v[1:2 * m:2]
-                if sum(kur) != v[-2] or sum(kap) != v[-1]:
-                    print(f"  MERSİS {b['yil']} {t}: yıllık toplam tutmuyor, atlandı")
-                    continue
-                veri[t] = (kur, kap)
-            if "TOPLAM" in veri:
-                cikti[("akis", b["yil"])] = veri
+            tur = [k for k in t if k != "TOPLAM"]
+            n = min(len(t[k]) for k in tur) if tur else 0
+            if n and all(abs(sum(t[k][i] for k in tur) - t["TOPLAM"][i]) <= 2 for i in range(n)):
+                stok.append({k: v[:12] for k, v in t.items()})
+            else:
+                print("  MERSİS: bir stok tablosu satır toplamlarıyla tutmuyor, atlandı")
+    yillar = sorted(set(basliklar))
+    print(f"  MERSİS: {len(stok)} stok, {len(akis)} akış tablosu, başlıklardaki yıllar {yillar}")
+    if not (stok and akis and len(stok) == len(akis) == len(yillar)):
+        return {}
+    stok.sort(key=lambda t: t["TOPLAM"][0])
+    # akış tablolarının yılı: ay sayısı çok olan önce; eşitse stok farkıyla en iyi uyan sıra
+    akis.sort(key=lambda t: -len(t["TOPLAM"][0]))
+    if len(akis) == 2 and len(akis[0]["TOPLAM"][0]) == len(akis[1]["TOPLAM"][0]):
+        def hata(sira):
+            e = 0
+            for st, ak in zip(stok, sira):
+                tp = st["TOPLAM"]
+                kur, kap = ak["TOPLAM"]
+                e += sum(abs((tp[i] - tp[i - 1]) - (kur[i] - kap[i])) for i in range(1, min(len(tp), len(kur))))
+            return e
+        if hata(akis[::-1]) < hata(akis):
+            akis.reverse()
+    cikti = {}
+    for y, t in zip(yillar, stok):
+        cikti[("stok", y)] = t
+    for y, t in zip(yillar, akis):
+        cikti[("akis", y)] = t
     return cikti
 
 
