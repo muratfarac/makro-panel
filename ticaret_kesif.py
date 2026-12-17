@@ -13,12 +13,13 @@ BASLANGIC = [
     "/istatistikler/istatistiki-veri-kaynaklari", "/serbest-bolgeler/serbest-bolgeler-istatistikleri",
     "/yayinlar/gecici-dis-ticaret-verileri", "/yayinlar/gecici-dis-ticaret-verileri?s=2", "/yayinlar/gecici-dis-ticaret-verileri?s=3",
     "/istatistikler/bakanlik-istatistikleri/ic-ticaret-ve-tuketici-istatistikleri",
-    "/istatistikler/bakanlik-istatistikleri/gumruk-istatistikleri",
+    "/istatistikler/bakanlik-istatistikleri/gumruk-istatistikleri", "https://esnafkoop.ticaret.gov.tr/",
 ]
 DOSYA = re.compile(r"\.(xlsx?|csv|zip|json|xml|pdf|docx?|pptx?)(\?|$)", re.I)
 IPUCU = re.compile(r"powerbi|tableau|/api/|\.json|datatables|highcharts|chart\.js|iframe", re.I)
-BITIS = time.time() + 600
-MAKS_SAYFA, MAKS_DERINLIK = 120, 3
+BITIS = time.time() + 1800
+MAKS_SAYFA, MAKS_DERINLIK = 600, 5
+HATALAR = []
 CIKTI, DOSYALAR = [], {}
 
 
@@ -63,11 +64,16 @@ def al(url):
     kalan = BITIS - time.time()
     if kalan < 5:
         return None, "süre doldu"
-    try:
-        r = requests.get(url, timeout=min(40, kalan), headers={"User-Agent": "makro-panel-kesif/1.0 (kamu verisi arastirmasi)"})
-        return r, ""
-    except requests.exceptions.RequestException as ex:
-        return None, type(ex).__name__
+    hata = ""
+    for deneme in (1, 2):
+        try:
+            r = requests.get(url, timeout=min(45, max(5, BITIS - time.time())), headers={"User-Agent": "makro-panel-kesif/1.0 (kamu verisi arastirmasi)"})
+            time.sleep(0.3)
+            return r, ""
+        except requests.exceptions.RequestException as ex:
+            hata = type(ex).__name__
+            time.sleep(2)
+    return None, hata + " (2 deneme)"
 
 
 def ilgili(url):
@@ -75,7 +81,9 @@ def ilgili(url):
     if not (p.netloc == "ticaret.gov.tr" or p.netloc.endswith(".ticaret.gov.tr")):
         return False
     y = unquote(p.path).lower()
-    return any(k in y for k in ("istatistik", "gecici-dis-ticaret", "veri", "bulten", "ekonomik-gorunum", "rapor", "ihracat", "ithalat"))
+    return any(k in y for k in ("istatistik", "gecici-dis-ticaret", "veri", "bulten", "ekonomik-gorunum", "rapor", "ihracat", "ithalat",
+                                "ic-ticaret", "tuketici", "hal-", "tares", "depo", "esnaf", "kooperatif", "gumruk", "serbest-bolge",
+                                "sirket", "mersis", "oda-ve-borsa", "anket", "ticaret-sicil", "sektorel", "dis-ticaret"))
 
 
 def main():
@@ -92,9 +100,11 @@ def main():
         say += 1
         if r is None:
             yaz(f"[{d}] {k}: alınamadı ({hata})")
+            HATALAR.append((k, hata))
             continue
         tur = r.headers.get("Content-Type", "")
         if r.status_code != 200 or "html" not in tur:
+            HATALAR.append((k, f"HTTP {r.status_code} {tur[:30]}"))
             yaz(f"[{d}] {k}: HTTP {r.status_code} {tur[:40]}" + (f" {r.text[:100]!r}" if r.status_code != 200 else ""))
             continue
         p = Ayikla()
@@ -109,6 +119,19 @@ def main():
             elif d < MAKS_DERINLIK and ilgili(tam):
                 sira.append((tam, d + 1))
         yaz(f"[{d}] {k} | {p.baslik.strip()[:70]} | tablo:{p.tablo} dosya:{len(dosyalar)}" + (f" ipucu:{sorted(p.ipuclari)[:3]}" if p.ipuclari else ""))
+    kalan = []
+    gor = set(goruldu)
+    for u, d in sira:
+        k = u.split("#")[0]
+        if k not in gor:
+            gor.add(k)
+            kalan.append(k)
+    yaz(f"\n=== ULAŞILAMAYAN SAYFALAR ({len(HATALAR)}) ===")
+    for k, h in HATALAR:
+        yaz(f"  {k} -> {h}")
+    yaz(f"\n=== SINIR/SÜRE YÜZÜNDEN GEZİLMEYEN SAYFALAR ({len(kalan)}) ===")
+    for k in kalan[:150]:
+        yaz(f"  {k}")
     yaz(f"\n{say} sayfa gezildi, {len(DOSYALAR)} dosya bağlantısı bulundu.")
     uz = {}
     for u in DOSYALAR:
