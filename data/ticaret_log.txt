@@ -1,27 +1,12 @@
+  ConnectionError: https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri/dis-ticaret-istatistikleri
   dış ticaret: 2 sayfa, dolar dosyası 1, TL dosyası 1
 Ticaret dış ticaret (Excel): 8 seri
   anket: tablosu bulunamayan numaralı satırlar (11): ['7. 2026 yılının 4. çeyrek itibariyle şu anda kayıtlı ihracat sipariş d', '8. 2026 yılının 4. çeyreği itibariyle son üç aydaki ihracat sipariş dü', '1. 2026 yılının 4. çeyreğine ilişkin ihracat beklentileri ile şu anda ', '2. 2026 yılının 4. çeyreğine ilişkin ihracat beklentileri ile son üç a', '3. 2026 yılının 4. çeyreğine ilişkin ihracat beklentileri ile ithalat ', '4. 2026 yılının 4. çeyreğine ilişkin ihracat beklentileri ile firmalar', '4. 2026 yılının 4. çeyrek itibariyle şu anda kayıtlı ithalat sipariş d', '5. 2026 yılının 4. çeyreği itibariyle son üç aydaki ithalat sipariş dü', '12. 2026 yılının 4. ithalat beklentileri ile firmaların faaliyet göste', '13. 2026 yılının 4. çeyreğine ithalat beklentileri ile firmaların şu a', '14. 2026 yılının 4. çeyreğine ithalat beklentileri ile firmaların son ']
   anket 2026/Ç4: 23 tablo okundu
 Ticaret beklenti anketi (PDF): 23 seri
-  MERSİS: 4 stok bloğu, 2 akış bloğu, başlıklardaki yıllar [2025, 2026]
-  MERSİS tanılama, metnin ilk satırları:
-    | Ticari İşletme Türü Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık
-    | Anonim Şirket 216.020 216.877 217.658 218.234 218.297 219.455 220.237 221.014 221.790 222.613 223.411 223.915
-    | Limited Şirket 1.322.670 1.329.498 1.335.350 1.339.952 1.345.380 1.349.723 1.356.058 1.362.739 1.369.537 1.376
-    | Kollektif Şirket 11.101 11.099 11.092 11.088 11.083 11.077 11.072 11.070 11.069 11.063 11.059 11.047
-    | Komandit Şirket 1.992 1.991 1.991 1.991 1.991 1.991 1.992 1.992 1.990 1.990 1.989 1.988
-    | Kooperatif 49.319 49.461 49.575 49.653 49.778 49.840 49.889 49.931 49.985 50.032 50.078 49.864
-    | Ticari İşletme 607.755 604.464 604.171 604.128 604.295 604.135 604.328 604.679 605.084 605.191 605.323 604.697
-    | Şube 298.774 300.299 302.098 303.603 305.424 306.525 307.936 309.233 310.609 311.909 313.201 314.818
-    | Donatma İştiraki 0 0 0 0 0 0 0 0 0 0 0 0
-    | TOPLAM 2.507.631 2.513.689 2.521.935 2.528.649 2.536.248 2.542.746 2.551.512 2.560.658 2.570.064 2.579.467 2.5
-    | Kaynak: Merkezi Sicil Kayıt Sistemi (MERSİS) (Veriler 3 aylık güncellenmektedir.)
-    | Kurulan Kapanan Kurulan Kapanan Kurulan Kapanan Kurulan Kapanan Kurulan Kapanan Kurulan Kapanan Kurulan Kapana
-    | Anonim Şirket 1.155 268 1.003 248 970 308 795 296 910 359 836 371 1.105 441 1.039 348 1.029 346 1.143 441 1.02
-    | Limited Şirket 9.937 1.497 8.181 1.467 7.437 1.622 6.829 2.300 7.909 2.575 6.503 2.183 8.737 2.458 8.205 1.536
-  MERSİS: 0 blok okundu: []
-Ticaret MERSİS (PDF): 0 seri
-  ConnectionError: http://esnafkoop.ticaret.gov.tr/yayinlar/e-bultenler
+  MERSİS: 2 stok, 2 akış tablosu, başlıklardaki yıllar [2025, 2026]
+  MERSİS: 4 blok okundu: [('akis', 2025), ('akis', 2026), ('stok', 2025), ('stok', 2026)]
+Ticaret MERSİS (PDF): 24 seri
   esnaf bülteni: 27 PDF
   esnaf bülteni ayrıştırılamadı: 3/Esnaf ve Sanatkârlar Bülteni Mart 2025 Uzun (004).pdf
   esnaf bülteni ayrıştırılamadı: d93013/Esnaf Bülteni Ocak 2025_11.02.2025.son (002).pdf
@@ -63,8 +48,32 @@ Ticaret esnaf bülteni (PDF): 3 seri
   tb-anket-10-10-afrika-ulkelerinden-ithalat-beklentisi: 29 dönem, 2019-Ç4 → 2026-Ç4 = -0.3
   tb-anket-11-11-amerika-ulkelerinden-ithalat-beklentisi: 29 dönem, 2019-Ç4 → 2026-Ç4 = 2.8
   tb-anket-12-12-diger-ulkelerden-ithalat-beklentisi: 29 dönem, 2019-Ç4 → 2026-Ç4 = -0.2
+  tb-mersis-stok-anonim-sirket: 18 dönem, 2025-01 → 2026-06 = 227867
+  tb-mersis-stok-limited-sirket: 18 dönem, 2025-01 → 2026-06 = 1428820
+  tb-mersis-stok-kollektif-sirket: 18 dönem, 2025-01 → 2026-06 = 11034
+  tb-mersis-stok-komandit-sirket: 18 dönem, 2025-01 → 2026-06 = 1988
+  tb-mersis-stok-kooperatif: 18 dönem, 2025-01 → 2026-06 = 50351
+  tb-mersis-stok-ticari-isletme: 18 dönem, 2025-01 → 2026-06 = 604255
+  tb-mersis-stok-sube: 18 dönem, 2025-01 → 2026-06 = 323176
+  tb-mersis-stok-toplam: 18 dönem, 2025-01 → 2026-06 = 2647491
+  tb-mersis-kurulan-anonim-sirket: 18 dönem, 2025-01 → 2026-06 = 1033
+  tb-mersis-kurulan-limited-sirket: 18 dönem, 2025-01 → 2026-06 = 8631
+  tb-mersis-kurulan-kollektif-sirket: 18 dönem, 2025-01 → 2026-06 = 1
+  tb-mersis-kurulan-komandit-sirket: 18 dönem, 2025-01 → 2026-06 = 0
+  tb-mersis-kurulan-kooperatif: 18 dönem, 2025-01 → 2026-06 = 205
+  tb-mersis-kurulan-ticari-isletme: 18 dönem, 2025-01 → 2026-06 = 1680
+  tb-mersis-kurulan-sube: 18 dönem, 2025-01 → 2026-06 = 3123
+  tb-mersis-kurulan-toplam: 18 dönem, 2025-01 → 2026-06 = 14673
+  tb-mersis-kapanan-anonim-sirket: 18 dönem, 2025-01 → 2026-06 = 699
+  tb-mersis-kapanan-limited-sirket: 18 dönem, 2025-01 → 2026-06 = 2626
+  tb-mersis-kapanan-kollektif-sirket: 18 dönem, 2025-01 → 2026-06 = 4
+  tb-mersis-kapanan-komandit-sirket: 18 dönem, 2025-01 → 2026-06 = 0
+  tb-mersis-kapanan-kooperatif: 18 dönem, 2025-01 → 2026-06 = 89
+  tb-mersis-kapanan-ticari-isletme: 18 dönem, 2025-01 → 2026-06 = 1143
+  tb-mersis-kapanan-sube: 18 dönem, 2025-01 → 2026-06 = 1620
+  tb-mersis-kapanan-toplam: 18 dönem, 2025-01 → 2026-06 = 6181
   tb-esnaf-esnaf-ve-sanatkar-sayisi: 19 dönem, 2025-04 → 2026-10 = 2273949
   tb-esnaf-esnaf-isletmesi-sayisi: 19 dönem, 2025-04 → 2026-10 = 2578539
   tb-esnaf-kadin-esnaf-ve-sanatkar-sayisi: 19 dönem, 2025-04 → 2026-10 = 440188
 
-427 seri -> data/veri.json
+451 seri -> data/veri.json
