@@ -1,0 +1,725 @@
+=== EXCEL ===
+19 dosya seçildi
+
+* https://ticaret.gov.tr/data/67dd5d1713b8760450674227/01_Ana_Rakam.XLSX
+    sayfa: 01-Ana Rakam Dış Ticaret (17x7)
+        Dış Ticaret Verileri (Mily |  |  |  |  |  | 
+      Dış Ticaret |  | İhracat | İthalat | Dış Ticaret Hacmi | Dış Ticaret Dengesi | İhr./ İth. (%)
+      Kasım | 2025 | 22506.33 | 30516.68 | 53023.01 | -8010.35 | 73.75
+       | 2026 | 24561.67 | 34988.38 | 59550.05 | -10426.71 | 70.2
+       | Değişim % | 9.13 | 14.65 | 12.31 | 30.17 | .
+      Ocak-Kasım | 2025 | 246935.34 | 329670.79 | 576606.13 | -82735.46 | 74.9
+       | 2026 | 261398.32 | 349494.92 | 610893.24 | -88096.6 | 74.79
+       | Değişim % | 5.86 | 6.01 | 5.95 | 6.48 | .
+      Son 12 Ay Aralık-Kasım | 2025 | 270342.36 | 361888.78 | 632231.13 | -91546.42 | 74.7
+
+* https://ticaret.gov.tr/data/67dd5d1713b8760450674227/02_Dolar_Aylık.XLSX
+    sayfa: Dolar_Aylık (173x7)
+      Aylara Göre Dış Ticaret (Mil |  |  |  |  |  | 
+      Yıl | AY | İhracat | İthalat | Hacim | Denge | Karşılama Oranı(%)
+      2013 | 1 | 12263 | 19564 | 31828 | -7301 | 62.681567317926
+      2013 | 2 | 13155 | 20346 | 33501 | -7191 | 64.6582717712025
+      2013 | 3 | 14066 | 21323 | 35389 | -7257 | 65.9683329243817
+      2013 | 4 | 13450 | 23688 | 37138 | -10238 | 56.7790392333737
+      2013 | 5 | 14142 | 23839 | 37980 | -9697 | 59.3215448602283
+      2013 | 6 | 13053 | 21694 | 34748 | -8641 | 60.1697305930799
+      2013 | 7 | 13805 | 23982 | 37787 | -10177 | 57.5639136011187
+
+* https://ticaret.gov.tr/data/67dd5d1713b8760450674227/03_Fasıl_İhr.XLSX
+    sayfa: Fasıl_İhr_20 (32x12)
+      En Fazla İhracat Yapılan 20  |  |  |  |  |  |  | 
+       |  |  | Yıllık |  |  | Ocak-Kasım | 
+      Sıra | Fasıl Kodu | Fasıl Açıklaması | 2024 | 2025 | Değişim % | 2025 | 2026
+      1 | 87 | Motorlu kara taşıtları, trak | 32437.4 | 36725.9 | 13.2 | 33166.9 | 34051.9
+      2 | 84 | Kazanlar, makinalar, mekanik | 25552.9 | 25909.4 | 1.4 | 23490 | 23717.1
+      3 | 85 | Elektrikli makina ve cihazla | 16447.6 | 17752.8 | 7.9 | 15940.4 | 18753.1
+      4 | 27 | Mineral yakıtlar, mineral ya | 16551.4 | 15250.7 | -7.9 | 14094.4 | 15267.4
+      5 | 39 | Plastikler ve mamulleri | 10920.4 | 11213.8 | 2.7 | 10274 | 11714
+      6 | 72 | Demir ve çelik | 10182.2 | 10729.9 | 5.4 | 9768.3 | 10426.4
+
+* https://ticaret.gov.tr/data/67dd5d1713b8760450674227/04_Fasıl_İth.XLSX
+    sayfa: Fasıl_İth_20 (31x12)
+      En Fazla İthalat Yapılan 20  |  |  |  |  |  |  | 
+       |  |  | Yıllık |  |  | Ocak-Kasım | 
+      Sıra | Fasıl Kodu | Fasıl Açıklaması | 2024 | 2025 | Değişim % | 2025 | 2026
+      1 | 27 | Mineral yakıtlar, mineral ya | 65589.7 | 62527.8 | -4.7 | 56400.2 | 70376.8
+      2 | 84 | Kazanlar, makinalar, mekanik | 39557.6 | 41644.6 | 5.3 | 37391.5 | 38921.8
+      3 | 85 | Elektrikli makina ve cihazla | 27223.1 | 29985.1 | 10.1 | 27043.3 | 30839.7
+      4 | 87 | Motorlu kara taşıtları, trak | 31670.1 | 36842.9 | 16.3 | 33095.3 | 27220.1
+      5 | 72 | Demir ve çelik | 23658.7 | 22203 | -6.2 | 20356.2 | 20623.6
+      6 | 71 | Kıymetli veya yarı kıymetli  | 24872.9 | 28110.5 | 13 | 25838.6 | 16589.7
+
+* https://ticaret.gov.tr/data/67dd5d1713b8760450674227/05_Ülke_İhr.XLSX
+    sayfa: Ülke_İhr_20 (31x14)
+      En Fazla İhracat Yapılan 20  |  |  |  |  |  |  | 
+       |  | Yıllık |  |  |  | Ocak-Kasım | 
+      Sıra | Ülke Adı | 2024 | 2025 | Değişim % | Pay % | 2025 | 2026
+      1 | Almanya | 20430.8 | 22169.9 | 8.5 | 8.1 | 20411.7 | 21062.6
+      2 | ABD | 16351.1 | 16327.9 | -0.1 | 6 | 14764.1 | 17260
+      3 | İngiltere | 15288.6 | 16771.2 | 9.7 | 6.1 | 15191.2 | 14836.9
+      4 | İtalya | 12947.4 | 13218.7 | 2.1 | 4.8 | 12202.4 | 12651
+      5 | Irak | 13001.4 | 12374 | -4.8 | 4.5 | 11043.2 | 10394.6
+      6 | Fransa | 10043.5 | 11193.8 | 11.5 | 4.1 | 9935.5 | 10324.5
+
+* https://ticaret.gov.tr/data/67dd5d1713b8760450674227/06_Ülke_İth_.XLSX
+    sayfa: Ülke_İth_20 (32x14)
+      En Fazla İthalat Yapılan 20  |  |  |  |  |  |  | 
+       |  | Yıllık |  |  |  | Ocak-Kasım | 
+      Sıra | Ülke Adı | 2024 | 2025 | Değişim % | Pay % | 2025 | 2026
+      1 | Çin | 44928.4 | 49569.1 | 10.3 | 13.6 | 44919.4 | 50683.8
+      2 | Almanya | 27084.1 | 30100.6 | 11.1 | 8.2 | 27078.2 | 24814.3
+      3 | ABD | 16226.2 | 18079.2 | 11.4 | 4.9 | 16058.1 | 18509.5
+      4 | Rusya Federasyonu | 44018.4 | 42437.2 | -3.6 | 11.6 | 38634.7 | 31873.9
+      5 | İtalya | 19310.7 | 15735.8 | -18.5 | 4.3 | 14118.3 | 13969.9
+      6 | İsviçre | 11173.8 | 15738.1 | 40.8 | 4.3 | 14311.5 | 10529.1
+
+* https://ticaret.gov.tr/data/67dd5d1713b8760450674227/07_ÜlkeGrup_İhr.XLSX
+    sayfa: Ülke_Grup_İhr (19x15)
+      Coğrafi Ülke Grupları İhraca |  |  |  |  |  |  | 
+       |  |  | Yıllık |  |  |  | Ocak-Kasım
+      Sıra | Ana Ülke Grupları | Ülke Grupları | 2024 | 2025 | Değişim % | Pay % | 2025
+      1 | Avrupa | Avrupa Birliği 27 | 108500.6 | 116823.9 | 7.7 | 42.8 | 106918.2
+       |  | Diğer Avrupa (AB Hariç) | 40105.6 | 41212.4 | 2.8 | 15.1 | 37517.1
+      2 | Afrika | Kuzey Afrika | 14410.5 | 15271.4 | 6 | 5.6 | 13709.5
+       |  | Diğer Afrika | 7113.6 | 7665.7 | 7.8 | 2.8 | 6756.1
+      3 | Amerika | Güney Amerika | 2917.4 | 2930.8 | 0.5 | 1.1 | 2577.8
+       |  | Kuzey Amerika | 18056.9 | 17905.3 | -0.8 | 6.6 | 16204.1
+
+* https://ticaret.gov.tr/data/67dd5d1713b8760450674227/08_ÜlkeGrup_İth.XLSX
+    sayfa: Ülke_Grup_İth (20x15)
+      Coğrafi Ülke Grupları İthala |  |  |  |  |  |  | 
+       |  |  | Yıllık |  |  |  | Ocak-Kasım
+      Sıra | Ana Ülke Grupları | Ülke Grupları | 2024 | 2025 | Değişim % | Pay % | 2025
+      1 | Avrupa | Avrupa Birliği 27 | 110399.3 | 115707.9 | 4.8 | 31.7 | 103870.2
+       |  | Diğer Avrupa (AB Hariç) | 67807 | 71684.2 | 5.7 | 19.6 | 65092.6
+      2 | Afrika | Kuzey Afrika | 8153.8 | 7478.9 | -8.3 | 2 | 6857.9
+       |  | Diğer Afrika | 3161.3 | 3812.3 | 20.6 | 1 | 3572.4
+      3 | Amerika | Güney Amerika | 8244.6 | 8209.7 | -0.4 | 2.2 | 7495.8
+       |  | Kuzey Amerika | 17443.1 | 19242 | 10.3 | 5.3 | 17031.4
+
+* https://ticaret.gov.tr/data/67dd5d1713b8760450674227/09_GEG_İhr.XLSX
+    sayfa: GEG_İhr (13x14)
+      Geniş Ekonomik Grupların Sın |  |  |  |  |  |  | 
+       |  | Yıllık |  |  |  | Ocak-Kasım | 
+      GEG Kodu | GEG Açıklaması | 2024 | 2025 | Değişim % | Pay % | 2025 | 2026
+      1 | Yatırım (Sermaye) Malları | 33949.5 | 38716.8 | 14 | 14.2 | 34075.9 | 37479.5
+      2 | Hammadde-Aramallar | 130648.2 | 135769.3 | 3.9 | 49.7 | 124070.1 | 136631.4
+      3 | Tüketim Malları | 93682.6 | 92858.2 | -0.8799926560535347 | 34 | 84376.9 | 81766
+      4 | Diğer | 3497.8 | 5889.5 | 68.37726570987476 | 2.2 | 4412.4 | 5521.5
+      Toplam |  | 261778.1 | 273233.7 | 4.376072711964831 | 100 | 246935.3 | 261398.3
+
+* https://ticaret.gov.tr/data/67dd5d1713b8760450674227/10_GEG_İth.XLSX
+    sayfa: GEG_İth (13x14)
+      Geniş Ekonomik Grupların Sın |  |  |  |  |  |  | 
+       |  | Yıllık |  |  |  | Ocak-Kasım | 
+      GEG Kodu | GEG Açıklaması | 2024 | 2025 | Değişim % | Pay % | 2025 | 2026
+      1 | Yatırım (Sermaye) Malları | 50632.6 | 54894.8 | 8.4 | 15 | 48488.2 | 48909.8
+      2 | Hammadde-Aramallar | 238253.2 | 250127.3 | 5 | 68.5 | 226719.7 | 249176.8
+      3 | Tüketim Malları | 54469.1 | 59217.4 | 8.717419601205092 | 16.2 | 53432.3 | 50242.5
+      4 | Diğer | 655.4 | 1166.8 | 78.02868477265793 | 0.3 | 1030.5 | 1165.8
+      Toplam |  | 344010.3 | 365406.3 | 6.219581216027543 | 100 | 329670.8 | 349494.9
+
+* https://ticaret.gov.tr/data/67dd5d1713b8760450674227/11_Teknoloji_İhr.XLSX
+    sayfa: Teknoloji_İhr (13x11)
+      Teknoloji Yoğunluğuna Göre İ |  |  |  |  |  |  | 
+       |  | Yıllık |  |  | Ocak-Kasım |  | 
+      Sınıflama Kodu | İmalat Sanayi Teknoloji Sını | 2024 | 2025 | Değişim % | 2025 | 2026 | Değişim %
+      1 | Yüksek Teknolojili Ürünler | 8800.9 | 9908.9 | 12.6 | 8358.8 | 9817.8 | 17.5
+      2 | Orta Yüksek Teknolojili Ürün | 92329.7 | 101990.2 | 10.5 | 91853.8 | 97904.7 | 6.6
+      3 | Orta Düşük Teknolojili Ürünl | 69395.8 | 70510.5 | 1.606293176244091 | 64194.2 | 70916.3 | 10.471506771639815
+      4 | Düşük Teknolojili Ürünler | 75942.8 | 75116.8 | -1.0876607130629894 | 68620.2 | 66192.1 | -3.5384624352595755
+      Toplam |  | 246469.2 | 257526.4 | 4.486240065695828 | 233027 | 244830.8 | 5.065421603505168
+
+* https://ticaret.gov.tr/data/67dd5d1713b8760450674227/12_Teknoloji_İth.XLSX
+    sayfa: Teknoloji_İth (13x11)
+      Teknoloji Yoğunluğuna Göre İ |  |  |  |  |  |  | 
+       |  | Yıllık |  |  | Ocak-Kasım |  | 
+      Sınıflama Kodu | İmalat Sanayi Teknoloji Sını | 2024 | 2025 | Değişim % | 2025 | 2026 | Değişim %
+      1 | Yüksek Teknolojili Ürünler | 30993.5 | 35401.1 | 14.2 | 31151.2 | 33807.7 | 8.5
+      2 | Orta Yüksek Teknolojili Ürün | 122815.9 | 132308.8 | 7.7 | 119544.3 | 121388.5 | 1.5
+      3 | Orta Düşük Teknolojili Ürünl | 88315 | 94370.8 | 6.8570458019589 | 85578.3 | 88644.6 | 3.5830344842092012
+      4 | Düşük Teknolojili Ürünler | 37942.5 | 36713.7 | -3.23858470053371 | 33560.7 | 34153.6 | 1.766649682515566
+      Toplam |  | 280066.9 | 298794.4 | 6.6867951907205025 | 269834.5 | 277994.5 | 3.024075868726942
+
+* https://ticaret.gov.tr/data/67dd5d1713b8760450674227/13_TL_Aylık.XLSX
+    sayfa: TL_Aylık (29x5)
+      Türk Lirası ile Yapılan Dış  |  |  |  | 
+      Yıl | AY | İhracat | İthalat | Hacim
+      2025 | 1 | 26302.8 | 70318.7 | 96621.4
+      2025 | 2 | 28284.9 | 84017.9 | 112302.8
+      2025 | 3 | 30868.3 | 95768.7 | 126637.1
+      2025 | 4 | 24298.4 | 97191.3 | 121489.7
+      2025 | 5 | 28691.8 | 90019.5 | 118711.3
+      2025 | 6 | 23767.7 | 98537 | 122304.6
+      2025 | 7 | 28134.7 | 104325.8 | 132460.5
+
+* https://ticaret.gov.tr/data/67dd5d1713b8760450674227/14_Ana_Rakam _Enerji Hariç.XLSX
+    sayfa:   (17x7)
+      Enerji Hariç  Dış Ticaret Ve |  |  |  |  |  | 
+      Dış Ticaret |  | İhracat | İthalat | Dış Ticaret Hacmi | Dış Ticaret Dengesi | İhr./ İth. (%)
+      Kasım | 2025 | 21449.66 | 25712.5 | 47162.15 | -4262.84 | 83.42
+       | 2026 | 22994.45 | 26230.41 | 49224.86 | -3235.95 | 87.66
+       | Değişim % | 7.2 | 2.01 | 4.37 | -24.09 | .
+      Ocak-Kasım | 2025 | 232840.98 | 273270.56 | 506111.54 | -40429.59 | 85.21
+       | 2026 | 246130.95 | 279118.17 | 525249.12 | -32987.21 | 88.18
+       | Değişim % | 5.71 | 2.14 | 3.78 | -18.41 | .
+
+* https://ticaret.gov.tr/data/67dd5d1713b8760450674227/15_Ana_Rakam _ Altın Hariç.XLSX
+    sayfa:   (19x7)
+      Altın Hariç  Dış Ticaret Ver |  |  |  |  |  | 
+      Dış Ticaret |  | İhracat | İthalat | Dış Ticaret Hacmi | Dış Ticaret Dengesi | İhr./ İth. (%)
+      Kasım | 2025 | 22427 | 28052.9 | 50479.9 | -5625.9 | 79.95
+       | 2026 | 24460.66 | 33661.61 | 58122.27 | -9200.95 | 72.67
+       | Değişim % | 9.07 | 19.99 | 15.14 | 63.55 | .
+      Ocak-Kasım | 2025 | 244213.92 | 308535.79 | 552749.7 | -64321.87 | 79.15
+       | 2026 | 256832.6 | 336808.53 | 593641.13 | -79975.93 | 76.25
+       | Değişim % | 5.17 | 9.16 | 7.4 | 24.34 | .
+
+* https://ticaret.gov.tr/data/67dd5d1713b8760450674227/16_Ana_Rakam _Enerji ve Altın Hariç.XLSX
+    sayfa:   (19x8)
+      Enerji ve Altın Hariç Dış Ti |  |  |  |  |  |  | 
+      Dış Ticaret |  | İhracat | İthalat | Dış Ticaret Hacmi | Dış Ticaret Dengesi | İhr./ İth. (%) | 
+      Kasım | 2025 | 21370.33 | 23248.72 | 44619.04 | -1878.39 | 91.92 | 
+       | 2026 | 22893.45 | 24903.64 | 47797.08 | -2010.19 | 91.93 | 
+       | Değişim % | 7.13 | 7.12 | 7.12 | 7.02 | . | 
+      Ocak-Kasım | 2025 | 230119.56 | 252135.55 | 482255.12 | -22015.99 | 91.27 | 
+       | 2026 | 241565.23 | 266431.78 | 507997.01 | -24866.54 | 90.67 | 
+       | Değişim % | 4.97 | 5.67 | 5.34 | 12.95 | . | 
+
+* https://ticaret.gov.tr/data/67dd4b8013b876045067417b/Tablo 1 - Cinsiyete Göre İhracatçı Firmalarda Çalışanların Oranı (2013-2025).xlsx
+    sayfa: Sayfa1 (18x4)
+      Cinsiyete Göre İhracatçı Fir |  |  | 
+       |  | Rapor Tarihi: 19.02.2026 | 
+      Cinsiyete Göre İhracatçı Fir |  |  | 
+      Yıllar | Kadın Çalışan Oranı (%) | Erkek Çalışan Oranı (%) | 
+      2013 | 24.002756926390816 | 75.99724307360918 | 
+      2014 | 25.02339868688313 | 74.97660131311686 | 
+      2015 | 25.570252269997724 | 74.42974773000228 | 
+      2016 | 25.63250434865225 | 74.36749565134775 | 
+      2017 | 26.036077071611057 | 73.96392292838894 | 
+      2018 | 26.230300984313278 | 73.76969901568673 | 
+
+* https://ticaret.gov.tr/data/67dd4b8013b876045067417b/Tablo 2 - Kadın Çalışanların İhracata Katkısı (2013-2025).xlsx
+    sayfa: Sayfa 1 (19x6)
+      Kadın Çalışanların İhracata  |  |  |  |  | 
+      Değer: $ |  |  | Rapor Tarihi: 19.02.2026 |  | 
+      Kadın Çalışanların İhracata  |  |  |  |  | 
+      Yıllar | Toplam İhracat | Kadın Çalışanların Katkısı | Kadın Çalışanların Payı (%) | Erkek Çalışanların Katkısı | Erkek Çalışanların Payı (%)
+      2013 | 161480914702 | 31572137257 | 20.67 | 121180288724 | 79.33
+      2014 | 166504861795 | 34277239712 | 21.33 | 126387755812 | 78.67
+      2015 | 150982113766 | 32184099457 | 21.94 | 114523238330 | 78.06
+      2016 | 149246999263 | 31967209029 | 22 | 113353477561 | 78
+      2017 | 164494619316 | 35469074947 | 22.16 | 124589242848 | 77.84
+      2018 | 177168756288 | 36777370264 | 21.27 | 136147191530 | 78.73
+
+* https://ticaret.gov.tr/data/6802381f13b8767308ed1277/FAALİYET İLLERİ 81 İL-KASIM.xlsx
+    sayfa: Sayfa1 (86x11)
+       | Faaliyet İllerine Göre İhrac |  |  |  |  |  | 
+       | Değer: ABD Doları |  |  |  |  |  | 
+       | İl Adı | 2024 | 2025 | Değişim % | 2025  OCAK-KASIM | 2026  OCAK-KASIM | Değişim %
+       | İSTANBUL | 56393723121.57361 | 57278849980.766 | 1.5695485422805542 | 51554453066.92751 | 53906634143.28221 | 4.5625177582644865
+       | KOCAELİ | 34106835743.156166 | 37266242177.61876 | 9.26326457914395 | 34103653112.082943 | 36675406334.15232 | 7.540990443508249
+       | İZMİR | 22536586589.893543 | 22489089755.963184 | -0.2107543382441895 | 20606117289.883205 | 21495529494.83337 | 4.316253238968174
+       | BURSA | 18208105440.702988 | 19929460337.1632 | 9.453783657316924 | 18060605389.781296 | 19171456425.356556 | 6.150685492546006
+       | ANKARA | 11033607578.140047 | 13044522732.3843 | 18.22536409785236 | 11274689695.030975 | 13364219874.55559 | 18.53292849776185
+       | TEKİRDAĞ | 13266831151.323814 | 13228407984.810774 | -0.2896182673524607 | 12077717026.976011 | 13041302179.6493 | 7.978206067596108
+=== PDF ===
+9 dosya seçildi
+
+* https://ticaret.gov.tr/data/6b111214269de17e988c8496/TİCARET BAKANLIĞI - Aylık Dış Ticaret Veri Bülteni_Kasım (1).pdf
+    4 sayfa
+    -- sayfa 1: 45 satır
+      T.C. TİCARET BAKANLIĞI
+      Ticaret Araştırmaları ve Risk Değerlendirme Genel Müdürlüğü
+      DIŞ TİCARET VERİ BÜLTENİ
+      KASIM 2026
+      _____________________________________________________________________________________________________
+      1 Kasım 2026
+      2026 yılı Kasım ayında geçen yılın aynı ayına göre; ihracat %9,1 oranında artışla 24 milyar 562 milyon
+      dolar, ithalat %14,7 oranında artışla 34 milyar 988 milyon dolar oldu. 2026 yılı Ocak-Kasım döneminde
+      ise, ihracat %5,9 oranında artışla 261 milyar 398 milyon dolar, ithalat %6,0 oranında artışla 349 milyar
+      495 milyon dolar olarak gerçekleşti.
+      Tablo 1: Dış Ticaret Verileri (Milyon Dolar)
+      Dış Ticaret İhracat İthalat Dış Ticaret Hacmi Dış Ticaret Dengesi İhr./ İth. (%)
+      Kasım
+      2025 22.506 30.517 53.023 -8.010 73,8
+      2026 24.562 34.988 59.550 -10.427 70,2
+      Değişim % 9,1 14,7 12,3 30,2 .
+      Ocak-Kasım
+      2025 246.935 329.671 576.606 -82.735 74,9
+      2026 261.398 349.495 610.893 -88.097 74,8
+      Değişim % 5,9 6,0 6,0 6,5 .
+      Son 12 Ay
+      Yıllıklandırılmış
+      12.2024-11.2025 270.342 361.889 632.231 -91.546 74,7
+      12.2025-11.2026 287.697 385.230 672.927 -97.534 74,7
+      Değişim % 6,4 6,5 6,4 6,5 .
+    -- sayfa 2: 35 satır
+      T.C. TİCARET BAKANLIĞI
+      Ticaret Araştırmaları ve Risk Değerlendirme Genel Müdürlüğü
+      DIŞ TİCARET VERİ BÜLTENİ
+      KASIM 2026
+      _____________________________________________________________________________________________________
+      2 Kasım 2026
+      Grafik 3: İhracat Yapılan İlk 5 Ülke (Milyon Dolar,
+      Kasım 2026)
+      Grafik 4: İthalat Yapılan İlk 5 Ülke (Milyon Dolar,
+      Kasım 2026)
+      • Kasım ayında en fazla ihracat yaptığımız ülkeler sırasıyla;
+      Almanya (1 milyar 902 milyon dolar), ABD (1 milyar 607
+      milyon dolar) ve İngiltere (1 milyar 315 milyon dolar)
+      oldu.
+      • Kasım ayında ihracatta en çok paya sahip ilk 10 ülkenin
+      toplam ihracat içerisindeki payı %44,4 oldu.
+      • Kasım ayında en fazla ithalat yaptığımız ülkeler
+      sırasıyla; Çin (4 milyar 950 milyon dolar), Almanya (2
+      milyar 285 milyon dolar) ve ABD (1 milyar 596 milyon
+      dolar) oldu.
+      • Kasım ayında ithalatta en çok paya sahip ilk 10
+      ülkenin toplam ithalat içerisindeki payı %46,6 oldu.
+      Grafik 5: Ülke Gruplarına Göre İhracat (Milyar Dolar, Kasım
+      2026)
+      Grafik 6: Ülke Gruplarına Göre İthalat (Milyar Dolar,
+    -- sayfa 3: 38 satır
+      T.C. TİCARET BAKANLIĞI
+      Ticaret Araştırmaları ve Risk Değerlendirme Genel Müdürlüğü
+      DIŞ TİCARET VERİ BÜLTENİ
+      KASIM 2026
+      _____________________________________________________________________________________________________
+      3 Kasım 2026
+      Grafik 7: BEC Sınıflamasına Göre İhracatın Dağılımı
+      (%, Kasım 2026)
+      Grafik 8: BEC Sınıflamasına Göre İthalatın Dağılımı
+      (%, Kasım 2026)
+      • Kasım ayında Geniş Ekonomik Grupların (BEC)
+      sınıflamasına göre, en çok ihracat 12 milyar 519 milyon
+      dolarla (%18,5 artış) “Hammadde (Ara malları)”
+      grubunda yapılırken, bu grubu sırasıyla 7 milyar 640
+      milyon dolarla (%5,1 azalış) “Tüketim Malları” ve 3
+      milyar 999 milyon dolarla (%25,2 artış) “Yatırım
+      (Sermaye) Malları” grupları takip etti.
+      • Kasım ayında Geniş Ekonomik Grupların (BEC)
+      sınıflamasına göre, en çok ithalat 25 milyar 638 milyon
+      dolarla (%24,0 artış) “Hammadde (Ara malları)”
+      grubunda yapılırken, bu grubu sırasıyla 4 milyar 661
+      milyon dolarla (%0,02 artış) “Yatırım (Sermaye)
+      Malları” ve 4 milyar 611 milyon dolarla (%7,1 azalış)
+      “Tüketim Malları” grupları takip etti.
+      • Kasım ayında sektörlere göre ihracatın payı sırasıyla;
+    anahtar sözcüklü satırlar (ilk 15):
+      s4: Bültende yer verilen görüş ve değerlendirmeler, hiçbir kişi, kurum veya kuruluşa herhangi bir taahhüt içermeme
+
+* https://ticaret.gov.tr/data/5e18288613b8761dccd355ce/Ekonomik Görünüm 2026 Kasım.pdf
+    82 sayfa
+    -- sayfa 1: 5 satır
+      Not: Sunumda yer verilen veri, görüş ve değerlendirmeler, hiçbir kişi, kurum veya kuruluşa herhangi bir taahhüt içermemekte olup s
+      Ticaret Araştırmaları ve Risk Değerlendirme Genel Müdürlüğü
+      EKONOMİK GÖRÜNÜM
+      Son Güncelleme Tarihi: 10.12.2026
+      Kasım 2026
+    -- sayfa 2: 12 satır
+      2
+      İÇİNDEKİLER
+      A- MAKROEKONOMİK GELİŞMELER 3
+      B- MAKROEKONOMİK GÖRÜNÜM 20
+      C- İÇ TİCARET GELİŞMELERİ 31
+      D- DIŞ TİCARETTE GELİŞMELER 38
+      1) MAL TİCARETİ 39
+      2) ULUSLARARASI HİZMET TİCARETİ 52
+      E- YATIRIM ORTAMI 65
+      F- SERBEST BÖLGELER 71
+      G- İKİLİ, BÖLGESEL, ÇOKLU ve ÇOK TARAFLI TİCARET 78
+      2023 yılında dünyada üretim ve ticarette zayıf bir seyir izlenmektedir.
+    -- sayfa 3: 1 satır
+      A- MAKROEKONOMİK GELİŞMELER
+    anahtar sözcüklü satırlar (ilk 15):
+      s10: *Endekslerin 50 değerinin üzerinde olması iyileşmeye işaret ederken 50’nin altında
+      s10: Alma Yöneticileri Endeksi (PMI), 2026 yılı Kasım
+      s10: Satın Alma Yöneticileri Endeksi (PMI)*
+      s10: Yeni İhracat Siparişleri Endeksi*
+      s10: İmalat PMI ve Yeni İhracat Siparişleri Endeksleri
+      s10: ▪ Yeni İhracat Siparişleri Endeksi 2026 yılı Kasım
+      s11: Yeni İhracat Siparişleri Endeksi, Kasım 2026
+      s11: İmalat PMI ve Yeni İhracat Siparişleri Endeksleri
+      s11: İmalat Sanayi Satın Alma Yöneticileri Endeksi (PMI), Kasım 2026
+      s18: * Ticaret Hacim Endeksinde (2021=100) mevsim etkisinden arındırılmış veriler kullanılmakta ve artışlar yıllık 
+      s18: Küresel Ticaret Hacim Endekslerindeki Gelişmeler
+      s19: *Sanayi Üretim Endeksinde (2021=100) mevsim etkisinden arındırılmış
+      s19: Küresel Sanayi Üretim Endekslerindeki Gelişmeler
+      s19: Sanayi Üretim Endeksindeki Aylık Değişimler* (6 Aylık Hareketli Ort.)
+      s1: Not: Sunumda yer verilen veri, görüş ve değerlendirmeler, hiçbir kişi, kurum veya kuruluşa herhangi bir taahhü
+
+* https://ticaret.gov.tr/data/6ac633a7269de1c030e9a32c/a1.Haber Bülteni 2026 Ç4.pdf
+    3 sayfa
+    -- sayfa 1: 8 satır
+      Dış Ticaret Beklenti
+      Anketi (DTBA)
+      2026 Yılı 4.Çeyrek
+      Haber Bülteni
+      Sayı: 64
+      8 Ekim 2026
+      Ticaret Araştırmaları ve Risk Değerlendirme
+      Genel Müdürlüğü
+    -- sayfa 2: 45 satır
+      Dış Ticaret Beklenti Anketi
+      Haber Bülteni
+      1
+      2026 Yılı
+      4.Çeyrek
+      DIŞ TİCARET BEKLENTİ ANKETİ 2026 YILI 4.ÇEYREK BEKLENTİLERİ
+      2026 yılı 4.çeyrek İhracat Beklenti Endeksi 96,9 olarak gerçekleşti.
+      01-16 Eylül 2026 tarihleri arasında uygulanan Dış Ticaret Beklenti Anketi sonuçlarına göre,
+      2026 yılı 4.çeyrek İhracat Beklenti Endeksi bir önceki çeyreğe göre 4,6 puan azalarak 96,9
+      oldu.
+      İhracat Beklenti Endeksine dâhil edilen soruların yayılma endekslerine göre; şu anda kayıtlı
+      ihracat sipariş düzeyi ve son üç aydaki ihracat sipariş düzeyine yönelik değerlendirmeler
+      endeksi bir önceki çeyreğe göre azalış yönünde etkilerken; gelecek 3 aya ilişkin ihracat
+      beklentisi ve ihracat sipariş beklentisine yönelik değerlendirmeler endeksi bir önceki çeyreğe
+      göre artış yönünde etkiledi.
+      Yıllara Göre Dış Ticaret Beklenti Endeksleri
+      Endekslerin 100’den büyük olması beklentilerin artış yönünde (iyimser) olduğunu, 100’den küçük olması
+      beklentilerin azalış yönünde (kötümser) olduğunu, 100 olması ise değişim beklenmediğini (nötr) göstermektedir
+      İhracat Beklenti Endeksini Oluşturan Soruların Yayılma Endeksleri
+      Endeks 2024 2025 2026
+      Ç4 Ç1 Ç2 Ç3 Ç4 Ç1 Ç2 Ç3 Ç4
+      İHRACAT BEKLENTİ
+      ENDEKSİ 98,9 101,3 109,5 105,5 105,3 109,2 99,1 101,5 96,9
+      İhracat beklentisi (Gelecek
+      3 ay) 114,4 114,0 127,7 119,9 126,0 123,4 109,1 112,2 121,2
+    -- sayfa 3: 44 satır
+      Dış Ticaret Beklenti Anketi
+      Haber Bülteni
+      2
+      2026 Yılı
+      4.Çeyrek
+      2026 yılı 4.çeyrek İthalat Beklenti Endeksi 115,4 olarak gerçekleşti.
+      2026 yılı 4.çeyrek İthalat Beklenti Endeksi bir önceki çeyreğe göre 12,7 puan artarak 115,4
+      oldu. İthalat Beklenti Endeksine dâhil edilen soruların yayılma endekslerine göre; gelecek 3
+      aya ilişkin ithalat beklentisi, gelecek 3 aya ilişkin birim fiyatı beklentisi, şu anda kayıtlı ithalat
+      sipariş düzeyi ve son üç aydaki ithalat sipariş düzeyine yönelik değerlendirmeler endeksi bir
+      önceki çeyreğe göre artış yönünde etkiledi.
+      İthalat Beklenti Endeksini Oluşturan Soruların Yayılma Endeksleri
+      Endeks 2024 2025 2026
+      Ç4 Ç1 Ç2 Ç3 Ç4 Ç1 Ç2 Ç3 Ç4
+      İTHALAT BEKLENTİ
+      ENDEKSİ 110,4 117,3 103,6 114,8 115,1 109,3 104,9 102,7 115,4
+      İthalat beklentisi (Gelecek
+      3 ay) 116,8 125,3 104,6 133,1 132,1 109,7 97,3 122,9 130,1
+      İthalat birim fiyatı
+      beklentisi
+      (Gelecek 3 ay)
+      122,5 129,5 112,5 122,4 117,0 116,4 153,7 118,5 141,2
+      Şu anda kayıtlı ithalat
+      sipariş düzeyi 92,4 93,3 96,2 96,2 95,3 93,4 88,5 86,9 97,4
+      İthalat sipariş düzeyi (Son
+    anahtar sözcüklü satırlar (ilk 15):
+      s2: 2026 yılı 4.çeyrek İhracat Beklenti Endeksi 96,9 olarak gerçekleşti.
+      s2: 2026 yılı 4.çeyrek İhracat Beklenti Endeksi bir önceki çeyreğe göre 4,6 puan azalarak 96,9
+      s2: ENDEKSİ 98,9 101,3 109,5 105,5 105,3 109,2 99,1 101,5 96,9
+      s2: Endeks 2024 2025 2026
+      s2: Endekslerin 100’den büyük olması beklentilerin artış yönünde (iyimser) olduğunu, 100’den küçük olması
+      s2: Yıllara Göre Dış Ticaret Beklenti Endeksleri
+      s2: beklentisi ve ihracat sipariş beklentisine yönelik değerlendirmeler endeksi bir önceki çeyreğe
+      s2: endeksi bir önceki çeyreğe göre azalış yönünde etkilerken; gelecek 3 aya ilişkin ihracat
+      s2: İHRACAT BEKLENTİ ENDEKSİ İTHALAT BEKLENTİ ENDEKSİ Eşik Değer
+      s2: İhracat Beklenti Endeksine dâhil edilen soruların yayılma endekslerine göre; şu anda kayıtlı
+      s2: İhracat Beklenti Endeksini Oluşturan Soruların Yayılma Endeksleri
+      s3: 2026 yılı 4.çeyrek İthalat Beklenti Endeksi 115,4 olarak gerçekleşti.
+      s3: 2026 yılı 4.çeyrek İthalat Beklenti Endeksi bir önceki çeyreğe göre 12,7 puan artarak 115,4
+      s3: ENDEKSİ 110,4 117,3 103,6 114,8 115,1 109,3 104,9 102,7 115,4
+      s3: Endeks 2024 2025 2026
+
+* https://ticaret.gov.tr/data/6ac633a7269de1c030e9a32c/a3.Toplu Sonuçlar 2026 Ç4.pdf
+    31 sayfa
+    -- sayfa 1: 34 satır
+      DIŞ TİCARET BEKLENTİ ANKETİ TOPLU SONUÇLARI
+      İhracat Frekans Tabloları:
+      1. 2026 yılının 4. çeyreğine ilişkin ihracat beklentisi
+      Dönem Artacak Aynı kalacak Azalacak Denge
+      2019/Ç4 43,7 33,4 19,8 23,9
+      2020/Ç1 40,6 41,3 15,0 25,5
+      2020/Ç2 38,3 35,9 22,7 15,6
+      2020/Ç3 45,5 23,7 27,0 18,5
+      2020/Ç4 44,5 34,0 17,2 27,3
+      2021/Ç1 43,4 35,9 17,3 26,1
+      2021/Ç2 50,4 35,0 11,6 38,8
+      2021/Ç3 50,9 33,7 11,3 39,6
+      2021/Ç4 51,8 33,3 11,9 39,9
+      2022/Ç1 48,9 32,5 14,7 34,2
+      2022/Ç2 46,4 35,1 16,0 30,4
+      2022/Ç3 43,2 35,9 17,4 25,8
+      2022/Ç4 36,8 36,2 23,4 13,4
+      2023/Ç1 36,0 36,8 23,9 12,1
+      2023/Ç2 41,9 38,0 16,7 25,2
+      2023/Ç3 39,2 37,3 21,0 18,2
+      2023/Ç4 39,9 38,2 18,7 21,3
+      2024/Ç1 39,7 38,4 18,8 20,9
+      2024/Ç2 42,4 42,1 11,8 30,6
+      2024/Ç3 37,3 41,3 17,1 20,2
+      2024/Ç4 34,2 42,8 19,3 14,9
+    -- sayfa 2: 32 satır
+      2. 2026 yılının 4. çeyreğine ilişkin sektörün ihracat beklentisi
+      Dönem Artacak Aynı kalacak Azalacak Denge
+      2019/Ç4 33,0 29,8 18,4 14,6
+      2020/Ç1 29,3 35,1 15,9 13,4
+      2020/Ç2 28,2 32,7 21,1 7,1
+      2020/Ç3 38,5 19,7 25,8 12,7
+      2020/Ç4 38,3 27,3 16,8 21,5
+      2021/Ç1 32,7 34,7 16,3 16,3
+      2021/Ç2 40,2 30,6 11,0 29,2
+      2021/Ç3 41,9 30,8 10,9 31,0
+      2021/Ç4 42,3 30,4 9,8 32,5
+      2022/Ç1 42,7 29,3 12,5 30,2
+      2022/Ç2 40,7 28,4 15,8 24,9
+      2022/Ç3 34,2 31,3 17,0 17,2
+      2022/Ç4 29,9 31,2 22,2 7,7
+      2023/Ç1 26,4 33,5 22,9 3,5
+      2023/Ç2 30,6 36,8 16,7 13,9
+      2023/Ç3 31,3 34,9 19,3 12,0
+      2023/Ç4 30,2 37,9 15,7 14,6
+      2024/Ç1 30,5 37,5 15,0 15,5
+      2024/Ç2 32,4 40,1 11,1 21,3
+      2024/Ç3 25,9 37,3 16,6 9,3
+      2024/Ç4 25,0 37,1 18,6 6,4
+      2025/Ç1 25,0 35,0 21,4 3,6
+      2025/Ç2 29,7 36,8 16,1 13,6
+    -- sayfa 3: 32 satır
+      3. 2026 yılının 4. çeyreğine ilişkin ihracat sipariş beklentisi
+      Dönem Artacak Aynı kalacak Azalacak Denge
+      2019/Ç4 41,7 32,2 19,2 22,5
+      2020/Ç1 38,8 38,0 15,8 23,0
+      2020/Ç2 37,7 31,2 23,7 14,0
+      2020/Ç3 42,0 23,1 26,2 15,8
+      2020/Ç4 44,3 29,1 18,8 25,5
+      2021/Ç1 41,4 34,1 17,3 24,1
+      2021/Ç2 48,0 35,0 11,6 36,4
+      2021/Ç3 46,4 34,1 11,1 35,3
+      2021/Ç4 48,4 33,1 12,1 36,3
+      2022/Ç1 47,1 33,5 13,3 33,8
+      2022/Ç2 45,3 31,8 17,6 27,6
+      2022/Ç3 41,4 33,8 18,9 22,5
+      2022/Ç4 35,2 35,1 23,4 11,9
+      2023/Ç1 34,8 36,0 22,7 12,1
+      2023/Ç2 38,2 41,2 14,5 23,7
+      2023/Ç3 37,7 37,0 20,5 17,3
+      2023/Ç4 37,3 38,8 18,1 19,2
+      2024/Ç1 38,6 36,8 19,3 19,3
+      2024/Ç2 41,9 41,0 11,7 30,2
+      2024/Ç3 34,3 41,7 16,4 17,9
+      2024/Ç4 29,8 43,0 19,3 10,5
+      2025/Ç1 36,9 35,9 20,3 16,7
+      2025/Ç2 37,0 38,9 16,1 20,8
+
+* https://ticaret.gov.tr/data/6ac633a7269de1c030e9a32c/a4.Soru Bazında Endeksler 2026 Ç4.pdf
+    2 sayfa
+    -- sayfa 1: 70 satır
+      İhracat Beklenti Endeksi
+      İhracat beklentisi
+      Sektöre yönelik ihracat beklentisi
+      İhracat siparişi beklentisi
+      İhracat birim fiyatı beklentisi
+      Pazar payı beklentisi
+      Rakiplere yönelik pazar payı beklentisi
+      Şu anda kayıtlı ihracat sipariş düzeyi
+      Son 3 aydaki ihracat sipariş düzeyi
+      Avrupa ülkelerine ihracat beklentisi
+      Orta Doğu ülkelerine ihracat beklentisi
+      Türk Cumhuriyetlerine ihracat beklentisi
+      Diğer Asya ülkelerine ihracat beklentisi
+      Afrika ülkelerine ihracat beklentisi
+      Amerika ülkelerine ihracat beklentisi
+      Diğer ülkelere ihracat beklentisi
+      2014 Ç2 116,7 138,5 137,2 134,0 100,4 119,2 98,0 91,3 102,9 136,8 118,6 115,0 114,8 122,5 119,3 112,1
+      Ç3 113,7 125,7 118,1 123,4 103,4 104,9 97,4 82,6 123,1 128,7 109,4 112,5 113,4 111,8 114,3 106,4
+      Ç4 114,1 132,7 121,6 128,2 105,7 112,8 100,1 91,2 104,2 114,7 104,1 113,5 109,4 100,0 105,1 104,3
+      2015 Ç1 108,5 118,7 111,6 119,8 97,5 112,5 96,6 78,2 117,1 111,4 100,4 100,5 99,4 103,1 114,9 103,0
+      Ç2 105,7 128,0 125,9 127,3 100,9 112,7 93,5 80,6 87,0 118,9 103,5 106,7 112,2 106,7 111,5 97,8
+      Ç3 108,3 127,1 120,6 129,3 96,3 106,7 97,3 80,4 96,3 119,4 104,6 99,4 102,1 106,5 110,5 107,3
+      Ç4 107,2 122,4 113,0 117,9 95,2 116,0 93,1 88,3 100,0 123,6 99,1 104,5 97,2 100,9 105,4 105,0
+      2016 Ç1 99,9 105,2 89,4 100,9 94,9 100,9 83,6 87,8 105,8 108,2 90,5 90,9 94,0 88,3 97,7 99,3
+      Ç2 111,7 139,3 121,3 134,8 103,0 112,3 95,3 79,7 93,1 120,9 110,4 94,7 98,1 112,0 110,0 100,0
+    -- sayfa 2: 67 satır
+      İthalat Beklenti Endeksi
+      İthalat beklentisi
+      Sektöre yönelik ithalat beklentisi
+      İthalat birim  fiyatı beklentisi
+      Şu anda kayıtlı ithalat sipariş düzeyi
+      Son 3 aydaki ithalat sipariş düzeyi
+      Avrupa ülkelerinden ithalat beklentisi
+      Orta Doğu ülkelerinden ithalat beklentisi
+      Türk Cumhuriyetlerinden ithalat beklentisi
+      Diğer Asya ülkelerinden ithalat beklentisi
+      Afrika ülkelerinden ithalat beklentisi
+      Amerika ülkelerinden ithalat beklentisi
+      Diğer ülkelerden ithalat beklentisi
+      2014 Ç2 104,1 120,2 113,8 112,9 88,4 94,8 100,2 106,5 103,8 110,3 114,7 96,6 101,3
+      Ç3 110,3 126,9 121,7 108,3 87,8 118,0 108,0 113,6 114,4 102,1 110,5 99,4 98,1
+      Ç4 109,9 117,9 112,2 107,7 96,4 117,5 116,2 97,9 97,3 120,2 99,4 104,3 100,6
+      2015 Ç1 104,2 119,6 110,2 103,7 93,6 99,7 92,4 112,2 102,2 106,3 96,1 101,7 98,8
+      Ç2 96,0 109,4 115,2 95,4 94,4 84,8 94,8 99,2 98,0 99,2 97,3 103,8 98,7
+      Ç3 105,5 131,0 132,3 104,0 88,9 98,2 106,4 113,2 111,5 114,7 113,5 102,1 100,3
+      Ç4 100,0 101,8 102,0 91,8 86,1 120,2 103,8 95,9 96,3 108,9 83,9 97,2 109,1
+      2016 Ç1 97,9 109,8 109,4 88,3 92,4 101,0 108,9 99,9 85,7 118,3 87,3 94,3 113,4
+      Ç2 103,1 113,3 107,3 113,3 89,3 96,4 104,7 97,6 99,2 108,4 99,6 104,6 101,9
+      Ç3 101,4 105,3 109,5 97,2 95,8 107,4 93,0 98,1 98,1 92,4 86,9 95,5 86,1
+      Ç4 109,1 119,2 115,7 125,1 83,9 108,0 126,9 98,8 87,2 106,3 114,7 108,0 98,4
+      2017 Ç1 110,3 107,2 100,6 130,7 100,9 102,3 109,1 108,5 107,5 112,8 107,5 100,7 108,2
+    anahtar sözcüklü satırlar (ilk 15):
+      s1: DIŞ TİCARET BEKLENTİ ANKETİ SORU BAZINDA ENDEKSLER
+      s1: Not: Her bir soru için ayrı ayrı hesaplanan yayılma endekslerinde ihracata göre ağırlıklandırılmış frekanslar 
+      s1: İhracat Beklenti Endeksi
+      s2: DIŞ TİCARET BEKLENTİ ANKETİ SORU BAZINDA ENDEKSLER
+      s2: Not: Her bir soru için ayrı ayrı hesaplanan yayılma endekslerinde ithalata göre ağırlıklandırılmış frekanslar 
+      s2: İthalat Beklenti Endeksi
+
+* https://ticaret.gov.tr/data/5b8707aa13b8761450e18e06/2026/tablo_1_faaliyet_ruhsatlarinin_konularina_gore_dagilimi_Oca_2026.pdf
+    2 sayfa
+    -- sayfa 1: 24 satır
+      SERBEST BÖLGE FAALİYET RUHSATLARININ KONULARINA VE MENŞEYE GÖRE DAĞILIMI
+      BREAKDOWN OF FREE ZONE OPERATION LICENCES BY FIELDS OF ACTIVITY AND COUNTRY OF ORIGIN
+      Tablo 1
+      Table 1
+      FAALİYET KONULARI YERLİ PAY YABANCI PAY TOPLAM PAY
+      Fields of Activity Local  Share Foreign  Share Total  Share
+      (%) (%) (%)
+      ÜRETİM
+      Production
+      ALIM - SATIM
+      Merchantry
+      DİĞER
+      Other
+      TOPLAM
+      Total
+      33,2
+      2025
+      899 42,5 352 49,0 1.251 44,2
+      693 32,8 246 34,3 939
+      100,0
+      522 24,7 120 16,7 642 22,7
+      2.114 100 718 100 2.832
+      Sayfa 1/2
+      Page 1/2
+    -- sayfa 2: 24 satır
+      SERBEST BÖLGE FAALİYET RUHSATLARININ KONULARINA GÖRE DAĞILIMI VE DEĞİŞİM ORANLARI
+      CHANGES IN AND BREAKDOWN OF FREE ZONE OPERATION LICENCES BY FIELDS OF ACTIVITY
+      Tablo 1
+      Table 1
+      FAALİYET KONULARI DEĞİŞİM PAY DEĞİŞİM
+      Fields of Activity Change Share Change
+      2024/23 (%) 2025 (%) 2025/24 (%)
+      ÜRETİM
+      Production
+      ALIM - SATIM
+      Merchantry
+      DİĞER
+      Other
+      TOPLAM
+      Total
+      2023 2024 2025
+      1.285 0,51.291 1.251 44,2
+      1.010 -1,2998 -5,9939 33,2
+      -3,1
+      100,0
+      685 -0,6681 -5,7642 22,7
+      2.980 -0,32.970 -4,62.832
+      Sayfa 2/2
+      Page 2/2
+
+* https://ticaret.gov.tr/data/5b8707aa13b8761450e18e06/2026/tablo_2_serbest_bolgelerin_ticaret_hacimlerinin_yillara_gore_degisimi_Oca_2026_1_merged.pdf
+    2 sayfa
+    -- sayfa 1: 97 satır
+      SERBEST BÖLGELERİN TİCARET HACİMLERİNİN YILLARA GÖRE DEĞİŞİMİ
+      CHANGE OF TRADE VOLUMES IN TURKISH FREE ZONES BY YEARS
+      Tablo 2
+      Table 2
+      BÖLGELER PAY PAY PAY PAY PAY PAY
+      Free Zones Share Share Share Share Share Share
+      (1.000$) (%) (%) (%) (%) (%) (%)
+      ADANA YUMURTALIK
+      ANTALYA
+      AVRUPA
+      Europe
+      BATI ANADOLU
+      Western Anatolia
+      BURSA
+      DENİZLİ
+      EGE
+      Aegea
+      GAZİANTEP
+      İSTANBUL ENDÜSTRİ VE TİC.
+      Istanbul Industry & Trade
+      İSTANBUL İHTİSAS (AHL)
+      Istanbul Atatürk Airport
+      İSTANBUL TRAKYA
+      Istanbul Thrace
+      İZMİR
+    -- sayfa 2: 120 satır
+      SERBEST BÖLGELERİN TİCARET HACİMLERİNİN YILLARA GÖRE DEĞİŞİMİ
+      CHANGE OF TRADE VOLUMES IN TURKISH FREE ZONES BY YEARS
+      Tablo 2
+      Table 2
+      BÖLGELER DEĞİŞİM DEĞİŞİM DEĞİŞİM DEĞİŞİM DEĞİŞİM
+      Free Zones Change Change Change Change Change
+      (1.000$) 2021/20 (%) 2022/21 (%) 2023/22 (%) 2024/23 (%) 2025/24 (%)
+      ADANA YUMURTALIK
+      ANTALYA
+      AVRUPA
+      Europe
+      BATI ANADOLU
+      Western Anatolia
+      BURSA
+      DENİZLİ
+      EGE
+      Aegean
+      GAZİANTEP
+      İSTANBUL ENDÜSTRİ VE TİC.
+      Istanbul Industry & Trade
+      İSTANBUL İHTİSAS (AHL)
+      Istanbul Atatürk Airport
+      İSTANBUL TRAKYA
+      Istanbul Thrace
+      İZMİR
+
+* https://ticaret.gov.tr/data/5b8707aa13b8761450e18e06/2026/tablo_6_serbest_bolgelerde_istihdam_Oca_2025.pdf
+    1 sayfa
+    -- sayfa 1: 121 satır
+      SERBEST BÖLGELERDE İSTİHDAM
+      STRUCTURE OF EMPLOYMENT IN TURKISH FREE ZONES
+      Tablo 6
+      Table 6
+      BÖLGELER
+      Free Zones
+      İŞÇİ
+      BÜRO
+      PERSON. DİĞER TOPLAM İŞÇİ
+      BÜRO
+      PERSON. DİĞER İŞÇİ
+      BÜRO
+      PERSON. DİĞER
+      Worker Office Others Total Worker Office Others Total DEĞİŞİM Worker Office Others Total PAY DEĞİŞİM
+      Staff Staff Change Staff Share Change
+      24/23(%) (%) 25/24(%)
+      EGE
+      Aegean
+      BURSA
+      MERSİN
+      ANTALYA
+      AVRUPA
+      Europe
+      KAYSERİ
+      İSTANBUL ENDÜSTRİ VE TİC.
+
+* https://ticaret.gov.tr/data/6214a79a13b876b4f0182f66/Oda ve Borsa Sayıları.pdf
+    1 sayfa
+    -- sayfa 1: 11 satır
+      İl İlçe Toplam
+      Ticaret ve Sanayi Odası 69 117 186
+      Ticaret Odası 12 40 52
+      Sanayi Odası 12 - 12
+      Deniz Ticaret Odası 2 - 115
+      Ticaret Borsası 60 55 367
+      Kaynak: https://www.tobb.org.tr/ (Veriler yıllık olarak güncellenmektedir.)
+      T.C.
+      TİCARET BAKANLIĞI
+      ODA VE BORSA SAYILARI
+      Rapor Tarihi: 31.12.2025
