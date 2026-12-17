@@ -1551,14 +1551,16 @@ _ANKET_SATIR = re.compile(r"^(\d{4})/Ç([1-4])\s+(-?[\d.,]+)\s+(-?[\d.,]+)\s+(-?
 
 def _tb_anket_ayristir(metin):
     """Toplu Sonuçlar PDF'inden 'Dönem Artacak Aynı kalacak Azalacak Denge' tablolarını okur. {başlık: {dönem: denge}}"""
-    tablolar, buf, cur = {}, [], None
+    tablolar, buf, cur, ham, kullanilan = {}, [], None, [], set()
     for s in (x.strip() for x in metin.splitlines()):
         if not s:
             continue
         if re.match(r"^\d{1,2}\.\s+\S", s):
             buf, cur = [s], None
+            ham.append(s)
         elif re.match(r"^Dönem\s+Artacak", s):
             bas = " ".join(buf)
+            kullanilan.add(buf[0] if buf else "")
             bas = re.sub(r"\d{4} yılının \d\.\s*(çeyreğine\s+)+ilişkin\s*", "", bas)
             cur = bas.strip() or None
             buf = []
@@ -1572,6 +1574,9 @@ def _tb_anket_ayristir(metin):
                     tablolar[cur][f"{m.group(1)}-Ç{m.group(2)}"] = den
             elif buf and not m:
                 buf.append(s)
+    kayip = [h for h in ham if h not in kullanilan]
+    if kayip:
+        print(f"  anket: tablosu bulunamayan numaralı satırlar ({len(kayip)}): {[k[:70] for k in kayip[:12]]}")
     bos = [k for k, v in tablolar.items() if not v]
     if bos:
         print(f"  anket: satırı okunamayan tablolar: {bos}")
@@ -1629,6 +1634,8 @@ def _tb_mersis_ayristir(metin):
         if re.match(r"^Ticari İşletme Türü\s+Ocak", s):
             bloklar.append(dict(mod="stok", yil=yil_son, satir={}))
         elif re.match(r"^Kurulan\s+Kapanan", s):
+            if bloklar and bloklar[-1]["mod"] == "stok" and not bloklar[-1]["satir"]:
+                bloklar.pop()  # akış tablolarının ay başlığı satırı
             bloklar.append(dict(mod="akis", yil=yil_son, satir={}))
         elif re.match(r"^[A-ZÇĞİÖŞÜ][A-ZÇĞİÖŞÜ\-' ]{6,}.*\b20\d\d\b", s):
             yil_son = int(re.search(r"\b(20\d\d)\b", s).group(1))
@@ -1797,8 +1804,10 @@ def ticaret_modulu(args=None):
         print(f"Ticaret {ad}: {len(yeni)} seri")
         tum += yeni
     var = {s["id"] for s in tum}
+    uretilen = {re.match(r"tb-[a-z]+-", i).group(0) for i in var if re.match(r"tb-[a-z]+-", i)}
     for k, s in onceki.items():
-        if k not in var:
+        m = re.match(r"tb-[a-z]+-", k)
+        if k not in var and not (m and m.group(0) in uretilen):
             tum.append(s)
             print(f"  önceki değer korundu: {s['n']}")
     for s in tum:
