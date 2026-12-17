@@ -2,7 +2,7 @@ name: Veriyi güncelle
 
 on:
   schedule:
-    - cron: "15 7 * * *"  # 10:15 Türkiye saati (UTC+3)
+    - cron: "50 7 * * *"  # 10:50 Türkiye saati (UTC+3)
   workflow_dispatch:
 
 permissions:
