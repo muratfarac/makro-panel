@@ -1559,7 +1559,7 @@ def _tb_anket_ayristir(metin):
             buf, cur = [s], None
         elif re.match(r"^Dönem\s+Artacak", s):
             bas = " ".join(buf)
-            bas = re.sub(r"\d{4} yılının \d\. çeyreğine ilişkin\s*", "", bas)
+            bas = re.sub(r"\d{4} yılının \d\.\s*(çeyreğine\s+)+ilişkin\s*", "", bas)
             cur = bas.strip() or None
             buf = []
             if cur:
@@ -1572,6 +1572,9 @@ def _tb_anket_ayristir(metin):
                     tablolar[cur][f"{m.group(1)}-Ç{m.group(2)}"] = den
             elif buf and not m:
                 buf.append(s)
+    bos = [k for k, v in tablolar.items() if not v]
+    if bos:
+        print(f"  anket: satırı okunamayan tablolar: {bos}")
     return {k: v for k, v in tablolar.items() if v}
 
 
@@ -1619,7 +1622,9 @@ def _tb_anket(oturum, onceki):
 # ---- 3) MERSİS: şirket sayısı, kurulan, kapanan (PDF, çeyreklik güncelleme)
 def _tb_mersis_ayristir(metin):
     """-> {(mod, yıl): {tür: [sayılar]}}; mod 'stok' veya 'akis'. Tutarlılık kontrolünden geçemeyen blok atılır."""
-    bloklar, yil_son = [], None
+    import unicodedata
+    metin = unicodedata.normalize("NFC", metin)
+    bloklar, yil_son, basliklar = [], None, []
     for s in (x.strip() for x in metin.splitlines()):
         if re.match(r"^Ticari İşletme Türü\s+Ocak", s):
             bloklar.append(dict(mod="stok", yil=yil_son, satir={}))
@@ -1627,18 +1632,23 @@ def _tb_mersis_ayristir(metin):
             bloklar.append(dict(mod="akis", yil=yil_son, satir={}))
         elif re.match(r"^[A-ZÇĞİÖŞÜ][A-ZÇĞİÖŞÜ\-' ]{6,}.*\b20\d\d\b", s):
             yil_son = int(re.search(r"\b(20\d\d)\b", s).group(1))
+            basliklar.append(yil_son)
         else:
             for tur in _TB_TUR:
                 if s.startswith(tur + " ") and bloklar:
                     sayilar = re.findall(r"-?\d[\d.]*", s[len(tur):])
                     bloklar[-1]["satir"][tur] = [int(x.replace(".", "")) for x in sayilar]
                     break
-    akis = sorted([b for b in bloklar if b["mod"] == "akis" and b["yil"]], key=lambda b: b["yil"])
     stok = [b for b in bloklar if b["mod"] == "stok"]
-    if len(stok) == len(akis) and stok:
+    akis = [b for b in bloklar if b["mod"] == "akis"]
+    yillar = sorted(set(basliklar))
+    print(f"  MERSİS: {len(stok)} stok bloğu, {len(akis)} akış bloğu, başlıklardaki yıllar {yillar}")
+    if stok and len(stok) == len(akis) == len(yillar):
         stok.sort(key=lambda b: (b["satir"].get("TOPLAM") or [0])[0])
-        for b, a in zip(stok, akis):
-            b["yil"] = a["yil"]
+        for b, y in zip(stok, yillar):
+            b["yil"] = y
+        for b, y in zip(akis, yillar):
+            b["yil"] = y
     cikti = {}
     for b in bloklar:
         if not b["yil"] or not b["satir"]:
@@ -1686,6 +1696,10 @@ def _tb_mersis(oturum, onceki):
     from pypdf import PdfReader
     metin = "\n".join((p.extract_text() or "") for p in PdfReader(io.BytesIO(rp.content)).pages)
     bl = _tb_mersis_ayristir(metin)
+    if not bl:
+        print("  MERSİS tanılama, metnin ilk satırları:")
+        for x in [x for x in metin.splitlines() if x.strip()][:14]:
+            print("    |", x[:110])
     print(f"  MERSİS: {len(bl)} blok okundu: {sorted(bl)}")
     stok, kur, kap = {}, {}, {}
     for (mod, yil), sat in bl.items():
@@ -1714,7 +1728,7 @@ def _tb_mersis(oturum, onceki):
 
 # ---- 4) Esnaf ve Sanatkârlar Veri Bülteni (PDF, aylık)
 def _tb_esnaf(oturum, onceki):
-    ana = "https://esnafkoop.ticaret.gov.tr/yayinlar"
+    ana = "http://esnafkoop.ticaret.gov.tr/yayinlar/e-bultenler"
     r = _tb_al(oturum, ana)
     if r is None:
         return []
