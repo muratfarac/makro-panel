@@ -1438,6 +1438,361 @@ def turkiye_dis_kaynak_modulu(args=None):
     return seriler
 
 
+# ---------------------------------------------------------------- Ticaret Bakanlığı
+TB_GRUP = "Ticaret Bakanlığı › "
+TB_TABAN = "https://ticaret.gov.tr"
+_TB_TUR = ["Anonim Şirket", "Limited Şirket", "Kollektif Şirket", "Komandit Şirket", "Kooperatif", "Ticari İşletme", "Şube",
+           "Donatma İştiraki", "TOPLAM"]
+
+
+def _tb_al(oturum, url, zaman=60):
+    for _ in range(2):
+        try:
+            r = oturum.get(url, timeout=zaman)
+            if r.status_code == 200:
+                return r
+            print(f"  HTTP {r.status_code}: {url[-90:]}")
+            return None
+        except Exception as ex:
+            print(f"  {type(ex).__name__}: {url[-90:]}")
+            time.sleep(3)
+    return None
+
+
+def _tb_linkler(html, taban):
+    from urllib.parse import urljoin
+    return [urljoin(taban, h.replace("&amp;", "&")) for h in re.findall(r'href="([^"]+)"', html)]
+
+
+def _tb_sayi(s):
+    """'1.234' -> 1234.0, '43,7' -> 43.7"""
+    return float(s.replace(".", "").replace(",", "."))
+
+
+def _tb_seri(kimlik, grup, ad, birim, sik, kaynak, p, onceki):
+    """p: {donem: değer}. Önceki çalıştırmadaki dönemler korunur, yeni değerler üzerine yazar."""
+    eski = {k: v for k, v in onceki.get(kimlik, {}).get("p", [])}
+    eski.update(p)
+    if not eski:
+        return None
+    return dict(id=kimlik, g=TB_GRUP + grup, n=ad, u=birim, f=sik, src=kaynak, p=sorted([k, v] for k, v in eski.items()))
+
+
+def _tb_kimlik(on, ad):
+    return on + re.sub(r"[^a-z0-9]+", "-", fold(ad).lower().replace("â", "a")).strip("-")[:70]
+
+
+# ---- 1) Aylık dış ticaret (Excel)
+def _tb_excel_satirlari(veri, en_az_sutun):
+    from openpyxl import load_workbook
+    ws = load_workbook(io.BytesIO(veri), read_only=True, data_only=True).worksheets[0]
+    for row in ws.iter_rows(values_only=True):
+        if (len(row) >= en_az_sutun and isinstance(row[0], (int, float)) and isinstance(row[1], (int, float))
+                and 2000 <= row[0] <= 2100 and 1 <= row[1] <= 12 and all(isinstance(x, (int, float)) for x in row[2:en_az_sutun])):
+            yield f"{int(row[0])}-{int(row[1]):02d}", row
+
+
+def _tb_dis_ticaret(oturum, onceki):
+    ana = TB_TABAN + "/istatistikler/bakanlik-istatistikleri/dis-ticaret-istatistikleri"
+    r = _tb_al(oturum, ana)
+    if r is None:
+        return []
+    sira = [l for l in _tb_linkler(r.text, ana) if re.search(r"ayi-dis-ticaret-istatistik", l)]
+    gor, xlsx = set(), []
+    while sira and len(gor) < 8:
+        sayfa = sira.pop(0).split("#")[0]
+        if sayfa in gor:
+            continue
+        gor.add(sayfa)
+        rs = _tb_al(oturum, sayfa)
+        if rs is None:
+            continue
+        for l in _tb_linkler(rs.text, sayfa):
+            if re.search(r"\.xlsx($|\?)", l, re.I):
+                xlsx.append(l)
+            elif re.search(r"ayi-dis-ticaret-istatistik", l) and l.split("#")[0] not in gor:
+                sira.append(l)
+    from urllib.parse import unquote
+    dolar = [l for l in dict.fromkeys(xlsx) if re.search(r"02_dolar", unquote(l), re.I)]
+    tl = [l for l in dict.fromkeys(xlsx) if re.search(r"13_tl", unquote(l), re.I)]
+    print(f"  dış ticaret: {len(gor)} sayfa, dolar dosyası {len(dolar)}, TL dosyası {len(tl)}")
+    ihr, ith, hac, den, kar, tihr, tith, thac = {}, {}, {}, {}, {}, {}, {}, {}
+    for l in dolar:
+        rd = _tb_al(oturum, l)
+        if rd is None:
+            continue
+        for d, row in _tb_excel_satirlari(rd.content, 7):
+            if abs(row[2] - row[3] - row[5]) > 3:  # denge = ihracat - ithalat
+                print(f"  dış ticaret: {d} satırı tutarsız, atlandı")
+                continue
+            ihr[d], ith[d], hac[d], den[d], kar[d] = row[2], row[3], row[4], row[5], round(row[6], 2)
+    for l in tl:
+        rd = _tb_al(oturum, l)
+        if rd is None:
+            continue
+        for d, row in _tb_excel_satirlari(rd.content, 5):
+            tihr[d], tith[d], thac[d] = row[2], row[3], row[4]
+    kay = "T.C. Ticaret Bakanlığı, aylık dış ticaret istatistikleri"
+    G = "Dış ticaret"
+    spec = [("İhracat", "Milyon $", ihr), ("İthalat", "Milyon $", ith), ("Dış ticaret hacmi", "Milyon $", hac),
+            ("Dış ticaret dengesi", "Milyon $", den), ("İhracatın ithalatı karşılama oranı", "%", kar),
+            ("İhracat (TL)", "Milyon TL", tihr), ("İthalat (TL)", "Milyon TL", tith), ("Dış ticaret hacmi (TL)", "Milyon TL", thac)]
+    cikti = []
+    for ad, birim, p in spec:
+        sr = _tb_seri(_tb_kimlik("tb-dt-", ad), G, ad, birim, "Aylık", kay, p, onceki)
+        if sr and p:
+            cikti.append(sr)
+    return cikti
+
+
+# ---- 2) Dış Ticaret Beklenti Anketi (PDF, çeyreklik)
+_ANKET_SATIR = re.compile(r"^(\d{4})/Ç([1-4])\s+(-?[\d.,]+)\s+(-?[\d.,]+)\s+(-?[\d.,]+)\s+(-?[\d.,]+)\s*$")
+
+
+def _tb_anket_ayristir(metin):
+    """Toplu Sonuçlar PDF'inden 'Dönem Artacak Aynı kalacak Azalacak Denge' tablolarını okur. {başlık: {dönem: denge}}"""
+    tablolar, buf, cur = {}, [], None
+    for s in (x.strip() for x in metin.splitlines()):
+        if not s:
+            continue
+        if re.match(r"^\d{1,2}\.\s+\S", s):
+            buf, cur = [s], None
+        elif re.match(r"^Dönem\s+Artacak", s):
+            bas = " ".join(buf)
+            bas = re.sub(r"\d{4} yılının \d\. çeyreğine ilişkin\s*", "", bas)
+            cur = bas.strip() or None
+            buf = []
+            if cur:
+                tablolar.setdefault(cur, {})
+        else:
+            m = _ANKET_SATIR.match(s)
+            if m and cur:
+                art, ayni, azal, den = (_tb_sayi(m.group(i)) for i in (3, 4, 5, 6))
+                if abs((art - azal) - den) <= 0.25:
+                    tablolar[cur][f"{m.group(1)}-Ç{m.group(2)}"] = den
+            elif buf and not m:
+                buf.append(s)
+    return {k: v for k, v in tablolar.items() if v}
+
+
+def _tb_anket(oturum, onceki):
+    ana = TB_TABAN + "/istatistikler/arastirma-ve-raporlar/dis-ticaret-beklenti-anketi"
+    r = _tb_al(oturum, ana)
+    if r is None:
+        return []
+    adaylar = []
+    for l in _tb_linkler(r.text, ana):
+        m = re.search(r"(\d{4})-yili-(\d)-ceyrek-dis-ticaret-beklenti-anketi", l)
+        if m:
+            adaylar.append(((int(m.group(1)), int(m.group(2))), l))
+    if not adaylar:
+        print("  anket: çeyrek sayfası bulunamadı")
+        return []
+    (yil, ceyrek), sayfa = max(adaylar)
+    rs = _tb_al(oturum, sayfa)
+    if rs is None:
+        return []
+    from urllib.parse import unquote
+    pdf = next((l for l in _tb_linkler(rs.text, sayfa) if l.lower().endswith(".pdf") and "toplu" in unquote(l).lower()), None)
+    if not pdf:
+        print("  anket: Toplu Sonuçlar PDF'i bulunamadı")
+        return []
+    rp = _tb_al(oturum, pdf, 120)
+    if rp is None:
+        return []
+    from pypdf import PdfReader
+    metin = "\n".join((p.extract_text() or "") for p in PdfReader(io.BytesIO(rp.content)).pages)
+    tablolar = _tb_anket_ayristir(metin)
+    print(f"  anket {yil}/Ç{ceyrek}: {len(tablolar)} tablo okundu")
+    cikti = []
+    for bas, p in tablolar.items():
+        ad = "Beklenti anketi, " + re.sub(r"^\d{1,2}\.\s*", "", bas)
+        ad = ad[:1].upper() + ad[1:] if ad else ad
+        no = re.match(r"^(\d{1,2})\.", bas)
+        sr = _tb_seri(_tb_kimlik(f"tb-anket-{no.group(1) if no else 0}-", bas), "Dış Ticaret Beklenti Anketi", ad,
+                      "Denge (puan)", "Çeyreklik", "T.C. Ticaret Bakanlığı, Dış Ticaret Beklenti Anketi (PDF'ten okundu)", p, onceki)
+        if sr:
+            cikti.append(sr)
+    return cikti
+
+
+# ---- 3) MERSİS: şirket sayısı, kurulan, kapanan (PDF, çeyreklik güncelleme)
+def _tb_mersis_ayristir(metin):
+    """-> {(mod, yıl): {tür: [sayılar]}}; mod 'stok' veya 'akis'. Tutarlılık kontrolünden geçemeyen blok atılır."""
+    bloklar, yil_son = [], None
+    for s in (x.strip() for x in metin.splitlines()):
+        if re.match(r"^Ticari İşletme Türü\s+Ocak", s):
+            bloklar.append(dict(mod="stok", yil=yil_son, satir={}))
+        elif re.match(r"^Kurulan\s+Kapanan", s):
+            bloklar.append(dict(mod="akis", yil=yil_son, satir={}))
+        elif re.match(r"^[A-ZÇĞİÖŞÜ][A-ZÇĞİÖŞÜ\-' ]{6,}.*\b20\d\d\b", s):
+            yil_son = int(re.search(r"\b(20\d\d)\b", s).group(1))
+        else:
+            for tur in _TB_TUR:
+                if s.startswith(tur + " ") and bloklar:
+                    sayilar = re.findall(r"-?\d[\d.]*", s[len(tur):])
+                    bloklar[-1]["satir"][tur] = [int(x.replace(".", "")) for x in sayilar]
+                    break
+    akis = sorted([b for b in bloklar if b["mod"] == "akis" and b["yil"]], key=lambda b: b["yil"])
+    stok = [b for b in bloklar if b["mod"] == "stok"]
+    if len(stok) == len(akis) and stok:
+        stok.sort(key=lambda b: (b["satir"].get("TOPLAM") or [0])[0])
+        for b, a in zip(stok, akis):
+            b["yil"] = a["yil"]
+    cikti = {}
+    for b in bloklar:
+        if not b["yil"] or not b["satir"]:
+            continue
+        sat = b["satir"]
+        if b["mod"] == "stok":
+            tur = [t for t in _TB_TUR if t != "TOPLAM" and t in sat]
+            n = min(len(sat[t]) for t in tur) if tur else 0
+            if "TOPLAM" not in sat or not n:
+                continue
+            if any(abs(sum(sat[t][i] for t in tur) - sat["TOPLAM"][i]) > 2 for i in range(n)):
+                print(f"  MERSİS {b['yil']} şirket sayısı bloğu toplamla tutmuyor, atlandı")
+                continue
+            cikti[("stok", b["yil"])] = {t: v[:12] for t, v in sat.items()}
+        else:
+            veri = {}
+            for t, v in sat.items():
+                L = len(v)
+                if L < 4 or L % 2:
+                    continue
+                m = (L - 2) // 2
+                kur, kap = v[0:2 * m:2], v[1:2 * m:2]
+                if sum(kur) != v[-2] or sum(kap) != v[-1]:
+                    print(f"  MERSİS {b['yil']} {t}: yıllık toplam tutmuyor, atlandı")
+                    continue
+                veri[t] = (kur, kap)
+            if "TOPLAM" in veri:
+                cikti[("akis", b["yil"])] = veri
+    return cikti
+
+
+def _tb_mersis(oturum, onceki):
+    ana = TB_TABAN + "/istatistikler/bakanlik-istatistikleri/ic-ticaret-ve-tuketici-istatistikleri/sirket-bilgileri"
+    r = _tb_al(oturum, ana)
+    if r is None:
+        return []
+    from urllib.parse import unquote
+    pdf = next((l for l in _tb_linkler(r.text, ana) if l.lower().endswith(".pdf") and "mers" in unquote(l).lower()), None)
+    if not pdf:
+        print("  MERSİS PDF'i bulunamadı")
+        return []
+    rp = _tb_al(oturum, pdf, 120)
+    if rp is None:
+        return []
+    from pypdf import PdfReader
+    metin = "\n".join((p.extract_text() or "") for p in PdfReader(io.BytesIO(rp.content)).pages)
+    bl = _tb_mersis_ayristir(metin)
+    print(f"  MERSİS: {len(bl)} blok okundu: {sorted(bl)}")
+    stok, kur, kap = {}, {}, {}
+    for (mod, yil), sat in bl.items():
+        if mod == "stok":
+            for t, v in sat.items():
+                for i, x in enumerate(v):
+                    stok.setdefault(t, {})[f"{yil}-{i + 1:02d}"] = x
+        else:
+            for t, (k, p) in sat.items():
+                for i, (a, b) in enumerate(zip(k, p)):
+                    kur.setdefault(t, {})[f"{yil}-{i + 1:02d}"] = a
+                    kap.setdefault(t, {})[f"{yil}-{i + 1:02d}"] = b
+    adlar = {"TOPLAM": "Toplam (tüm ticari işletmeler)"}
+    cikti = []
+    kay = "T.C. Ticaret Bakanlığı, MERSİS verileri (PDF'ten okundu, çeyreklik güncellenir)"
+    for on, etiket, kaynak_sozluk in (("stok", "Faal ticari işletme sayısı", stok), ("kurulan", "Kurulan", kur), ("kapanan", "Kapanan", kap)):
+        for t, p in kaynak_sozluk.items():
+            if t == "Donatma İştiraki":
+                continue
+            ad = f"{etiket}: {adlar.get(t, t)}"
+            sr = _tb_seri(_tb_kimlik(f"tb-mersis-{on}-", t), "Şirketler (MERSİS)", ad, "Adet", "Aylık", kay, p, onceki)
+            if sr:
+                cikti.append(sr)
+    return cikti
+
+
+# ---- 4) Esnaf ve Sanatkârlar Veri Bülteni (PDF, aylık)
+def _tb_esnaf(oturum, onceki):
+    ana = "https://esnafkoop.ticaret.gov.tr/yayinlar"
+    r = _tb_al(oturum, ana)
+    if r is None:
+        return []
+    from urllib.parse import unquote
+    pdfler = []
+    for l in dict.fromkeys(_tb_linkler(r.text, ana)):
+        ad = unquote(l).split("/")[-1].lower()
+        if l.lower().endswith(".pdf") and "esnaf" in ad and "b\u00fclten" in ad and "kooperatif" not in ad:
+            pdfler.append(l)
+    print(f"  esnaf bülteni: {len(pdfler)} PDF")
+    from pypdf import PdfReader
+    top, isl, kad = {}, {}, {}
+    for l in pdfler[:40]:
+        rp = _tb_al(oturum, l, 90)
+        if rp is None:
+            continue
+        try:
+            metin = "\n".join((p.extract_text() or "") for p in PdfReader(io.BytesIO(rp.content)).pages[:2])
+        except Exception as ex:
+            print(f"  esnaf PDF okunamadı ({type(ex).__name__}): {unquote(l)[-50:]}")
+            continue
+        duz = " ".join(metin.split())
+        dm = re.search(r"\b(" + "|".join(AYLAR) + r")\s+(20\d\d)\b", fold(duz).upper())
+        sm = re.search(r"([\d.]{7,9})\s+esnaf\s+ve\s+sanatk\S+\s+ile\s+bu\s+esnaf\s+ve\s+sanatk\S+\s+ait\s+([\d.]{7,9})\s+esnaf\s+i\S+letmesi", duz, re.I)
+        if not dm or not sm:
+            print(f"  esnaf bülteni ayrıştırılamadı: {unquote(l)[-55:]}")
+            continue
+        d = f"{dm.group(2)}-{AYLAR[dm.group(1)]:02d}"
+        a, b = int(sm.group(1).replace(".", "")), int(sm.group(2).replace(".", ""))
+        if not (1_000_000 < a < 6_000_000 and 1_000_000 < b < 8_000_000):
+            continue
+        top[d], isl[d] = a, b
+        km = re.search(r"kad\S+n\s+esnaf\s+ve\s+sanatk\S+\s+say\S+,?\s*([\d.]{6,9})", duz, re.I)
+        if km:
+            kad[d] = int(km.group(1).replace(".", ""))
+    kay = "T.C. Ticaret Bakanlığı, Esnaf ve Sanatkârlar Veri Bülteni (PDF'ten okundu)"
+    cikti = []
+    for ad, p in (("Esnaf ve sanatkâr sayısı", top), ("Esnaf işletmesi sayısı", isl), ("Kadın esnaf ve sanatkâr sayısı", kad)):
+        sr = _tb_seri(_tb_kimlik("tb-esnaf-", ad), "Esnaf", ad, "Kişi" if "sanat" in ad else "Adet", "Aylık", kay, p, onceki)
+        if sr and p:
+            cikti.append(sr)
+    return cikti
+
+
+def ticaret_modulu(args=None):
+    """T.C. Ticaret Bakanlığı: aylık dış ticaret (Excel), beklenti anketi, MERSİS ve esnaf bülteni (PDF).
+    Excel ve PDF kaynakları ayrı çalışır; biri başarısız olursa önceki seriler korunur. Anahtar gerekmez."""
+    import requests
+    oturum = requests.Session()
+    oturum.headers["User-Agent"] = "makro-panel-kesif/1.0 (kamu verisi arastirmasi)"
+    onceki = {}
+    try:
+        for s in json.loads(OUT.read_text(encoding="utf-8")).get("seriler", []):
+            if s["id"].startswith("tb-"):
+                onceki[s["id"]] = s
+    except Exception:
+        pass
+    tum = []
+    for ad, fn in (("dış ticaret (Excel)", _tb_dis_ticaret), ("beklenti anketi (PDF)", _tb_anket), ("MERSİS (PDF)", _tb_mersis),
+                   ("esnaf bülteni (PDF)", _tb_esnaf)):
+        try:
+            yeni = fn(oturum, onceki)
+        except Exception as ex:
+            print(f"  {ad} atlandı: {type(ex).__name__}: {str(ex)[:120]}")
+            yeni = []
+        print(f"Ticaret {ad}: {len(yeni)} seri")
+        tum += yeni
+    var = {s["id"] for s in tum}
+    for k, s in onceki.items():
+        if k not in var:
+            tum.append(s)
+            print(f"  önceki değer korundu: {s['n']}")
+    for s in tum:
+        print(f"  {s['id']}: {len(s['p'])} dönem, {s['p'][0][0]} → {s['p'][-1][0]} = {s['p'][-1][1]}")
+    return tum
+
+
+
 IMF_DIR = Path("imf")
 IMF_GOSTERGE = {
     "NGDP_RPCH": ("Büyüme, IMF WEO (tahminli)", "%"),
@@ -1561,9 +1916,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--katalog", default=KATALOG)
     ap.add_argument("--bddk-baslangic", default="2026-01", help="BDDK verisinin başlangıç ayı (YYYY-AA)")
-    ap.add_argument("--sadece", choices=["evds", "pdf", "bddk", "manuel", "icra", "tuik", "dis"])
+    ap.add_argument("--sadece", choices=["evds", "pdf", "bddk", "manuel", "icra", "tuik", "dis", "ticaret"])
     ap.add_argument("--icra-baslangic", default="2024-01", help="UYAP icra verisinin başlangıç ayı (YYYY-AA)")
     ap.add_argument("--dene", action="store_true", help="dosya yazmadan özet göster")
+    ap.add_argument("--ekle", action="store_true", help="--sadece ticaret ile: yalnızca Ticaret serilerini data/veri.json'da güncelle, ötekilere dokunma")
     ap.add_argument("--bddk-tum", action="store_true", help="BDDK'nın tüm aylık (17) ve haftalık (9) sekmelerini data/bddk_tum.json'a yaz")
     ap.add_argument("--uluslararasi", action="store_true", help="Dünya Bankası ve IMF kıyas serilerini data/uluslararasi.json'a yaz")
     args = ap.parse_args()
@@ -1595,7 +1951,7 @@ def main():
         except Exception as ex:
             print("Uluslararası modül atlandı:", ex)
         args.bddk_tum = False  # aşağıdaki ana akış (EVDS, BDDK seçili, PDF, elle) da çalışsın
-    modul = {"evds": evds_modulu, "pdf": pdf_modulu, "bddk": bddk_modulu, "icra": uyap_icra_modulu, "tuik": tuik_modulu, "dis": turkiye_dis_kaynak_modulu, "manuel": manuel_modulu}
+    modul = {"evds": evds_modulu, "pdf": pdf_modulu, "bddk": bddk_modulu, "icra": uyap_icra_modulu, "tuik": tuik_modulu, "dis": turkiye_dis_kaynak_modulu, "ticaret": ticaret_modulu, "manuel": manuel_modulu}
     tum = []
     for ad, fn in modul.items():
         if not args.sadece or args.sadece == ad:
@@ -1607,6 +1963,9 @@ def main():
         print(f"\nToplam {len(tum)} seri (dosya yazılmadı)")
         return
     OUT.parent.mkdir(exist_ok=True)
+    if args.sadece == "ticaret" and args.ekle:
+        eski = json.loads(OUT.read_text(encoding="utf-8"))
+        tum = [s for s in eski["seriler"] if not s["id"].startswith("tb-")] + tum
     OUT.write_text(json.dumps(dict(guncelleme=date.today().isoformat(), seriler=tum), ensure_ascii=False,
                               separators=(",", ":")), encoding="utf-8")
     print(f"\n{len(tum)} seri -> {OUT}")

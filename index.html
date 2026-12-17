@@ -105,7 +105,7 @@ footer{margin-top:22px;font-size:12px;color:var(--mute);max-width:90ch}
 </header>
 <nav id="tabs" role="tablist" aria-label="Görünümler"></nav>
 <main id="main"></main>
-<footer>Veriler her gün betikle çekilir: TCMB EVDS, BDDK bültenleri, TÜİK (işgücü, atıl işgücü, kayıt dışı istihdam, sektörel istihdam, ücretli çalışan), UYAP (adalet ve icra istatistikleri). Henüz otomatik alınamayan göstergeler (Türk-İş açlık ve yoksulluk sınırı, net rezerv, kapanan esnaf, bazı milli gelir kalemleri) iktisatçı ekibin Veri_Takibi.xlsx dosyasından gelir ve kaynağı "Excel" olarak görünür. Dış kaynaklar sekmesi Türkiye için BIS (efektif döviz kuru, kredi/GSYH, borç servis oranı, gayrimenkul fiyatları) ve OECD (öncü göstergeler, konut fiyatları) serilerini içerir. Ülke kıyaslama sekmesi: yıllık seriler Dünya Bankası WDI ve IMF WEO (yılda iki kez elle yüklenir, tahminli), aylık ve çeyreklik Türkiye serileri Eurostat'tan gelir. MA: mevsim etkilerinden arındırılmış. BDDK Kar Zarar kalemleri yıl içi birikimlidir. Dünya Bankası verisinin son yılı genellikle bir iki yıl gecikmelidir.</footer>
+<footer>Veriler her gün betikle çekilir: TCMB EVDS, BDDK bültenleri, TÜİK (işgücü, atıl işgücü, kayıt dışı istihdam, sektörel istihdam, ücretli çalışan), UYAP (adalet ve icra istatistikleri), T.C. Ticaret Bakanlığı (aylık dış ticaret Excel dosyaları; beklenti anketi, MERSİS şirket sayıları ve esnaf bülteni PDF'ten okunur, kaynak etiketinde belirtilir). Henüz otomatik alınamayan göstergeler (Türk-İş açlık ve yoksulluk sınırı, net rezerv, kapanan esnaf, bazı milli gelir kalemleri) iktisatçı ekibin Veri_Takibi.xlsx dosyasından gelir ve kaynağı "Excel" olarak görünür. Dış kaynaklar sekmesi Türkiye için BIS (efektif döviz kuru, kredi/GSYH, borç servis oranı, gayrimenkul fiyatları) ve OECD (öncü göstergeler, konut fiyatları) serilerini içerir. Ülke kıyaslama sekmesi: yıllık seriler Dünya Bankası WDI ve IMF WEO (yılda iki kez elle yüklenir, tahminli), aylık ve çeyreklik Türkiye serileri Eurostat'tan gelir. MA: mevsim etkilerinden arındırılmış. BDDK Kar Zarar kalemleri yıl içi birikimlidir. Dünya Bankası verisinin son yılı genellikle bir iki yıl gecikmelidir.</footer>
 </div>
 
 <script>
@@ -127,6 +127,7 @@ const VIEWS=[
  {k:'par',t:'Para, kredi ve firmalar',g:['Para, Kredi, Borç','Banka ve Finans','Esnaf, Şirket ve İcra İstatistikleri'],d:[find(0,'Mevduatlar'),find(0,'Krediler')]},
  {k:'adl',t:'Adalet (UYAP)',a:1,g:null,d:[find(0,'Ceza Mahkemeleri - Derdest'),find(0,'Hukuk Mahkemeleri - Derdest'),find(0,'İdari Yargı - Derdest')]},
  {k:'dsk',t:'Dış kaynaklar (BIS, OECD)',x:1,g:null,d:[find(0,'Reel efektif'),find(0,'Bileşik öncü'),find(0,'İş güveni (OECD')]},
+ {k:'tic',t:'Ticaret Bakanlığı',y:1,g:null,d:[find('Ticaret Bakanlığı › Dış ticaret','İhracat','Aylık'),find('Ticaret Bakanlığı › Dış Ticaret Beklenti Anketi','Beklenti anketi, ihracat beklentisi'),find('Ticaret Bakanlığı › Şirketler (MERSİS)','Kapanan: Toplam'),find('Ticaret Bakanlığı › Esnaf','Esnaf ve sanatkâr sayısı')]},
  {k:'bddk',t:'BDDK ayrıntı',b:1,g:null,d:[]},
  {k:'ulk',t:'Ülke kıyaslama',u:1,g:null,d:[]},
  {k:'tum',t:'Tüm göstergeler',g:null,d:[find(0,'Tüketici Fiyat Endeksi (TÜFE) yıllık')]}
@@ -223,8 +224,9 @@ const isB=s=>s.g.startsWith('BDDK ');
 const isU=s=>s.g.startsWith('Uluslararası ');
 const isA=s=>(s.src||'').includes('UYAP');
 const isX=s=>s.g.startsWith('Dış kaynaklar');
-const inView=(v,s)=>v.b?isB(s):v.u?isU(s):v.a?isA(s):v.x?isX(s):(!isB(s)&&!isU(s)&&(v.k==='tum'||(!isA(s)&&!isX(s)))&&(!v.g||v.g.includes(s.g)));
-const gname=g=>GRP_NAME[g]||g.replace('Adalet (UYAP) › ','').replace('Dış kaynaklar (BIS, OECD) › ','').replace('BDDK ','BDDK · ');
+const isT=s=>s.g.startsWith('Ticaret Bakanlığı');
+const inView=(v,s)=>v.b?isB(s):v.u?isU(s):v.a?isA(s):v.x?isX(s):v.y?isT(s):(!isB(s)&&!isU(s)&&(v.k==='tum'||(!isA(s)&&!isX(s)&&!isT(s)))&&(!v.g||v.g.includes(s.g)));
+const gname=g=>GRP_NAME[g]||g.replace('Adalet (UYAP) › ','').replace('Dış kaynaklar (BIS, OECD) › ','').replace('Ticaret Bakanlığı › ','').replace('BDDK ','BDDK · ');
 function pool(){const v=VIEWS.find(x=>x.k===st.view);return S.filter(s=>inView(v,s)&&(!st.grp||s.g===st.grp)&&(!st.freq||s.f===st.freq)&&(!st.q||s.full.toLowerCase().includes(st.q.toLowerCase())))}
 function explorer(){
   const v=VIEWS.find(x=>x.k===st.view),inV=s=>inView(v,s),gs=[...new Set(S.filter(inV).map(s=>s.g))],fs=[...new Set(S.filter(inV).map(s=>s.f))];
