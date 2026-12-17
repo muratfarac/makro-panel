@@ -187,7 +187,10 @@ function spark(s){const q=s.p.slice(-24),p=q.map(x=>x[1]),mn=Math.min(...p),mx=M
 <path d="${d}L100 100L0 100Z" fill="url(#sg${s.id})"/><path d="${d}" fill="none" stroke="var(--accent)" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
 <i class="dot" style="left:${X(n-1)}%;top:${Y(p[n-1])}%"></i><i class="hl"></i><i class="dot hv"></i></div>`}
 function kpiCard([t,id]){if(id===null)return'';const s=S[id],n=s.p.length,v=s.p[n-1][1],pv=n>1?s.p[n-2][1]:null,dv=pv===null?null:v-pv;
-  const unit=s.u==='%'?'%':s.u;const big=Math.abs(v)>=1e4?short(v):nf.format(v);
+  let unit=s.u==='%'?'%':s.u,big=nf.format(v);
+  const um=unit.match(/^(Bin|Milyon|Milyar) (.+)$/);
+  if(um){const tot=v*{Bin:1e3,Milyon:1e6,Milyar:1e9}[um[1]],sc=[[1e12,'Trilyon'],[1e9,'Milyar'],[1e6,'Milyon'],[1e3,'Bin']].find(x=>Math.abs(tot)>=x[0]);
+    if(sc){big=nf.format(tot/sc[0]);unit=sc[1]+' '+um[2]}}
   const dl=dv===null||dv===0?'':(dv>0?'▲ ':'▼ ')+nf.format(Math.abs(dv))+(s.u==='%'?' puan':'');
   return`<button class="card" data-id="${id}" title="${esc(s.full)}"><div class="lbl"><span>${esc(t)}</span><span class="fq">${esc(s.f)}</span></div>
   <div class="val">${s.u==='%'?big+'<small>%</small>':big+'<small>'+esc(unit)+'</small>'}</div>
