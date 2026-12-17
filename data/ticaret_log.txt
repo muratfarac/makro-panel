@@ -1,5 +1,6 @@
   dış ticaret: 2 sayfa, dolar dosyası 1, TL dosyası 1
 Ticaret dış ticaret (Excel): 8 seri
+  anket: tablosu bulunamayan numaralı satırlar (11): ['7. 2026 yılının 4. çeyrek itibariyle şu anda kayıtlı ihracat sipariş d', '8. 2026 yılının 4. çeyreği itibariyle son üç aydaki ihracat sipariş dü', '1. 2026 yılının 4. çeyreğine ilişkin ihracat beklentileri ile şu anda ', '2. 2026 yılının 4. çeyreğine ilişkin ihracat beklentileri ile son üç a', '3. 2026 yılının 4. çeyreğine ilişkin ihracat beklentileri ile ithalat ', '4. 2026 yılının 4. çeyreğine ilişkin ihracat beklentileri ile firmalar', '4. 2026 yılının 4. çeyrek itibariyle şu anda kayıtlı ithalat sipariş d', '5. 2026 yılının 4. çeyreği itibariyle son üç aydaki ithalat sipariş dü', '12. 2026 yılının 4. ithalat beklentileri ile firmaların faaliyet göste', '13. 2026 yılının 4. çeyreğine ithalat beklentileri ile firmaların şu a', '14. 2026 yılının 4. çeyreğine ithalat beklentileri ile firmaların son ']
   anket 2026/Ç4: 23 tablo okundu
 Ticaret beklenti anketi (PDF): 23 seri
   MERSİS: 4 stok bloğu, 2 akış bloğu, başlıklardaki yıllar [2025, 2026]
@@ -20,6 +21,7 @@ Ticaret beklenti anketi (PDF): 23 seri
     | Limited Şirket 9.937 1.497 8.181 1.467 7.437 1.622 6.829 2.300 7.909 2.575 6.503 2.183 8.737 2.458 8.205 1.536
   MERSİS: 0 blok okundu: []
 Ticaret MERSİS (PDF): 0 seri
+  ConnectionError: http://esnafkoop.ticaret.gov.tr/yayinlar/e-bultenler
   esnaf bülteni: 27 PDF
   esnaf bülteni ayrıştırılamadı: 3/Esnaf ve Sanatkârlar Bülteni Mart 2025 Uzun (004).pdf
   esnaf bülteni ayrıştırılamadı: d93013/Esnaf Bülteni Ocak 2025_11.02.2025.son (002).pdf
@@ -30,7 +32,6 @@ Ticaret MERSİS (PDF): 0 seri
   esnaf bülteni ayrıştırılamadı: c06f13b876dc68d93013/Esnaf Bülteni Ağustos 27.09.24.pdf
   esnaf bülteni ayrıştırılamadı: data/670cc06f13b876dc68d93013/Esnaf Bülteni  Temmuz.pdf
 Ticaret esnaf bülteni (PDF): 3 seri
-  önceki değer korundu: Beklenti anketi, 2026 yılının 4. çeyreğine çeyreğine ilişkin Orta Doğu ülkelerinden ithalat beklentisi
   tb-dt-ihracat: 167 dönem, 2013-01 → 2026-11 = 24562
   tb-dt-ithalat: 167 dönem, 2013-01 → 2026-11 = 34988
   tb-dt-dis-ticaret-hacmi: 167 dönem, 2013-01 → 2026-11 = 59550
@@ -65,6 +66,5 @@ Ticaret esnaf bülteni (PDF): 3 seri
   tb-esnaf-esnaf-ve-sanatkar-sayisi: 19 dönem, 2025-04 → 2026-10 = 2273949
   tb-esnaf-esnaf-isletmesi-sayisi: 19 dönem, 2025-04 → 2026-10 = 2578539
   tb-esnaf-kadin-esnaf-ve-sanatkar-sayisi: 19 dönem, 2025-04 → 2026-10 = 440188
-  tb-anket-7-7-2026-yilinin-4-ceyregine-ceyregine-iliskin-orta-dogu-ulkelerinden-it: 29 dönem, 2019-Ç4 → 2026-Ç4 = -1.5
 
-428 seri -> data/veri.json
+427 seri -> data/veri.json
