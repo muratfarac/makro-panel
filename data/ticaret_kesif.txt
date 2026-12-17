@@ -1,0 +1,456 @@
+=== Ticaret Bakanlığı tarama ===
+[0] https://ticaret.gov.tr/istatistikler | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[0] https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[0] https://ticaret.gov.tr/istatistikler/dis-ticaret-istatistikleri | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[0] https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri/dis-ticaret-istatistikleri | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[0] https://ticaret.gov.tr/istatistikler/arastirma-ve-raporlar | T.C. Ticaret Bakanlığı | tablo:0 dosya:5
+[0] https://ticaret.gov.tr/istatistikler/istatistiki-veri-kaynaklari | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[0] https://ticaret.gov.tr/serbest-bolgeler/serbest-bolgeler-istatistikleri | T.C. Ticaret Bakanlığı | tablo:0 dosya:10
+[0] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri | T.C. Ticaret Bakanlığı | tablo:0 dosya:4
+[0] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri?s=2 | T.C. Ticaret Bakanlığı | tablo:0 dosya:4
+[0] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri?s=3 | T.C. Ticaret Bakanlığı | tablo:0 dosya:4
+[0] https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri/ic-ticaret-ve-tuketici-istatistikleri | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[0] https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri/gumruk-istatistikleri | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[1] https://ticaret.gov.tr/e-bulten | 07 - 14 Aralık 2026 "TİCARET"İN GÜNDEMİ | tablo:0 dosya:0
+[1] https://ticaret.gov.tr/ihracat | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[1] https://ticaret.gov.tr/ithalat | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[1] https://ticaret.gov.tr/istatistikler/dis-ticaret-istatistikleri/resmi-dis-ticaret-istatistikleri-sorgulama-ekrani-tuik | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[1] https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri/dis-ticaret-istatistikleri/faaliyet-illerine-gore-istatistikler | T.C. Ticaret Bakanlığı | tablo:0 dosya:5
+[1] https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri/dis-ticaret-istatistikleri/kasim-ayi-dis-ticaret-istatistikleri | T.C. Ticaret Bakanlığı | tablo:0 dosya:4
+[1] https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri/dis-ticaret-istatistikleri/kadinlarin-ihracata-katkisi | T.C. Ticaret Bakanlığı | tablo:0 dosya:5
+[1] https://ticaret.gov.tr/istatistikler/arastirma-ve-raporlar/dis-ticaret-beklenti-anketi | T.C. Ticaret Bakanlığı | tablo:0 dosya:5
+[1] https://www.ticaret.gov.tr/ihracat/sektorler | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[1] https://www.ticaret.gov.tr/urun-guvenligi/piyasa-gozetimi-ve-denetimi/izleme-ve-raporlama | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[1] https://ticaret.gov.tr/yayinlar/i̇dare-faaliyet-raporu | T.C. Ticaret Bakanlığı | tablo:0 dosya:10
+[1] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri/2018-yili-mart-ayi-veri-bulteni-aciklandi | T.C. Ticaret Bakanlığı | tablo:0 dosya:5
+[1] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri/2018-yili-subat-ayi-veri-bulteni-aciklandi | T.C. Ticaret Bakanlığı | tablo:0 dosya:5
+[1] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri/2017-yili-eylul-ayi-gecici-dis-ticaret-sirket-esnaf-ve-kooperatif-veri-bulteni | T.C. Ticaret Bakanlığı | tablo:0 dosya:6
+[1] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri/2017-yili-agustos-ayi-dis-ticaret-esnaf-ve-kooperatif-veri-bulteni | T.C. Ticaret Bakanlığı | tablo:0 dosya:6
+[1] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri/2017-yili-temmuz-ayi-dis-ticaret-esnaf-ve-kooperatif-veri-bulteni | T.C. Ticaret Bakanlığı | tablo:0 dosya:6
+[1] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri/2017-yili-haziran-ayi-dis-ticaret-esnaf-ve-kooperatif-veri-bulteni | T.C. Ticaret Bakanlığı | tablo:0 dosya:8
+[1] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri/2017-yili-mart-ayi-gecici-dis-ticaret-sirket-esnaf-ve-kooperatif-veri-bulteni | T.C. Ticaret Bakanlığı | tablo:0 dosya:6
+[1] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri/2017-yili-subat-ayi-gecici-dis-ticaret-esnaf-ve-sirket-veri-bulteni | T.C. Ticaret Bakanlığı | tablo:0 dosya:6
+[1] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri/2016-aralik-ayi-dis-ticaret-ve-esnaf-verileri123 | T.C. Ticaret Bakanlığı | tablo:0 dosya:6
+[1] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri/2016-yili-kasim-ayi-gecici-dis-ticaret-esnaf-ve-sirket-veri-bulteni | T.C. Ticaret Bakanlığı | tablo:0 dosya:6
+[1] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri/2016-yili-ekim-ayi-gecici-dis-ticaret-esnaf-ve-sirket-veri-bulteni | T.C. Ticaret Bakanlığı | tablo:0 dosya:6
+[1] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri/agustos-ayi-gecici-dis-ticaretesnaf-ve-sirket-verileri | T.C. Ticaret Bakanlığı | tablo:0 dosya:5
+[1] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri/ekim-ayi-gecici-dis-ticaret-esnaf-ve-sirket-verileri | T.C. Ticaret Bakanlığı | tablo:0 dosya:5
+[1] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri/eylul-ayi-gecici-dis-ticaret-esnaf-ve-sirket-verileri | T.C. Ticaret Bakanlığı | tablo:0 dosya:5
+[1] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri/agustos-ayi-gecici-dis-ticaret-esnaf-ve-sirket-verileri | T.C. Ticaret Bakanlığı | tablo:0 dosya:5
+[1] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri/temmuz-ayi-gecici-dis-ticaret-esnaf-ve-sirket-verileri | T.C. Ticaret Bakanlığı | tablo:0 dosya:5
+[1] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri/haziran-ayi-gecici-dis-ticaret-esnaf-ve-sirket-verileri | T.C. Ticaret Bakanlığı | tablo:0 dosya:5
+[1] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri/mayis-ayi-gecici-dis-ticaret-esnaf-ve-sirket-verileri | T.C. Ticaret Bakanlığı | tablo:0 dosya:5
+[1] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri/nisan-ayi-gecici-dis-ticaret-esnaf-ve-sirket-verileri | T.C. Ticaret Bakanlığı | tablo:0 dosya:5
+[1] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri?s=1 | T.C. Ticaret Bakanlığı | tablo:0 dosya:4
+[1] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri/mart-ayi-gecici-dis-ticaret-esnaf-ve-sirket-verileri | T.C. Ticaret Bakanlığı | tablo:0 dosya:5
+[1] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri/subat-ayi-gecici-dis-ticaret-esnaf-ve-sirket-verileri | T.C. Ticaret Bakanlığı | tablo:0 dosya:5
+[1] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri/ocak-ayi-gecici-dis-ticaret-esnaf-ve-sirket-verileri | T.C. Ticaret Bakanlığı | tablo:0 dosya:5
+[1] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri/aralik-ayi-gecici-dis-ticaret-esnaf-ve-sirket-verileri | T.C. Ticaret Bakanlığı | tablo:0 dosya:5
+[1] https://ticaret.gov.tr/yayinlar/gecici-dis-ticaret-verileri/kasim-ayi-gecici-dis-ticaret-esnaf-ve-sirket-verileri | T.C. Ticaret Bakanlığı | tablo:1 dosya:5
+[1] https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri/ic-ticaret-ve-tuketici-istatistikleri/oda-ve-borsa-sayilari | T.C. Ticaret Bakanlığı | tablo:1 dosya:5
+[1] https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri/ic-ticaret-ve-tuketici-istatistikleri/meyve-ve-sebze-ticareti-verileri | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[1] https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri/ic-ticaret-ve-tuketici-istatistikleri/rehinli-tasinir-sicili-verileri | T.C. Ticaret Bakanlığı | tablo:1 dosya:7
+[1] https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri/ic-ticaret-ve-tuketici-istatistikleri/lisansli-depoculuk-verileri | T.C. Ticaret Bakanlığı | tablo:1 dosya:4
+[1] https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri/ic-ticaret-ve-tuketici-istatistikleri/sirket-bilgileri: alınamadı (ReadTimeout)
+[1] https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri/ic-ticaret-ve-tuketici-istatistikleri/sektorel-ticaret-verileri | T.C. Ticaret Bakanlığı | tablo:1 dosya:4
+[1] https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri/ic-ticaret-ve-tuketici-istatistikleri/tuketicinin-korunmasi-ve-piyasa-gozetimi-verileri | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[1] https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri/gumruk-istatistikleri/Kara Kapıları Giriş-Çıkış Verileri | T.C. Ticaret Bakanlığı | tablo:1 dosya:8
+[1] https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri/gumruk-istatistikleri/Kaçakçılıkla-Mücadele-Verileri | T.C. Ticaret Bakanlığı | tablo:1 dosya:11
+[1] https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri/gumruk-istatistikleriAntrepo-Laboratuvar-BTB ve Diğer Veriler | T.C. Ticaret Bakanlığı | tablo:1 dosya:11
+[2] https://ticaret.gov.tr/e-bulten?d=261207 | 30 Kasım - 07 Aralık 2026 "TİCARET"İN GÜNDEMİ | tablo:0 dosya:0
+[2] https://ticaret.gov.tr/haberler/2026-yili-kasim-ayi-faaliyet-illerine-gore-ihracat-verileri-09-12-2026 | T.C. Ticaret Bakanlığı | tablo:2 dosya:4
+[2] https://ticaret.gov.tr/haberler/ticaret-bakani-omer-bolatin-2026-ekim-ayi-cari-islemler-hesabi-istatistiklerine-iliskin-degerlendirmesi-11-12-2026 | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[2] https://ticaret.gov.tr/ihracat/ticari-bilgi-kaynaklari | T.C. Ticaret Bakanlığı | tablo:0 dosya:4
+[2] https://ticaret.gov.tr/ihracat/uzak-ulkeler-stratejisi | T.C. Ticaret Bakanlığı | tablo:2 dosya:23
+[2] https://ticaret.gov.tr/destekler/ihracat-destekleri | T.C. Ticaret Bakanlığı | tablo:0 dosya:5
+[2] https://ticaret.gov.tr/destekler/e-ihracat-destekleri | T.C. Ticaret Bakanlığı | tablo:0 dosya:4
+[2] https://ticaret.gov.tr/ihracat/mevzuat | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[2] https://ticaret.gov.tr/ihracat/ticaret-bakanligi-ihracat-surecleri-ve-devlet-destekleri-egitim-programlari: alınamadı (ReadTimeout)
+[2] https://ticaret.gov.tr/ihracat/fuarlar | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[2] https://ticaret.gov.tr/ihracat/heyetler | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[2] https://ticaret.gov.tr/ihracat/pazara-giris | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[2] https://ticaret.gov.tr/ihracat/sektorler | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[2] https://ticaret.gov.tr/ithalat/ithalat-mevzuati | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[2] https://ticaret.gov.tr/ithalat/ticaret-politikasi-savunma-araclari | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[2] https://ticaret.gov.tr/ithalat/askiya-alma-ve-tarife-kontenjani | T.C. Ticaret Bakanlığı | tablo:0 dosya:5
+[2] https://ticaret.gov.tr/ithalat/ithalat-belge-islemleri-ithalatbis-e-basvuru | T.C. Ticaret Bakanlığı | tablo:0 dosya:8
+[2] https://ticaret.gov.tr/ithalat/kullanilmis-veya-yenilestirilmis-esya-ithalati | T.C. Ticaret Bakanlığı | tablo:0 dosya:7
+[2] https://ticaret.gov.tr/ithalat/kamu-ithalati | T.C. Ticaret Bakanlığı | tablo:0 dosya:6
+[2] https://ticaret.gov.tr/ithalat/kota-sorgulama-bsgty | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[2] https://ticaret.gov.tr/ithalat/ithal-sehadetnamesi-ve-nihai-kullanim-sertifikasi | T.C. Ticaret Bakanlığı | tablo:0 dosya:8
+[2] https://ticaret.gov.tr/ithalat/yerli-uretici-meslek-kuruluslari | T.C. Ticaret Bakanlığı | tablo:1 dosya:3
+[2] https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri/dis-ticaret-istatistikleri/kasim-ayi-dis-ticaret-istatistikleri/kasim-ayi-dis-ticaret-istatistik-tablolari | T.C. Ticaret Bakanlığı | tablo:1 dosya:20
+[2] https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri/dis-ticaret-istatistikleri/kadinlarin-ihracata-katkisi/kadinlarin-ihracattaki-rolu-ve-katkisinin-analizitablolar | T.C. Ticaret Bakanlığı | tablo:1 dosya:14
+[2] https://ticaret.gov.tr/istatistikler/arastirma-ve-raporlar/dis-ticaret-beklenti-anketi/2026-yili-4-ceyrek-dis-ticaret-beklenti-anketi | T.C. Ticaret Bakanlığı | tablo:0 dosya:10
+[2] https://ticaret.gov.tr/istatistikler/arastirma-ve-raporlar/dis-ticaret-beklenti-anketi/2026-yili-3-ceyrek-dis-ticaret-beklenti-anketi | T.C. Ticaret Bakanlığı | tablo:0 dosya:10
+[2] https://ticaret.gov.tr/istatistikler/arastirma-ve-raporlar/dis-ticaret-beklenti-anketi/2026-yili-2-ceyrek-dis-ticaret-beklenti-anketi | T.C. Ticaret Bakanlığı | tablo:0 dosya:10
+[2] https://ticaret.gov.tr/istatistikler/arastirma-ve-raporlar/dis-ticaret-beklenti-anketi/2026-yili-1-ceyrek-dis-ticaret-beklenti-anketi | T.C. Ticaret Bakanlığı | tablo:0 dosya:10
+[2] https://ticaret.gov.tr/istatistikler/arastirma-ve-raporlar/dis-ticaret-beklenti-anketi/2025-yili-4-ceyrek-dis-ticaret-beklenti-anketi | T.C. Ticaret Bakanlığı | tablo:0 dosya:10
+[2] https://ticaret.gov.tr/istatistikler/arastirma-ve-raporlar/dis-ticaret-beklenti-anketi/2025-yili-3-ceyrek-dis-ticaret-beklenti-anketi | T.C. Ticaret Bakanlığı | tablo:0 dosya:10
+[2] https://ticaret.gov.tr/istatistikler/arastirma-ve-raporlar/dis-ticaret-beklenti-anketi/2025-yili-2-ceyrek-dis-ticaret-beklenti-anketi | T.C. Ticaret Bakanlığı | tablo:0 dosya:10
+[2] https://ticaret.gov.tr/istatistikler/arastirma-ve-raporlar/dis-ticaret-beklenti-anketi/2025-yili-1-ceyrek-dis-ticaret-beklenti-anketi | T.C. Ticaret Bakanlığı | tablo:0 dosya:11
+[2] https://ticaret.gov.tr/istatistikler/arastirma-ve-raporlar/dis-ticaret-beklenti-anketi/2025-yili-yayinlama-takvimi | T.C. Ticaret Bakanlığı | tablo:0 dosya:4
+[2] https://ticaret.gov.tr/istatistikler/arastirma-ve-raporlar/dis-ticaret-beklenti-anketi/2024-yili-4-ceyrek-dis-ticaret-beklenti-anketi | T.C. Ticaret Bakanlığı | tablo:0 dosya:9
+[2] https://ticaret.gov.tr/istatistikler/arastirma-ve-raporlar/dis-ticaret-beklenti-anketi/2024-yili-3-ceyrek-dis-ticaret-beklenti-anketi | T.C. Ticaret Bakanlığı | tablo:0 dosya:9
+[2] https://ticaret.gov.tr/istatistikler/arastirma-ve-raporlar/dis-ticaret-beklenti-anketi/2024-yili-2-ceyrek-dis-ticaret-beklenti-anketi | T.C. Ticaret Bakanlığı | tablo:0 dosya:9
+[2] https://ticaret.gov.tr/istatistikler/arastirma-ve-raporlar/dis-ticaret-beklenti-anketi/2024-yili-1-ceyrek-dis-ticaret-beklenti-anketi | T.C. Ticaret Bakanlığı | tablo:0 dosya:8
+[2] https://ticaret.gov.tr/istatistikler/arastirma-ve-raporlar/dis-ticaret-beklenti-anketi/2023-yili-4-ceyrek-dis-ticaret-beklenti-anketi | T.C. Ticaret Bakanlığı | tablo:0 dosya:8
+[2] https://ticaret.gov.tr/istatistikler/arastirma-ve-raporlar/dis-ticaret-beklenti-anketi/2023-yili-3-ceyrek-dis-ticaret-beklenti-anketi | T.C. Ticaret Bakanlığı | tablo:0 dosya:8
+[2] https://ticaret.gov.tr/istatistikler/arastirma-ve-raporlar/dis-ticaret-beklenti-anketi/2023-yili-2-ceyrek-dis-ticaret-beklenti-anketi | T.C. Ticaret Bakanlığı | tablo:0 dosya:8
+[2] https://ticaret.gov.tr/istatistikler/arastirma-ve-raporlar/dis-ticaret-beklenti-anketi/2023-yili-1-ceyrek-dis-ticaret-beklenti-anketi | T.C. Ticaret Bakanlığı | tablo:0 dosya:8
+[2] https://ticaret.gov.tr/istatistikler/arastirma-ve-raporlar/dis-ticaret-beklenti-anketi/2023-yili-yayinlama-takvimi | T.C. Ticaret Bakanlığı | tablo:0 dosya:4
+[2] https://ticaret.gov.tr/istatistikler/arastirma-ve-raporlar/dis-ticaret-beklenti-anketi/2022-yili-4-ceyrek-dis-ticaret-beklenti-anketi | T.C. Ticaret Bakanlığı | tablo:0 dosya:8
+[2] https://ticaret.gov.tr/istatistikler/arastirma-ve-raporlar/dis-ticaret-beklenti-anketi/2022-yili-3-ceyrek-dis-ticaret-beklenti-anketi | T.C. Ticaret Bakanlığı | tablo:0 dosya:8
+[2] https://ticaret.gov.tr/istatistikler/arastirma-ve-raporlar/dis-ticaret-beklenti-anketi?s=2 | T.C. Ticaret Bakanlığı | tablo:0 dosya:5
+[2] https://www.ticaret.gov.tr/ihracat/ticari-bilgi-kaynaklari | T.C. Ticaret Bakanlığı | tablo:0 dosya:4
+[2] https://www.ticaret.gov.tr/ihracat/uzak-ulkeler-stratejisi | T.C. Ticaret Bakanlığı | tablo:2 dosya:23
+[2] https://www.ticaret.gov.tr/ihracat/mevzuat | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[2] https://www.ticaret.gov.tr/ihracat/ticaret-bakanligi-ihracat-surecleri-ve-devlet-destekleri-egitim-programlari | T.C. Ticaret Bakanlığı | tablo:2 dosya:3
+[2] https://www.ticaret.gov.tr/ihracat/fuarlar | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[2] https://www.ticaret.gov.tr/ihracat/heyetler | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[2] https://www.ticaret.gov.tr/ihracat/pazara-giris | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[2] https://www.ticaret.gov.tr/ihracat | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[2] https://www.ticaret.gov.tr/ihracat/sektorler/sanayi-ve-hizmetler | T.C. Ticaret Bakanlığı | tablo:0 dosya:22
+[2] https://www.ticaret.gov.tr/ihracat/sektorler/tarim-ve-gida | T.C. Ticaret Bakanlığı | tablo:0 dosya:12
+[2] https://www.ticaret.gov.tr/urun-guvenligi/piyasa-gozetimi-ve-denetimi/izleme-ve-raporlama/yillik-veriler | T.C. Ticaret Bakanlığı | tablo:1 dosya:26
+[2] https://ticaret.gov.tr/yayinlar/i̇dare-faaliyet-raporu/ticaret-bakanligi-2019-yili-faaliyet-raporu | T.C. Ticaret Bakanlığı | tablo:0 dosya:3
+[2] https://ticaret.gov.tr/yayinlar/i̇dare-faaliyet-raporu/ticaret-bakanligi-2018-yili-idare-faaliyet-raporu | T.C. Ticaret Bakanlığı | tablo:0 dosya:10
+[2] https://ticaret.gov.tr/yayinlar/i̇dare-faaliyet-raporu/gumruk-ve-ticaret-bakanligi-2017-yili-idare-faaliyet-raporu | T.C. Ticaret Bakanlığı | tablo:0 dosya:10
+[2] https://ticaret.gov.tr/yayinlar/i̇dare-faaliyet-raporu/gumruk-ve-ticaret-bakanligi-2016-yili-idare-faaliyet-raporu | T.C. Ticaret Bakanlığı | tablo:0 dosya:10
+[2] https://ticaret.gov.tr/yayinlar/i̇dare-faaliyet-raporu/gumruk-ve-ticaret-bakanligi-2015-yili-idare-faaliyet-raporu | T.C. Ticaret Bakanlığı | tablo:0 dosya:10
+[2] https://ticaret.gov.tr/yayinlar/i̇dare-faaliyet-raporu/gumruk-ve-ticaret-bakanligi-2014-yili-idare-faaliyet-raporu | T.C. Ticaret Bakanlığı | tablo:0 dosya:10
+
+120 sayfa gezildi, 332 dosya bağlantısı bulundu.
+Dosya türleri: doc=1, docx=4, pdf=299, xls=1, xlsx=27
+  http://ticaret.gov.tr/data/5e79d71713b87629c8120d94/IthalatBIS_FirmaBelgeBasvuruKilavuzu.pdf | - Belge Başvuru Kılavuzu
+  https://eortak.dtm.gov.tr/eortak/login/getPage.htm?page=ithalat_azilname.doc | Azilname Örneği
+  https://ticaret.gov.tr/data/51d557c6487c8e0f30a44f53/Ticaret Bakanlığı 2024-2028 Stratejik Planı.pdf | Stratejik Plan
+  https://ticaret.gov.tr/data/5b87000813b8761450e18d7b/Ambalaj.pdf | Ambalaj
+  https://ticaret.gov.tr/data/5b87000813b8761450e18d7b/Ayakkabı Sektör Raporu 2026.pdf | Ayakkabı
+  https://ticaret.gov.tr/data/5b87000813b8761450e18d7b/Beyaz Eşya Sektör Raporu 2026.pdf | Beyaz Eşya
+  https://ticaret.gov.tr/data/5b87000813b8761450e18d7b/Boya Sektörü Raporu 2026.pdf | Boya
+  https://ticaret.gov.tr/data/5b87000813b8761450e18d7b/Demir-Çelik, Demir-Çelikten Eşya.pdf | Demir Çelik, Demir Çelikten Eşya
+  https://ticaret.gov.tr/data/5b87000813b8761450e18d7b/Deri ve Deri Mamulleri Sektör Raporu.pdf | Deri ve Deri Mamülleri
+  https://ticaret.gov.tr/data/5b87000813b8761450e18d7b/Ev Tekstili Raporu 2026.pdf | Ev Tekstili
+  https://ticaret.gov.tr/data/5b87000813b8761450e18d7b/Gemi-Yat Sektör Raporu 2026.pdf | Gemi-Yat
+  https://ticaret.gov.tr/data/5b87000813b8761450e18d7b/Halı Sektör Raporu 2026.pdf | Halı
+  https://ticaret.gov.tr/data/5b87000813b8761450e18d7b/Hazır Giyim Sektör Raporu 2026.pdf | Hazır Giyim
+  https://ticaret.gov.tr/data/5b87000813b8761450e18d7b/Kimya Sektörü Raporu 2026.pdf | Kimya
+  https://ticaret.gov.tr/data/5b87000813b8761450e18d7b/Kozmetik 2023.pdf | Kozmetik
+  https://ticaret.gov.tr/data/5b87000813b8761450e18d7b/Madencilik Ürünleri ve Doğal Taşlar Sektör Raporu 2026.pdf | Madencilik Ürünleri ve Doğal Taşlar
+  https://ticaret.gov.tr/data/5b87000813b8761450e18d7b/Makine İmalat Sektör Raporu 2026.pdf | Makine Sanayi
+  https://ticaret.gov.tr/data/5b87000813b8761450e18d7b/Mobilya Sektör Raporu.pdf | Mobilya
+  https://ticaret.gov.tr/data/5b87000813b8761450e18d7b/Otomotiv Sektör Raporu 2026.pdf | Otomotiv
+  https://ticaret.gov.tr/data/5b87000813b8761450e18d7b/Sağlık Ürünleri Sektörü Raporu 2026.pdf | Sağlık Ürünleri
+  https://ticaret.gov.tr/data/5b87000813b8761450e18d7b/Tekstil ve Hammaddeleri Raporu 2026.pdf | Tekstil ve Hammaddeleri
+  https://ticaret.gov.tr/data/5b87000813b8761450e18d7b/Temizlik Maddeleri Mart 2021.pdf | Temizlik Maddeleri
+  https://ticaret.gov.tr/data/5b8700a513b8761450e18d81/2026 Fındık ve Mamulleri.pdf | Fındık ve Mamulleri
+  https://ticaret.gov.tr/data/5b8700a513b8761450e18d81/2026 Kanatlı Eti ve Ürünleri.pdf | ve Ürünleri
+  https://ticaret.gov.tr/data/5b8700a513b8761450e18d81/2026 Sert Kabuklu ve Kuru Meyveler.pdf | Sert Kabuklu ve Kuru Meyveler
+  https://ticaret.gov.tr/data/5b8700a513b8761450e18d81/2026 Yaş Meyve ve Sebze.pdf | Yaş Meyve ve Sebze
+  https://ticaret.gov.tr/data/5b8700a513b8761450e18d81/2026 Zeytinyağı ve Sofralık Zeytin.pdf | inyağı ve Sofralık Zeytin
+  https://ticaret.gov.tr/data/5b8700a513b8761450e18d81/2026 Şeker ve Çikolata Mamulleri.pdf | ve Çikolata Mamulleri
+  https://ticaret.gov.tr/data/5b8700a513b8761450e18d81/Kanatlı Eti.pdf | Kanatlı Eti
+  https://ticaret.gov.tr/data/5b8700a513b8761450e18d81/Zeytin ve Zeytinyağı.pdf | Zeyt
+  https://ticaret.gov.tr/data/5b8700a513b8761450e18d81/Şekerli ve Çikolatalı Mamuller.pdf | Şeker
+  https://ticaret.gov.tr/data/5b8707aa13b8761450e18e06/2026/tablo_1_faaliyet_ruhsatlarinin_konularina_gore_dagilimi_Oca_2026.pdf | Serbest Bölge Faaliyet Ruhsatlarının Konularına Göre Dağılımı
+  https://ticaret.gov.tr/data/5b8707aa13b8761450e18e06/2026/tablo_2_serbest_bolgelerin_ticaret_hacimlerinin_yillara_gore_degisimi_Oca_2026_1_merged.pdf | Serbest Bölgelerin Ticaret Hacimlerinin Yıllara Göre Değişimi
+  https://ticaret.gov.tr/data/5b8707aa13b8761450e18e06/2026/tablo_3_yonu_itibariyle_ticari_akislardaki_degisimler_Oca_2026_1_merged.pdf | Yönü İtibariyle Ticari Akışlardaki Değişimler
+  https://ticaret.gov.tr/data/5b8707aa13b8761450e18e06/2026/tablo_4_ticaret_hacminin_ulke_gruplarına_gore_dagilimi_Oca_2026_1_merged.pdf | Serbest Bölgelerde Ticaret Hacminin Ülke Gruplarına Göre Dağılımı
+  https://ticaret.gov.tr/data/5b8707aa13b8761450e18e06/2026/tablo_5_ticaret_hacminin_sektorlere_gore_dagilimi_Oca_2026.pdf | Serbest Bölgelerde Ticaret Hacminin Sektörlere Dağılımı
+  https://ticaret.gov.tr/data/5b8707aa13b8761450e18e06/2026/tablo_6_serbest_bolgelerde_istihdam_Oca_2025.pdf | Serbest Bölgelerde İstihdam
+  https://ticaret.gov.tr/data/5b8818b013b8761160fa2022/para-kredi.pdf | 2018/12 Sayılı Tarımsal Ürünlerde İhracat İadesi Yardımları
+  https://ticaret.gov.tr/data/5b89b18613b87618846c2306/İthalatta Kota Ve Tarife Kontenjanı İdaresi Hakkında Karar.pdf | İthalatta Kota ve Tarife Kontenjanı İdaresi Hakkında Karar
+  https://ticaret.gov.tr/data/5b9623ea13b8761ce82c5e34/senin_kararin_mi.pdf | Senin Kararın! (mı?)
+  https://ticaret.gov.tr/data/5b9b61fc13b8761cc09f9b92/Serbest Bölgeler Genel Bilgi Notu MAYIS 2026.pdf | Genel Bilgi
+  https://ticaret.gov.tr/data/5be95e0d13b8760de40f6ac2/2016 Yılı PGD Raporu.pdf | 2016 Yılı PGD Raporu
+  https://ticaret.gov.tr/data/5be95e0d13b8760de40f6ac2/2018 Yılı PGD Raporu Verileri - Son.xls | 2018 Yılı PGD Raporu Verileri
+  https://ticaret.gov.tr/data/5be95e0d13b8760de40f6ac2/2018 Yılı PGD Raporu.pdf | 2018 Yılı PGD Raporu
+  https://ticaret.gov.tr/data/5be95e0d13b8760de40f6ac2/2019 Yılı PGD Raporu Verileri.xlsx | 2019 Yılı PGD Raporu Verileri
+  https://ticaret.gov.tr/data/5be95e0d13b8760de40f6ac2/2019 Yılı PGD Raporu.docx | 2019 Yılı PGD Raporu
+  https://ticaret.gov.tr/data/5be95e0d13b8760de40f6ac2/2021 Tablolar.pdf | 2021 Yılı PGD Raporu Verileri
+  https://ticaret.gov.tr/data/5be95e0d13b8760de40f6ac2/2021 Yılı PGD Raporu.pdf | 2021 Yılı PGD Raporu
+  https://ticaret.gov.tr/data/5be95e0d13b8760de40f6ac2/2022 Yılı PGD Raporu Verileri.pdf | 2022 Yılı PGD Raporu Verileri
+  https://ticaret.gov.tr/data/5be95e0d13b8760de40f6ac2/2022 Yılı PGD Raporu.pdf | 2022 Yılı PGD Raporu
+  https://ticaret.gov.tr/data/5be95e0d13b8760de40f6ac2/2023 Yılı PGD Raporu Verileri.pdf | 2023 Yılı PGD Raporu Verileri
+  https://ticaret.gov.tr/data/5be95e0d13b8760de40f6ac2/2023 Yılı PGD Raporu.pdf | 2023 Yılı PGD Raporu
+  https://ticaret.gov.tr/data/5be95e0d13b8760de40f6ac2/2024 Yılı PGD Raporu Verileri.pdf | 2024 Yılı PGD Raporu Verileri
+  https://ticaret.gov.tr/data/5be95e0d13b8760de40f6ac2/2024 Yılı PGD Raporu.pdf | 2024 Yılı PGD Raporu
+  https://ticaret.gov.tr/data/5be95e0d13b8760de40f6ac2/2025 Yılı PGD Raporu Verileri.pdf | 2025 Yılı PGD Raporu Verileri
+  https://ticaret.gov.tr/data/5be95e0d13b8760de40f6ac2/2025 Yılı PGD Raporu.pdf | 2025 Yılı PGD Raporu
+  https://ticaret.gov.tr/data/5be95e0d13b8760de40f6ac2/434520567e080ec9009b5df8e815ef44.pdf | 2017 Yılı PGD Raporu
+  https://ticaret.gov.tr/data/5be95e0d13b8760de40f6ac2/Rapor_2009.pdf | 2009 Yılı PGD Raporu
+  https://ticaret.gov.tr/data/5be95e0d13b8760de40f6ac2/Rapor_2010.pdf | 2010 Yılı PGD Raporu
+  https://ticaret.gov.tr/data/5be95e0d13b8760de40f6ac2/Rapor_2011.pdf | 2011 Yılı PGD Raporu
+  https://ticaret.gov.tr/data/5be95e0d13b8760de40f6ac2/Rapor_2012.pdf | 2012 Yılı PGD Raporu
+  https://ticaret.gov.tr/data/5be95e0d13b8760de40f6ac2/Rapor_2013.pdf | 2013 Yılı PGD Raporu
+  https://ticaret.gov.tr/data/5be95e0d13b8760de40f6ac2/Rapor_2014.pdf | 2014 Yılı PGD Raporu
+  https://ticaret.gov.tr/data/5be95e0d13b8760de40f6ac2/Rapor_2015.pdf | 2015 Yılı PGD Raporu
+  https://ticaret.gov.tr/data/5d00e40113b8760fa4ee54f6/Ticaret Bakanligi 2018 Yili idare faaliyet raporu.pdf | TIKLAYINIZ.
+  https://ticaret.gov.tr/data/5d22e2c113b8760d8c272855/SERBEST BÖLGE MÜDÜRLÜKLERİNİN VE BÖLGE İŞLETİCİKURUCU-İŞLETİCİ ŞİRKETLERİN İLETİŞİM BİLGİLERİ_07.12.2026.pdf | İletişim Bilgileri
+  https://ticaret.gov.tr/data/5d76399213b8768ba06eaf49/Akaryakıt Yakalamaları.pdf | Akaryakıt Yakalamaları
+  https://ticaret.gov.tr/data/5d76399213b8768ba06eaf49/Eşya Gruplarına Göre Yakalamalar.pdf | Eşya Gruplarına Göre Yakalamalar
+  https://ticaret.gov.tr/data/5d76399213b8768ba06eaf49/Kaçak Göçmen Yakalamaları.pdf | Kaçak Göçmen Yakalamaları
+  https://ticaret.gov.tr/data/5d76399213b8768ba06eaf49/Türlerine Göre Uyuşturucu Madde Yakalamaları.pdf | Türlerine Göre Uyuşturucu Madde Yakalamaları
+  https://ticaret.gov.tr/data/5d76399213b8768ba06eaf49/Yıllara Göre En Fazla Yakalama Yapılan Eşya Türleri.pdf | Yıllara Göre En Fazla Yakalama Yapılan Eşya Türleri
+  https://ticaret.gov.tr/data/5d76399213b8768ba06eaf49/Yıllara Göre Sigara Yakalamaları.pdf | Yıllara Göre Sigara Yakalamaları
+  https://ticaret.gov.tr/data/5d76399213b8768ba06eaf49/Yıllara Göre Ticari Eşya ve Uyuşturucu Yakalamaları.pdf | Yıllara Göre Ticari Eşya ve Uyuşturucu Yakalamaları
+  https://ticaret.gov.tr/data/5d76399213b8768ba06eaf49/Yıllara Göre Tütün Yakalamaları.pdf | Yıllara Göre Tütün Yakalamaları
+  https://ticaret.gov.tr/data/5d774a4813b876bdfcd7c330/Sektörel Ticaret Verileri.pdf | Sektörel Ticaret Verileri
+  https://ticaret.gov.tr/data/5e18288613b8761dccd355ce/Ekonomik Görünüm 2026 Kasım.pdf | Ekonomik Görünüm
+  https://ticaret.gov.tr/data/5e2fdd5e13b876117445d130/EK-1_BOŞ.docx | Ek-1: İTHAL ŞEHADETNAMESİNİN ONAYINA İLİŞKİN TAAHHÜTNAMELİ BAŞVURU FOR
+  https://ticaret.gov.tr/data/5e2fdd5e13b876117445d130/EK-2_BOŞ.docx | Ek-2: NİHAİ KULLANIM SERTİFİKASI ONAYINA İLİŞKİN TAAHHÜTNAMELİ BAŞVURU
+  https://ticaret.gov.tr/data/5e2fdd5e13b876117445d130/EK-3_BOŞ.docx | Ek-3: İTHAL ŞEHADETNAMESİ / IMPORT CERTIFICATE
+  https://ticaret.gov.tr/data/5e79d71713b87629c8120d94/IthalatBIS_FirmaBelgeBasvuruKilavuzu.pdf | Belge Başvuru Kılavuzu
+  https://ticaret.gov.tr/data/5e79d71713b87629c8120d94/ithalat_dilekce-2026.pdf | Dilekçe Örneği
+  https://ticaret.gov.tr/data/5e79d71713b87629c8120d94/ithalat_taahhütname.pdf | Taahhütname Örneği
+  https://ticaret.gov.tr/data/603918f113b876467cca2101/TİCARET BAKANLIĞI 2020 YILI FAALİYET RAPORU.pdf | Ticaret Bakanlığı 2020 Yılı Faaliyet Raporu Bakanlığımız 2020 yılı faa
+  https://ticaret.gov.tr/data/61efa03313b876476cc9f9b0/Gumruk Kapilarina Gore Yolcu Sayilari..pdf | 
+  https://ticaret.gov.tr/data/61efa03313b876476cc9f9b0/Kara Kapilarina Gore Yolcu Sayilari.pdf | Kara Kapilarina Gore Yolcu Sayilari
+  https://ticaret.gov.tr/data/61efa03313b876476cc9f9b0/Kara Kapilarina ve Arac Turlerine Gore Arac Sayilari.pdf | Kara Kapilarina ve Arac Turlerine Gore Arac Giris Cikis Sayilari
+  https://ticaret.gov.tr/data/61efa03313b876476cc9f9b0/Kara Kapilarina ve Yillara Gore Arac Sayilari..pdf | Kara Kapilarina Gore Giris Cikis Yapan Arac Sayilari
+  https://ticaret.gov.tr/data/61efa03313b876476cc9f9b0/Turlerine Gore Arac Sayilari..pdf | Turlerine Gore Arac Giris Cikis Sayilari
+  https://ticaret.gov.tr/data/62138a6a13b87612080b4e46/ANTREPO SAYILARI.pdf | Antrepo Sayıları
+  https://ticaret.gov.tr/data/62138a6a13b87612080b4e46/Bağlayıcı Tarife Bilgisi.pdf | Bağlayıcı Tarife Bilgisi
+  https://ticaret.gov.tr/data/62138a6a13b87612080b4e46/Fikri ve Sınai Mülkiyet Hakları.pdf | Fikri ve Sınai Mülkiyet Hakları
+  https://ticaret.gov.tr/data/62138a6a13b87612080b4e46/Geçici Depolama Yeri Sayısı.pdf | Geçici Depolama Yeri Sayısı
+  https://ticaret.gov.tr/data/62138a6a13b87612080b4e46/LABORATUVAR İSTATİSTİKLERİ.pdf | Laboratuvar İstatistikleri
+  https://ticaret.gov.tr/data/62138a6a13b87612080b4e46/OKSB.pdf | OKSB
+  https://ticaret.gov.tr/data/62138a6a13b87612080b4e46/YETKİLENDİRİLMİŞ YÜKÜMLÜ SAYISI.pdf | Yetkilendirilmiş Yükümlü Sayısı
+  https://ticaret.gov.tr/data/62138a6a13b87612080b4e46/gümrük müşavir sayısı.pdf | Gümrük Müşavir Sayısı
+  https://ticaret.gov.tr/data/6214a43513b876b4f0182f46/Lisanslı Depoculuk Verileri.pdf | Lisanslı Depoculuk Verileri
+  https://ticaret.gov.tr/data/6214a5cd13b876b4f0182f58/Taşınır Rehin Sicil Sistemi (TARES) Verileri.pdf | 
+  https://ticaret.gov.tr/data/6214a79a13b876b4f0182f66/Oda ve Borsa Sayıları.pdf | 
+  https://ticaret.gov.tr/data/621cb9a313b8764714eb4739/Ticaret Bakanlığı 2021 Yılı Faaliyet Raporu_Ek_TİCARET BAKANLIĞI 2021 YILI FAALİYET RAPORU.pdf.pdf | Ticaret Bakanlığı 2021 Yılı Faaliyet Raporu
+  https://ticaret.gov.tr/data/62c5844c13b876fb4c9767c4/1.Haber Bülteni.pdf | Haber Bülteni
+  https://ticaret.gov.tr/data/62c5844c13b876fb4c9767c4/2.Genel Değerlendirmeler.pdf | Genel Değerlendirmeler
+  https://ticaret.gov.tr/data/62c5844c13b876fb4c9767c4/3.Toplu Sonuçlar.pdf | Toplu Sonuçlar
+  https://ticaret.gov.tr/data/62c5844c13b876fb4c9767c4/4.Soru Bazında Endeksler.pdf | Soru Bazında Endeksler
+  https://ticaret.gov.tr/data/62c5844c13b876fb4c9767c4/5. Dis Ticaret Beklenti Anketi Formu.pdf | Dış Ticaret Beklenti Anketi Formu
+  https://ticaret.gov.tr/data/62c696dd13b876ae383fd792/ABD Pazara Giriş Rehberi.pdf | ABD Pazara Giriş Rehberi
+  https://ticaret.gov.tr/data/62c696dd13b876ae383fd792/Avustralya Pazara Giriş Rehberi.pdf | Avustralya Pazara Giriş Rehberi
+  https://ticaret.gov.tr/data/62c696dd13b876ae383fd792/Brezilya Pazara Giriş Rehberi.pdf | Brezilya Pazara Giriş Rehberi
+  https://ticaret.gov.tr/data/62c696dd13b876ae383fd792/Endonezya Pazara Giriş Rehberi.pdf | Endonezya Pazara Giriş Rehberi
+  https://ticaret.gov.tr/data/62c696dd13b876ae383fd792/Filipinler Pazara Giriş Rehberi.pdf | Filipinler Pazara Giriş Rehberi
+  https://ticaret.gov.tr/data/62c696dd13b876ae383fd792/Güney Afrika Cumhuriyeti.pdf | Güney Afrika Cumhuriyeti Pazara Giriş Rehberi
+  https://ticaret.gov.tr/data/62c696dd13b876ae383fd792/Güney Kore Pazara Giriş Rehberi.pdf | Güney Kore Pazara Giriş Rehberi
+  https://ticaret.gov.tr/data/62c696dd13b876ae383fd792/Hindistan Pazara Giriş Rehberi.pdf | Hindistan Pazara Giriş Rehberi
+  https://ticaret.gov.tr/data/62c696dd13b876ae383fd792/Japonya Pazara Giriş Rehberi.pdf | Japonya Pazara Giriş Rehberi
+  https://ticaret.gov.tr/data/62c696dd13b876ae383fd792/Kanada Pazara Giriş Rehberi.pdf | Kanada Pazara Giriş Rehberi
+  https://ticaret.gov.tr/data/62c696dd13b876ae383fd792/Malezya Pazara Giriş Rehberi.pdf | Malezya Pazara Giriş Rehberi
+  https://ticaret.gov.tr/data/62c696dd13b876ae383fd792/Meksika Pazara Giriş Rehberi.pdf | Meksika Pazara Giriş Rehberi
+  https://ticaret.gov.tr/data/62c696dd13b876ae383fd792/Nijerya Pazara Giriş Rehberi.pdf | Nijerya Pazara Giriş Rehberi
+  https://ticaret.gov.tr/data/62c696dd13b876ae383fd792/Pakistan Pazara Giriş Rehberi.pdf | Pakistan Pazara Giriş Rehberi
+  https://ticaret.gov.tr/data/62c696dd13b876ae383fd792/Tayland Pazara Giriş Rehberi.pdf | Tayland Pazara Giriş Rehberi
+  https://ticaret.gov.tr/data/62c696dd13b876ae383fd792/Vietnam Pazara Giriş Rehberi.pdf | Vietnam Pazara Giriş Rehberi
+  https://ticaret.gov.tr/data/62c696dd13b876ae383fd792/uus_kitapcik.pdf | Kitapçık için tıklayınız
+  https://ticaret.gov.tr/data/62c696dd13b876ae383fd792/uus_rapor.pdf | Rapor için tıklayınız
+  https://ticaret.gov.tr/data/62c696dd13b876ae383fd792/Çin Halk Cumhuriyeti Pazara Giriş Rehberi.pdf | Çin Halk Cumhuriyeti Pazara Giriş Rehberi
+  https://ticaret.gov.tr/data/62c696dd13b876ae383fd792/Şili Pazara Giriş Rehberi.pdf | Şili Pazara Giriş Rehberi
+  https://ticaret.gov.tr/data/632b13e013b8767974670b91/E-ihracat Karar.pdf | 5986 Sayılı E-İhracat Destekleri Hakkında Karar
+  https://ticaret.gov.tr/data/633ecb4e13b876a720b7dd96/a1.Haber Bülteni.pdf | Haber Bülteni
+  https://ticaret.gov.tr/data/633ecb4e13b876a720b7dd96/a2.Genel Değerlendirmeler.pdf | Genel Değerlendirmeler
+  https://ticaret.gov.tr/data/633ecb4e13b876a720b7dd96/a3.Toplu Sonuçlar.pdf | Toplu Sonuçlar
+  https://ticaret.gov.tr/data/633ecb4e13b876a720b7dd96/a4.Soru Bazında Endeksler.pdf | Soru Bazında Endeksler
+  https://ticaret.gov.tr/data/633ecb4e13b876a720b7dd96/a5. Dis Ticaret Beklenti Anketi Formu.pdf | Dış Ticaret Beklenti Anketi Formu
+  https://ticaret.gov.tr/data/63aab29f13b8768e408506aa/a7.2023 Yayımlama Takvimi.pdf | 2023 Yılı Yayınlama Takvimi
+  https://ticaret.gov.tr/data/63b6cbe613b876aca40f2872/a1.Haber Bülteni_2023_Ç1.pdf | Haber Bülteni
+  https://ticaret.gov.tr/data/63b6cbe613b876aca40f2872/a2.Genel Değerlendirmeler_2023_Ç1.pdf | Genel Değerlendirmeler
+  https://ticaret.gov.tr/data/63b6cbe613b876aca40f2872/a3.Toplu Sonuçlar_2023_Ç1.pdf | Toplu Sonuçlar
+  https://ticaret.gov.tr/data/63b6cbe613b876aca40f2872/a4.Soru Bazında Endeksler_2023_Ç1.pdf | Soru Bazında Endeksler
+  https://ticaret.gov.tr/data/63b6cbe613b876aca40f2872/a5. Dis Ticaret Beklenti Anketi Formu_2023_Ç1.pdf | Dış Ticaret Beklenti Anketi Formu
+  https://ticaret.gov.tr/data/63fe041613b876614c89335b/TİCARET BAKANLIĞI 2022 YILI FAALİYET RAPORU .pdf | Ticaret Bakanlığı 2022 Yılı Faaliyet Raporu
+  https://ticaret.gov.tr/data/643006df13b8761db8de0940/a1.Haber Bülteni_2023_Ç2.pdf | Haber Bülteni
+  https://ticaret.gov.tr/data/643006df13b8761db8de0940/a2.Genel Değerlendirmeler_2023_Ç2.pdf | Genel Değerlendirmeler
+  https://ticaret.gov.tr/data/643006df13b8761db8de0940/a3.Toplu Sonuçlar_2023_Ç2.pdf | Toplu Sonuçlar
+  https://ticaret.gov.tr/data/643006df13b8761db8de0940/a4.Soru Bazında Endeksler_2023_Ç2.pdf | Soru Bazında Endeksler
+  https://ticaret.gov.tr/data/643006df13b8761db8de0940/a5.Dis Ticaret Beklenti Anketi Formu_2023_Ç2.pdf | Dış Ticaret Beklenti Anketi Formu
+  https://ticaret.gov.tr/data/64aba12f13b87620ccfbff73/a1.Haber Bülteni_2023_Ç3.pdf | Haber Bülteni
+  https://ticaret.gov.tr/data/64aba12f13b87620ccfbff73/a2.Genel Değerlendirmeler_2023_Ç3.pdf | Genel Değerlendirmeler
+  https://ticaret.gov.tr/data/64aba12f13b87620ccfbff73/a3.Toplu Sonuçlar_2023_Ç3.pdf | Toplu Sonuçlar
+  https://ticaret.gov.tr/data/64aba12f13b87620ccfbff73/a4.Soru Bazında Endeksler_2023_Ç3.pdf | Soru Bazında Endeksler
+  https://ticaret.gov.tr/data/64aba12f13b87620ccfbff73/a5.Dis Ticaret Beklenti Anketi Formu_2023_Ç3.pdf | Dış Ticaret Beklenti Anketi Formu
+  https://ticaret.gov.tr/data/652397f013b87605808be286/a1.Haber Bülteni_2023_Ç4_OK.pdf | Haber Bülteni
+  https://ticaret.gov.tr/data/652397f013b87605808be286/a2.Genel Değerlendirmeler_2023_Ç4.pdf | Genel Değerlendirmeler
+  https://ticaret.gov.tr/data/652397f013b87605808be286/a3.Toplu Sonuçlar_2023_Ç4_OK.pdf | Toplu Sonuçlar
+  https://ticaret.gov.tr/data/652397f013b87605808be286/a4.Soru Bazında Endeksler_2023_Ç4_OK.pdf | Soru Bazında Endeksler
+  https://ticaret.gov.tr/data/652397f013b87605808be286/a5.Dis Ticaret Beklenti Anketi Formu_2023_Ç4_OK.pdf | Dış Ticaret Beklenti Anketi Formu
+  https://ticaret.gov.tr/data/6583e5a413b8762630b861ca/Devlet Yardımları Rehberi.pdf | Devlet Yardımları Rehberi Bakanlığımızca yürütülmekte olan mal ve hizm
+  https://ticaret.gov.tr/data/659b910a13b876fb4cb77282/a1.Haber Bülteni_2024_Ç1.pdf | Haber Bülteni
+  https://ticaret.gov.tr/data/659b910a13b876fb4cb77282/a2.Genel Değerlendirmeler_2024_Ç1.pdf | Genel Değerlendirmeler
+  https://ticaret.gov.tr/data/659b910a13b876fb4cb77282/a3.Toplu Sonuçlar_2024_Ç1.pdf | Toplu Sonuçlar
+  https://ticaret.gov.tr/data/659b910a13b876fb4cb77282/a4.Soru Bazında Endeksler_2024_Ç1.pdf | Soru Bazında Endeksler
+  https://ticaret.gov.tr/data/659b910a13b876fb4cb77282/a5.Dis Ticaret Beklenti Anketi Formu_2024 - 1.Çeyrek.pdf | Dış Ticaret Beklenti Anketi Formu
+  https://ticaret.gov.tr/data/65b26ae613b876e190ae5ec4/Ticaret Bakanlığı Çerez Politikası.pdf | Çerez Politikası
+  https://ticaret.gov.tr/data/660e8c3c13b876cad0dba2aa/a1.Haber Bülteni_2024_Ç2.pdf | Haber Bülteni
+  https://ticaret.gov.tr/data/660e8c3c13b876cad0dba2aa/a2.Genel Değerlendirmeler_2024_Ç2.pdf | Genel Değerlendirmeler
+  https://ticaret.gov.tr/data/660e8c3c13b876cad0dba2aa/a3.Toplu Sonuçlar_2024_Ç2.pdf | Toplu Sonuçlar
+  https://ticaret.gov.tr/data/660e8c3c13b876cad0dba2aa/a4.Soru Bazında Endeksler_2024_Ç2.pdf | Soru Bazında Endeksler
+  https://ticaret.gov.tr/data/660e8c3c13b876cad0dba2aa/a5.Dis Ticaret Beklenti Anketi Formu_2024 - 2.Çeyrek.pdf | Dış Ticaret Beklenti Anketi Formu
+  https://ticaret.gov.tr/data/660e8c3c13b876cad0dba2aa/a7.2024 Yayımlama Takvimi.pdf | 2024 Yılı Yayınlama Takvimi
+  https://ticaret.gov.tr/data/661e7f0b13b876cad0dbbf7a/Ticaret Bakanlığı 2023 Yılı Faaliyet Raporu.pdf | Ticaret Bakanlığı 2023 Yılı Faaliyet Raporu
+  https://ticaret.gov.tr/data/6687d8c113b87625f00c0573/a1.Haber Bülteni_2024_Ç3.pdf | Haber Bülteni
+  https://ticaret.gov.tr/data/6687d8c113b87625f00c0573/a2.Genel Değerlendirmeler_2024_Ç3.pdf | Genel Değerlendirmeler
+  https://ticaret.gov.tr/data/6687d8c113b87625f00c0573/a3.Toplu Sonuçlar_2024_Ç3.pdf | Toplu Sonuçlar
+  https://ticaret.gov.tr/data/6687d8c113b87625f00c0573/a4.Soru Bazında Endeksler_2024_Ç3.pdf | Soru Bazında Endeksler
+  https://ticaret.gov.tr/data/6687d8c113b87625f00c0573/a5.Dis Ticaret Beklenti Anketi Formu_2024 - 3.Çeyrek.pdf | Dış Ticaret Beklenti Anketi Formu
+  https://ticaret.gov.tr/data/6687d8c113b87625f00c0573/a7.2024 Yayımlama Takvimi.pdf | 2024 Yılı Yayınlama Takvimi
+  https://ticaret.gov.tr/data/6703886913b876dc68d9241e/a1.Haber Bülteni_2024_Ç4.pdf | Haber Bülteni
+  https://ticaret.gov.tr/data/6703886913b876dc68d9241e/a2.Genel Değerlendirmeler_2024_Ç4.pdf | Genel Değerlendirmeler
+  https://ticaret.gov.tr/data/6703886913b876dc68d9241e/a3.Toplu Sonuçlar_2024_Ç4.pdf | Toplu Sonuçlar
+  https://ticaret.gov.tr/data/6703886913b876dc68d9241e/a4.Soru Bazında Endeksler_2024_Ç4.pdf | Soru Bazında Endeksler
+  https://ticaret.gov.tr/data/6703886913b876dc68d9241e/a5.Dis Ticaret Beklenti Anketi Formu_2024 - 4.Çeyrek.pdf | Dış Ticaret Beklenti Anketi Formu
+  https://ticaret.gov.tr/data/6703886913b876dc68d9241e/a7.2024 Yayımlama Takvimi.pdf | 2024 Yılı Yayınlama Takvimi
+  https://ticaret.gov.tr/data/676a8d7913b8761ad0814b7b/a7.2025 Yayımlama Takvimi.pdf | 2025 Yılı Yayınlama Takvimi
+  https://ticaret.gov.tr/data/677f6ff913b87626142c3e94/a1.Haber Bülteni_2025_Ç1.pdf | Haber Bülteni
+  https://ticaret.gov.tr/data/677f6ff913b87626142c3e94/a2.Genel Değerlendirmeler_2025_Ç1.pdf | Genel Değerlendirmeler
+  https://ticaret.gov.tr/data/677f6ff913b87626142c3e94/a3.Toplu Sonuçlar_2025_Ç1.pdf | Toplu Sonuçlar
+  https://ticaret.gov.tr/data/677f6ff913b87626142c3e94/a4.Soru Bazında Endeksler_2025_Ç1.pdf | Soru Bazında Endeksler
+  https://ticaret.gov.tr/data/677f6ff913b87626142c3e94/a5.Dis Ticaret Beklenti Anketi Formu_2025 - 1.Çeyrek.pdf | Dış Ticaret Beklenti Anketi Formu
+  https://ticaret.gov.tr/data/677f6ff913b87626142c3e94/a6.Yöntemsel Açıklama_2025_ok.pdf | Yöntemsel Açıklama
+  https://ticaret.gov.tr/data/677f6ff913b87626142c3e94/a7.2025 Yayımlama Takvimi.pdf | 2025 Yılı Yayınlama Takvimi
+  https://ticaret.gov.tr/data/677f6ff913b87626142c3e94/a8.Kitle Seçiminde Değişiklik_2025_Ç1.pdf | Kitle Seçiminde Değişiklik
+  https://ticaret.gov.tr/data/67c5c00813b8760450671d04/Ticaret Bakanlığı 2024 Yılı Faaliyet Raporu.pdf | Ticaret Bakanlığı 2024 Yılı Faaliyet Raporu
+  https://ticaret.gov.tr/data/67dd4b3213b8760450674179/Kadınların İhracattaki Rolü ve Katkısının Analizi - Metaveri.pdf | Kadınların İhracattaki Rolü ve Katkısının Analizi:Metaveri 21 Mart 202
+  https://ticaret.gov.tr/data/67dd4b8013b876045067417b/Tablo 1 - Cinsiyete Göre İhracatçı Firmalarda Çalışanların Oranı (2013-2025).xlsx | Tablo 1 - Cinsiyete Göre İhracatçı Firmalarda Çalışanların Oranı (2013
+  https://ticaret.gov.tr/data/67dd4b8013b876045067417b/Tablo 2 - Kadın Çalışanların İhracata Katkısı (2013-2025).xlsx | Tablo 2 - Kadın Çalışanların İhracata Katkısı (2013-2025)
+  https://ticaret.gov.tr/data/67dd4b8013b876045067417b/Tablo 3 - CPA Sektör Sınıflamasına Göre Kadın Çalışanların İhracattaki Payı (2013-2025).xlsx | Tablo 3 - CPA Sektör Sınıflamasına Göre Kadın Çalışanların İhracattaki
+  https://ticaret.gov.tr/data/67dd4b8013b876045067417b/Tablo 4 - Teknoloji Sınıflamasına Göre Kadın Çalışanların İhracata Katkısı (2013-2025).xlsx | Tablo 4 - Teknoloji Sınıflamasına Göre Kadın Çalışanların İhracata Kat
+  https://ticaret.gov.tr/data/67dd4b8013b876045067417b/Tablo 5 - Faaliyet İllerine Göre Kadın Çalışanların İhracata Katkısı (2022-2025).xlsx | Tablo 5 - Faaliyet İllerine Göre Kadın Çalışanların İhracata Katkısı (
+  https://ticaret.gov.tr/data/67dd4b8013b876045067417b/Tablo 6 - Şirketlerde Karar Verici Konumda Bulunan Kadınların İhracattaki Payı (2018-2025).xlsx | Tablo 6 - Şirketlerde Karar Verici Konumda Bulunan Kadınların İhracatt
+  https://ticaret.gov.tr/data/67dd4b8013b876045067417b/Tablo 7 - CPA Sektör Sınıflamasına Göre Karar Verici Konumda Bulunan Kadınların İhracattaki Payı (2018-2025).xlsx | Tablo 7 - CPA Sektör Sınıflamasına Göre Karar Verici Konumda Bulunan K
+  https://ticaret.gov.tr/data/67dd4b8013b876045067417b/Tablo 8 - Teknoloji Sınıflamasına Göre Karar Verici Konumda Bulunan Kadınların İhracattaki Payı (2018-2025).xlsx | Tablo 8 - Teknoloji Sınıflamasına Göre Karar Verici Konumda Bulunan Ka
+  https://ticaret.gov.tr/data/67dd4b8013b876045067417b/Tablo 9 - Merkez İllere Göre Karar Verici Konumda Bulunan Kadınların İhracata Katkısı (2018-2025).xlsx | Tablo 9 - Merkez İllere Göre Karar Verici Konumda Bulunan Kadınların İ
+  https://ticaret.gov.tr/data/67dd4bf613b876045067417d/Kadınların İhracattaki Rolü ve Katkısının Analizi Bülteni.pdf | Kadınların İhracattaki Rolü ve Katkısının Analizi:Bülten 21 Mart 2025
+  https://ticaret.gov.tr/data/67dd5d1713b8760450674227/01_Ana_Rakam.XLSX | Ana Rakam Dış Ticaret
+  https://ticaret.gov.tr/data/67dd5d1713b8760450674227/02_Dolar_Aylık.XLSX | Aylara Göre Dış Ticaret
+  https://ticaret.gov.tr/data/67dd5d1713b8760450674227/03_Fasıl_İhr.XLSX | En Fazla İhracat Yapılan 20 Fasıl
+  https://ticaret.gov.tr/data/67dd5d1713b8760450674227/04_Fasıl_İth.XLSX | En Fazla İthalat Yapılan 20 Fasıl
+  https://ticaret.gov.tr/data/67dd5d1713b8760450674227/05_Ülke_İhr.XLSX | En Fazla İhracat Yapılan 20 Ülke
+  https://ticaret.gov.tr/data/67dd5d1713b8760450674227/06_Ülke_İth_.XLSX | En Fazla İthalat Yapılan 20 Ülke
+  https://ticaret.gov.tr/data/67dd5d1713b8760450674227/07_ÜlkeGrup_İhr.XLSX | Ülke Grupları İle İhracat
+  https://ticaret.gov.tr/data/67dd5d1713b8760450674227/08_ÜlkeGrup_İth.XLSX | Ülke Grupları İle İthalat
+  https://ticaret.gov.tr/data/67dd5d1713b8760450674227/09_GEG_İhr.XLSX | Geniş Ekonomik Grupların Sınıflamasına Göre İhracat
+  https://ticaret.gov.tr/data/67dd5d1713b8760450674227/10_GEG_İth.XLSX | Geniş Ekonomik Grupların Sınıflamasına Göre İthalat
+  https://ticaret.gov.tr/data/67dd5d1713b8760450674227/11_Teknoloji_İhr.XLSX | Teknoloji Yoğunluğuna Göre İhracat
+  https://ticaret.gov.tr/data/67dd5d1713b8760450674227/12_Teknoloji_İth.XLSX | Teknoloji Yoğunluğuna Göre İthalat
+  https://ticaret.gov.tr/data/67dd5d1713b8760450674227/13_TL_Aylık.XLSX | Türk Lirası İle Yapılan Dış Ticaret
+  https://ticaret.gov.tr/data/67dd5d1713b8760450674227/14_Ana_Rakam _Enerji Hariç.XLSX | Ana Rakam Dış Ticaret- Enerji Hariç
+  https://ticaret.gov.tr/data/67dd5d1713b8760450674227/15_Ana_Rakam _ Altın Hariç.XLSX | Ana Rakam Dış Ticaret- Altın Hariç
+  https://ticaret.gov.tr/data/67dd5d1713b8760450674227/16_Ana_Rakam _Enerji ve Altın Hariç.XLSX | Ana Rakam Dış Ticaret-Enerji ve Altın Hariç
+  https://ticaret.gov.tr/data/67f4c5ae13b8767308ecf24e/a1.Haber Bülteni_2025_Ç2.pdf | Haber Bülteni
+  https://ticaret.gov.tr/data/67f4c5ae13b8767308ecf24e/a2.Genel Değerlendirmeler_2025_Ç2.pdf | Genel Değerlendirmeler
+  https://ticaret.gov.tr/data/67f4c5ae13b8767308ecf24e/a3.Toplu Sonuçlar_2025_Ç2.pdf | Toplu Sonuçlar
+  https://ticaret.gov.tr/data/67f4c5ae13b8767308ecf24e/a4.Soru Bazında Endeksler_2025_Ç2.pdf | Soru Bazında Endeksler
+  https://ticaret.gov.tr/data/67f4c5ae13b8767308ecf24e/a5.Dis Ticaret Beklenti Anketi Formu_2025 - 2.Çeyrek.pdf | Dış Ticaret Beklenti Anketi Formu
+  https://ticaret.gov.tr/data/67f4c5ae13b8767308ecf24e/a6.Yöntemsel Açıklama_2025.pdf | Yöntemsel Açıklama
+  https://ticaret.gov.tr/data/67f4c5ae13b8767308ecf24e/a7.2025 Yayımlama Takvimi.pdf | 2025 Yılı Yayınlama Takvimi
+  https://ticaret.gov.tr/data/6802381f13b8767308ed1277/FAALİYET İLLERİ 81 İL-KASIM.xlsx | Faaliyet İllerine Göre İstatistik Tabloları
+  https://ticaret.gov.tr/data/6802384c13b8767308ed1279/FAALİYET İLLERİNE GÖRE İHRACAT- KASIM 2026.pdf | Faaliyet İllerine Göre İhracat Verileri Bülteni
+  https://ticaret.gov.tr/data/686cc05213b8768850192541/a1.Haber Bülteni_2025_Ç3_OK.pdf | Haber Bülteni
+  https://ticaret.gov.tr/data/686cc05213b8768850192541/a2.Genel Değerlendirmeler_2025_Ç3.pdf | Genel Değerlendirmeler
+  https://ticaret.gov.tr/data/686cc05213b8768850192541/a3.Toplu Sonuçlar_2025_Ç3_OK.pdf | Toplu Sonuçlar
+  https://ticaret.gov.tr/data/686cc05213b8768850192541/a4.Soru Bazında Endeksler_2025_Ç3.pdf | Soru Bazında Endeksler
+  https://ticaret.gov.tr/data/686cc05213b8768850192541/a5.Dis Ticaret Beklenti Anketi Formu_2025 - 3.Çeyrek.pdf | Dış Ticaret Beklenti Anketi Formu
+  https://ticaret.gov.tr/data/686cc05213b8768850192541/a6.Yöntemsel Açıklama_2025.pdf | Yöntemsel Açıklama
+  https://ticaret.gov.tr/data/686cc05213b8768850192541/a7.2025 Yayımlama Takvimi.pdf | 2025 Yılı Yayınlama Takvim
+  https://ticaret.gov.tr/data/68e4b4a313b876c2509a6e87/a1.Haber Bülteni_2025_Ç4.pdf | Haber Bülteni
+  https://ticaret.gov.tr/data/68e4b4a313b876c2509a6e87/a2.Genel Değerlendirmeler_2025_Ç4.pdf | Genel Değerlendirmeler
+  https://ticaret.gov.tr/data/68e4b4a313b876c2509a6e87/a3.Toplu Sonuçlar_2025_Ç4.pdf | Toplu Sonuçlar
+  https://ticaret.gov.tr/data/68e4b4a313b876c2509a6e87/a4.Soru Bazında Endeksler_2025_Ç4.pdf | Soru Bazında Endeksler
+  https://ticaret.gov.tr/data/68e4b4a313b876c2509a6e87/a5.Dış Ticaret Beklenti Anketi Formu 2025-4.Çeyrek.pdf | Dış Ticaret Beklenti Anketi Formu
+  https://ticaret.gov.tr/data/68e4b4a313b876c2509a6e87/a6.Yöntemsel Açıklamalar2025.pdf | Yöntemsel Açıklama
+  https://ticaret.gov.tr/data/68e4b4a313b876c2509a6e87/a7.2025 Yayınlama Takvimi.pdf | 2025 Yılı Yayınlama Takvimi
+  https://ticaret.gov.tr/data/695f513913b8762ee85469c4/a1.Haber Bülteni_2026_Ç1_OK.pdf | Haber Bülteni
+  https://ticaret.gov.tr/data/695f513913b8762ee85469c4/a2.Genel Değerlendirmeler_2026_Ç1_OK.pdf | Genel Değerlendirmeler
+  https://ticaret.gov.tr/data/695f513913b8762ee85469c4/a3.Toplu Sonuçlar_2026_Ç1_OK.pdf | Toplu Sonuçlar
+  https://ticaret.gov.tr/data/695f513913b8762ee85469c4/a4.Soru Bazında Endeksler_2026_Ç1_OK.pdf | Soru Bazında Endeksler
+  https://ticaret.gov.tr/data/695f513913b8762ee85469c4/a5.Dis Ticaret Beklenti Anketi Formu_2026 - 1.Çeyrek.pdf | Dış Ticaret Beklenti Anketi Formu
+  https://ticaret.gov.tr/data/695f513913b8762ee85469c4/a6.Yöntemsel Açıklama_2026.pdf | Yöntemsel Açıklama
+  https://ticaret.gov.tr/data/695f513913b8762ee85469c4/a7.2026 Yayımlama Takvimi.pdf | 2026 Yılı Yayınlama Takvimi
+  https://ticaret.gov.tr/data/69a183a8269de185f853e7e3/Ticaret Bakanlığı 2025 Yılı Faaliyet Raporu.pdf | Ticaret Bakanlığı 2025 Yılı Faaliyet Raporu
+  https://ticaret.gov.tr/data/69afdacb269de120c032b73a/5973 Sayılı Karar.pdf | 5973 Sayılı İhracat Destekleri Hakkında Karar
+  https://ticaret.gov.tr/data/69d744b5269de10af443866b/a1.Haber Bülteni_2026_Ç2.pdf | Haber Bülteni
+  https://ticaret.gov.tr/data/69d744b5269de10af443866b/a2.Genel Değerlendirmeler_2026_Ç2.pdf | Genel Değerlendirmeler
+  https://ticaret.gov.tr/data/69d744b5269de10af443866b/a3.Toplu Sonuçlar_2026_Ç2.pdf | Toplu Sonuçlar
+  https://ticaret.gov.tr/data/69d744b5269de10af443866b/a4.Soru Bazında Endeksler_2026_Ç2.pdf | Soru Bazında Endeksler
+  https://ticaret.gov.tr/data/69d744b5269de10af443866b/a5.Dis Ticaret Beklenti Anketi Formu_2026 - 2.Çeyrek.pdf | Dış Ticaret Beklenti Anketi Formu
+  https://ticaret.gov.tr/data/69d744b5269de10af443866b/a6.Yöntemsel Açıklama_2026.pdf | Yöntemsel Açıklama
+  https://ticaret.gov.tr/data/69d744b5269de10af443866b/a7.2026 Yayımlama Takvimi.pdf | 2026 Yılı Yayınlama Takvimi
+  https://ticaret.gov.tr/data/6a4ec0be269de113c8293da2/a1.Haber Bülteni 2026 Ç3.pdf | Haber Bülteni
+  https://ticaret.gov.tr/data/6a4ec0be269de113c8293da2/a2.Genel Değelendirmeler 2026 Ç3.pdf | Genel Değerlendirmeler
+  https://ticaret.gov.tr/data/6a4ec0be269de113c8293da2/a3.Toplu Sonuçlar 2026 Ç3.pdf | Toplu Sonuçlar
+  https://ticaret.gov.tr/data/6a4ec0be269de113c8293da2/a4.Soru Bazında Endeksler_2026_Ç3.pdf | Soru Bazında Endeksler
+  https://ticaret.gov.tr/data/6a4ec0be269de113c8293da2/a5.Dis Ticaret Beklenti Anketi Formu_2026 -3 .Çeyrek.pdf | Dış Ticaret Beklenti Anketi Formu
+  https://ticaret.gov.tr/data/6a4ec0be269de113c8293da2/a6.Yöntemsel Açıklama_2026.pdf | Yöntemsel Açıklama
+  https://ticaret.gov.tr/data/6a4ec0be269de113c8293da2/a7.2026 Yayımlama Takvimi.pdf | 2026 Yılı Yayınlama Takvimi
+  https://ticaret.gov.tr/data/6ac633a7269de1c030e9a32c/a1.Haber Bülteni 2026 Ç4.pdf | Haber Bülteni
+  https://ticaret.gov.tr/data/6ac633a7269de1c030e9a32c/a2.Genel Değelendirmeler 2026 Ç4.pdf | Genel Değerlendirmeler
+  https://ticaret.gov.tr/data/6ac633a7269de1c030e9a32c/a3.Toplu Sonuçlar 2026 Ç4.pdf | Toplu Sonuçlar
+  https://ticaret.gov.tr/data/6ac633a7269de1c030e9a32c/a4.Soru Bazında Endeksler 2026 Ç4.pdf | Soru Bazında Endeksler
+  https://ticaret.gov.tr/data/6ac633a7269de1c030e9a32c/a5.Dis Ticaret Beklenti Anketi Formu_2026 -4 .Çeyrek.pdf | Dış Ticaret Beklenti Anketi Formu
+  https://ticaret.gov.tr/data/6ac633a7269de1c030e9a32c/a6.Yöntemsel Açıklama_2026.pdf | Yöntemsel Açıklama
+  https://ticaret.gov.tr/data/6ac633a7269de1c030e9a32c/a7.2026 Yayımlama Takvimi.pdf | 2026 Yılı Yayınlama Takvimi
+  https://ticaret.gov.tr/data/6b111214269de17e988c8496/TİCARET BAKANLIĞI - Aylık Dış Ticaret Veri Bülteni_Kasım (1).pdf | Kasım Ayı Dış Ticaret İstatistikleri Veri Bülteni
+  https://ticaret.gov.tr/data/6b18f521269de167d4350d55/TİCARET BAKANLIĞI FAALİYET İLLERİNE GÖRE İHRACAT VERİLERİ- 2026  YILI KASIM AYI.pdf | 2026 yılı Kasım ayı faaliyet illerine göre ihracat bülteni için tıklay
+  https://www.gtb.gov.tr/data/54539fe9f29370781c243a80/2014 Yılı Kasım Ayı Veri Bülteni.pdf | tıklayınız...
+  https://www.gtb.gov.tr/data/54539fe9f29370781c243a80/METAVERİ (1).pdf | tıklayınız...
+  https://www.gtb.gov.tr/data/54a5b513f29370ac889be0df/2014 yılı aralık ayı veri bülteni.pdf | tıklayınız...
+  https://www.gtb.gov.tr/data/54a5b513f29370ac889be0df/metaveri.pdf | tıklayınız...
+  https://www.gtb.gov.tr/data/54cf6105f293707314aa7541/2015 Yılı Ocak Ayı Veri Bülteni.pdf | tıklayınız...
+  https://www.gtb.gov.tr/data/54cf6105f293707314aa7541/metaveri.pdf | tıklayınız...
+  https://www.gtb.gov.tr/data/54f41ddef293705d982346d8/2015 yılı Şubat ayı veri bülteni.pdf | tıklayınız...
+  https://www.gtb.gov.tr/data/54f41ddef293705d982346d8/metaveri.pdf | tıklayınız...
+  https://www.gtb.gov.tr/data/54f5c9a1f293707fd8fe85f8/2014 faaliyet raporu.pdf | Bakanlığımız 2014 Yılı Faaliyet Raporunu İndirmek İçin Tıklayınız
+  https://www.gtb.gov.tr/data/551ceb46f2937091880c4164/2015 yılı mart ayı veri bülteni.pdf | Tıklayınız.
+  https://www.gtb.gov.tr/data/551ceb46f2937091880c4164/metaveri.pdf | Tıklayınız
+  https://www.gtb.gov.tr/data/55473128f293706bb8a278e1/2015 yılı nisan ayı veri bülteni.pdf | Tıklayınız.
+  https://www.gtb.gov.tr/data/55473128f293706bb8a278e1/metaveri.pdf | Tıklayınız
+  https://www.gtb.gov.tr/data/5576d900f2937097c83cdf8e/2015 Yılı Mayıs Ayı Veri Bülteni.pdf | Tıklayınız.
+  https://www.gtb.gov.tr/data/5576d900f2937097c83cdf8e/metaveri.pdf | Tıklayınız
+  https://www.gtb.gov.tr/data/5594d1b4f29370f4b846b85d/2015 Y l  Haziran Ay  Veri Bülteni.pdf | Tıklayınız.
+  https://www.gtb.gov.tr/data/5594d1b4f29370f4b846b85d/metaveri.pdf | Tıklayınız
+  https://www.gtb.gov.tr/data/55bf173b1a79f59b50ad6048/2015 yılı temmuz ayı veri bülteni (1).pdf | tıklayınız..
+  https://www.gtb.gov.tr/data/55bf173b1a79f59b50ad6048/metaveri.pdf | tıklayınız...
+  https://www.gtb.gov.tr/data/55e6b3a81a79f52b9c3d8bf5/2015 yılı ağustos ayı veri bülteni.pdf | Tıklayınız.
+  https://www.gtb.gov.tr/data/55e6b3a81a79f52b9c3d8bf5/metaveri.pdf | Tıklayınız.
+  https://www.gtb.gov.tr/data/560e8b7b1a79f524a0740379/2015 yılı eylül ayı veri bülteni.pdf | tıklayınız...
+  https://www.gtb.gov.tr/data/560e8b7b1a79f524a0740379/metaveri.pdf | tıklayınız..
+  https://www.gtb.gov.tr/data/56373e691a79f5ba7467ee82/2015 Yılı Ekim Ayı Veri Bülteni.pdf | tıklayınız.
+  https://www.gtb.gov.tr/data/56373e691a79f5ba7467ee82/metaveri.pdf | tıklayınız.
+  https://www.gtb.gov.tr/data/5770c9f71a79f563a8d79931/gumruk_bak.2015faaliyet_raporu son versiyon.pdf | Bakanlığımız 2015 Yılı Faaliyet Raporunu İndirmek İçin Tıklayınız
+  https://www.gtb.gov.tr/data/57c936941a79f5d0d836314d/2016 Yılı Ağustos Ayı Veri Bülteni.pdf | tıklayınız.
+  https://www.gtb.gov.tr/data/57c936941a79f5d0d836314d/metaverİ.pdf | tıklayınız.
+  https://www.gtb.gov.tr/data/5819903a1a79f56b54821843/2016 yılı ekim ayı veri bülteni.pdf | tıklayınız
+  https://www.gtb.gov.tr/data/5819903a1a79f56b54821843/metaverİ.pdf | tıklayınız.
+  https://www.gtb.gov.tr/data/58411cba1a79f50ac06aa635/2016 Yılı Kasım Ayı Veri Bülteni (2).pdf | Kasım Ayı Veri Bülteni için tıklayınız.
+  https://www.gtb.gov.tr/data/58411cba1a79f50ac06aa635/metaverİ.pdf | Metaveri için
+  https://www.gtb.gov.tr/data/586a056e1a79f5278cd3a1c5/2016 Yılı Aralık Ayı Veri Bülteni.pdf | Aralık Ayı Veri Bülteni için tıklayınız.
+  https://www.gtb.gov.tr/data/586a056e1a79f5278cd3a1c5/metaverİ.pdf | Metaveri için
+  https://www.gtb.gov.tr/data/58b7edab1a79f5871c31e60c/2017 Yılı Şubat Ayı Veri Bülteni.pdf | tıklayınız.
+  https://www.gtb.gov.tr/data/58b7edab1a79f5871c31e60c/METAVERİ.pdf | tıklayınız.
+  https://www.gtb.gov.tr/data/58b7edab1a79f5871c31e60c/metaveri.pdf | Metaveri için
+  https://www.gtb.gov.tr/data/58e2334b1a79f596bc39d8f2/2017 Yılı Mart Ayı Veri Bülteni (1).pdf | tıklayınız.
+  https://www.gtb.gov.tr/data/58e2334b1a79f596bc39d8f2/metaverİ.pdf | Metaveri için
+  https://www.gtb.gov.tr/data/595898f91a79f52ec4a6294a/2017 yılı haziran ayı veri bülteni.pdf | Tıklayınız.
+  https://www.gtb.gov.tr/data/595898f91a79f52ec4a6294a/metaveri.pdf | Metaveri için
+  https://www.gtb.gov.tr/data/596886ce1a79f52ec4a62cb7/2016 idare faaliyet raporu.pdf | 2016 Yılı İdare Faaliyet Raporu için tıklayınız.
+  https://www.gtb.gov.tr/data/59817c1f1a79f54410c613cc/2017 yılı temmuz ayı veri bülteni.pdf | Tıklayınız.
+  https://www.gtb.gov.tr/data/59817c1f1a79f54410c613cc/metaveri.pdf | Metaveri için
+  https://www.gtb.gov.tr/data/59b1308f1a79f531983c08d5/2017 yılı ağustos ayı veri bülteni.pdf | tıklayınız
+  https://www.gtb.gov.tr/data/59b1308f1a79f531983c08d5/metaveri.pdf | Metaveri için
+  https://www.gtb.gov.tr/data/59d1e4c41a79f56858fb2022/2017 yılı eylül ayı veri bülteni.pdf | tıklayınız
+  https://www.gtb.gov.tr/data/59d1e4c41a79f56858fb2022/metaveri.pdf | Metaveri için
+  https://www.gtb.gov.tr/data/5a98ef91ddee7d952cbd7e6a/2018 Yılı Şubat Ayı Veri Bülteni.pdf | tıklayınız.
+  https://www.gtb.gov.tr/data/5a98ef91ddee7d952cbd7e6a/metaveri.pdf | tıklayınız.
+  https://www.gtb.gov.tr/data/5ac1d4f3ddee7dd8b423e465/2018 yılı mart ayı veri bülteni.pdf | tıklayınız.
+  https://www.gtb.gov.tr/data/5ac1d4f3ddee7dd8b423e465/metaveri.pdf | tıklayınız.
+  https://www.gtb.gov.tr/data/5b34db63ddee7d15e8204de7/Gümrük 2017 MB.pdf | TIKLAYINIZ.
+  https://www.resmigazete.gov.tr/eskiler/2020/12/20201231M3-1.pdf | İthalat Rejimi Kararı (Karar Sayısı: 3350)
+  https://www.resmigazete.gov.tr/eskiler/2023/12/20231231M3-16.pdf | Tebliğ ve Eki ilgli Formlar.
+  https://www.resmigazete.gov.tr/eskiler/2024/12/20241231M3-1.pdf | İthalat Rejimi Kararında Değişiklik Yapılmasına İlişkin Karar (Karar S
+  https://www.resmigazete.gov.tr/eskiler/2024/12/20241231M3-13.pdf | Kullanılmış veya Yenileştirilmiş Eşya İthalatına İlişkin Tebliğ (İthal
+  https://www.resmigazete.gov.tr/eskiler/2024/12/20241231M3-16.pdf | Çift Kullanımlı Malzeme ve Teknolojilere Dair Belgelerin Onaylanmasına
+  https://www.resmigazete.gov.tr/eskiler/2024/12/20241231M3-19.pdf | Kamu Kurum ve Kuruluşları Tarafından Yapılacak İthalatta Alınacak İzin
+  https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M3-23.pdf | Askıya Alma Sistemine İlişkin Tebliğ (İthalat: 2026/18)
+  https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M3-24.pdf | İthalat İşlemlerinde Elektronik Başvuru Sistemi Tebliği ( 2026/19)
