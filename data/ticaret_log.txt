@@ -1,0 +1,41 @@
+  dış ticaret: 2 sayfa, dolar dosyası 1, TL dosyası 1
+Ticaret dış ticaret (Excel): 8 seri
+  anket 2026/Ç4: 23 tablo okundu
+Ticaret beklenti anketi (PDF): 23 seri
+  MERSİS: 0 blok okundu: []
+Ticaret MERSİS (PDF): 0 seri
+  esnaf bülteni: 0 PDF
+Ticaret esnaf bülteni (PDF): 0 seri
+  tb-dt-ihracat: 167 dönem, 2013-01 → 2026-11 = 24562
+  tb-dt-ithalat: 167 dönem, 2013-01 → 2026-11 = 34988
+  tb-dt-dis-ticaret-hacmi: 167 dönem, 2013-01 → 2026-11 = 59550
+  tb-dt-dis-ticaret-dengesi: 167 dönem, 2013-01 → 2026-11 = -10427
+  tb-dt-ihracatin-ithalati-karsilama-orani: 167 dönem, 2013-01 → 2026-11 = 70.2
+  tb-dt-ihracat-tl: 23 dönem, 2025-01 → 2026-11 = 44776.8
+  tb-dt-ithalat-tl: 23 dönem, 2025-01 → 2026-11 = 118644.5
+  tb-dt-dis-ticaret-hacmi-tl: 23 dönem, 2025-01 → 2026-11 = 163421.4
+  tb-anket-1-1-ihracat-beklentisi: 29 dönem, 2019-Ç4 → 2026-Ç4 = 20.1
+  tb-anket-2-2-sektorun-ihracat-beklentisi: 29 dönem, 2019-Ç4 → 2026-Ç4 = 9.7
+  tb-anket-3-3-ihracat-siparis-beklentisi: 29 dönem, 2019-Ç4 → 2026-Ç4 = 15.4
+  tb-anket-4-4-ihracat-birim-fiyat-beklentisi: 29 dönem, 2019-Ç4 → 2026-Ç4 = 17.8
+  tb-anket-5-5-pazar-payi-beklentisi: 29 dönem, 2019-Ç4 → 2026-Ç4 = 7.1
+  tb-anket-6-6-rakiplerin-pazar-payi-beklentisi: 29 dönem, 2019-Ç4 → 2026-Ç4 = 3.4
+  tb-anket-9-9-avrupa-ulkelerine-ihracat-beklentisi: 29 dönem, 2019-Ç4 → 2026-Ç4 = 11.3
+  tb-anket-10-10-ortadogu-ulkelerine-ihracat-beklentisi: 29 dönem, 2019-Ç4 → 2026-Ç4 = 5.5
+  tb-anket-11-11-turk-cumhuriyetlerine-ihracat-beklentisi: 29 dönem, 2019-Ç4 → 2026-Ç4 = 3.9
+  tb-anket-12-12-diger-asya-ulkelerine-ihracat-beklentisi: 29 dönem, 2019-Ç4 → 2026-Ç4 = 0.0
+  tb-anket-13-13-afrika-ulkelerine-ihracat-beklentisi: 29 dönem, 2019-Ç4 → 2026-Ç4 = 4.6
+  tb-anket-14-14-amerika-ulkelerine-ihracat-beklentisi: 29 dönem, 2019-Ç4 → 2026-Ç4 = 5.5
+  tb-anket-15-15-diger-ulkelere-ihracat-beklentisi: 29 dönem, 2019-Ç4 → 2026-Ç4 = 1.3
+  tb-anket-1-1-ithalat-beklentisi: 29 dönem, 2019-Ç4 → 2026-Ç4 = 12.4
+  tb-anket-2-2-sektorun-ithalat-beklentisi: 29 dönem, 2019-Ç4 → 2026-Ç4 = 7.0
+  tb-anket-3-3-ithalat-birim-fiyat-beklentisi: 29 dönem, 2019-Ç4 → 2026-Ç4 = 30.1
+  tb-anket-6-6-avrupa-ulkelerinden-ithalat-beklentisi: 29 dönem, 2019-Ç4 → 2026-Ç4 = 8.3
+  tb-anket-7-7-2026-yilinin-4-ceyregine-ceyregine-iliskin-orta-dogu-ulkelerinden-it: 29 dönem, 2019-Ç4 → 2026-Ç4 = -1.5
+  tb-anket-8-8-turk-cumhuriyetlerinden-ithalat-beklentisi: 29 dönem, 2019-Ç4 → 2026-Ç4 = -1.6
+  tb-anket-9-9-diger-asya-ulkelerinden-ithalat-beklentisi: 29 dönem, 2019-Ç4 → 2026-Ç4 = 8.3
+  tb-anket-10-10-afrika-ulkelerinden-ithalat-beklentisi: 29 dönem, 2019-Ç4 → 2026-Ç4 = -0.3
+  tb-anket-11-11-amerika-ulkelerinden-ithalat-beklentisi: 29 dönem, 2019-Ç4 → 2026-Ç4 = 2.8
+  tb-anket-12-12-diger-ulkelerden-ithalat-beklentisi: 29 dönem, 2019-Ç4 → 2026-Ç4 = -0.2
+
+424 seri -> data/veri.json
