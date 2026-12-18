@@ -1,0 +1,50 @@
+577 akış, 0 tanesi daha önce işlendi, 577 bekliyor
+  DF_ADNKS_T01: tamam seri=1796 satir=4137 il=1 2.5sn 
+  DF_ADNKS_T02: tamam seri=525 satir=1557 il=1 96.5sn 
+  DF_ADNKS_T03: tamam seri=252 satir=756 il=1 1.6sn 
+  DF_ADNKS_T05: tamam seri=6888 satir=20664 il=1 6.6sn 
+  DF_ADNKS_T06: veri alınamadı seri= satir= il=1 95.0sn ReadTimeout
+  DF_ADNKS_T07: tamam seri=59 satir=177 il=1 1.4sn 
+  DF_ADNKS_T08: tamam seri=492 satir=1476 il=1 1.4sn 
+  DF_ADNKS_T09: tamam seri=6724 satir=20172 il=1 101.1sn 
+  DF_ADNKS_T10: tamam seri=1230 satir=3690 il=1 2.4sn 
+  DF_ADNKS_T12: yapı alınamadı seri= satir= il= sn ReadTimeout
+  DF_ADNKS_T13: tamam seri=438 satir=1287 il=1 1.7sn 
+  DF_ADNKS_T14: tamam seri=648 satir=1944 il=1 1.9sn 
+  DF_ADNKS_T15: tamam seri=180 satir=540 il=1 95.3sn 
+  DF_ADNKS_T16: tamam seri=4920 satir=14760 il=1 5.5sn 
+  DF_ADNKS_T17: yapı alınamadı seri= satir= il= sn ReadTimeout
+  DF_ADNKS_T18: tamam seri=6 satir=18 il=1 1.7sn 
+  DF_ADNKS_T19: tamam seri=3 satir=9 il=1 1.9sn 
+  DF_ADNKS_T20: tamam seri=82 satir=246 il=1 95.3sn 
+  DF_ADNKS_T21: tamam seri=15 satir=45 il=1 1.2sn 
+  DF_ADNKS_T22: yapı alınamadı seri= satir= il= sn ReadTimeout
+  DF_ADNKS_T23: tamam seri=246 satir=738 il=1 1.2sn 
+  DF_ADNKS_T24: tamam seri=492 satir=738 il=1 95.8sn 
+  DF_ADNKS_T25: tamam seri=82 satir=246 il=1 1.2sn 
+  DF_ADNKS_T26: yapı alınamadı seri= satir= il= sn ReadTimeout
+  DF_ADNKS_T27: tamam seri=24 satir=72 il=1 1.2sn 
+  DF_ADNKS_T28: tamam seri=3 satir=9 il=1 1.1sn 
+  DF_ADNKS_T29: tamam seri=164 satir=492 il=1 95.3sn 
+  DF_ADNKS_T30: tamam seri=83 satir=249 il=1 1.7sn 
+  DF_ADNKS_T31: yapı alınamadı seri= satir= il= sn ReadTimeout
+  DF_ADNKS_T32: tamam seri=4903 satir=9693 il=1 5.2sn 
+  DF_ADNKS_T33: tamam seri=4905 satir=9696 il=1 3.8sn 
+  DF_ADNKS_T34: tamam seri=120 satir=1200 il=1 96.4sn 
+  DF_ADNKS_T35: tamam seri=328 satir=984 il=1 1.6sn 
+  DF_ADNKS_T36: yapı alınamadı seri= satir= il= sn ReadTimeout
+  DF_ADNKS_T37: tamam seri=720 satir=2160 il=1 2.1sn 
+  DF_ADNKS_T38: tamam seri=1055 satir=2110 il=1 1.8sn 
+  DF_ADNKS_T4: tamam seri=738 satir=2214 il=1 95.8sn 
+  DF_ALTINSIZ_DTH: tamam seri=177 satir=3658 il=1 1.8sn 
+  DF_ALTINSIZ_ENERJISIZ_DTH: yapı alınamadı seri= satir= il= sn ReadTimeout
+  DF_ALTINSIZ_ENERJISIZ_IHRACAT_BDE: tamam seri=183 satir=3782 il=1 2.2sn 
+  DF_ALTINSIZ_ENERJISIZ_IME: tamam seri=183 satir=3782 il=1 2.0sn 
+  DF_ALTINSIZ_ENERJISIZ_ITHALAT_BDE: tamam seri=186 satir=3844 il=1 96.2sn 
+  DF_ALTINSIZ_IHRACAT_BDE: tamam seri=189 satir=3906 il=1 1.9sn 
+  DF_ALTINSIZ_IME: yapı alınamadı seri= satir= il= sn ReadTimeout
+  DF_ALTINSIZ_ITHALAT_BDE: tamam seri=198 satir=4092 il=1 2.2sn 
+  DF_ALTINSIZ_ITHALAT_ENERJISIZ_ME: tamam seri=186 satir=3844 il=1 2.0sn 
+  DF_ALTINSIZ_ITHALAT_ME: tamam seri=198 satir=4092 il=1 95.5sn 
+Süre doldu, kalanlar sonraki çalışmada işlenecek.
+Özet: {'tamam': 38, 'veri alınamadı': 1, 'yapı alınamadı': 8} | il kırılımlı: 39
